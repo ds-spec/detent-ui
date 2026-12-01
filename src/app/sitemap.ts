@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     at('/', 1, 'daily'),
     at('/pro', 0.9),
     at('/agencies', 0.8),
+    at('/studio', 0.7),
     at('/components', 0.9),
     at('/blocks', 0.8),
     at('/guides', 0.6),
