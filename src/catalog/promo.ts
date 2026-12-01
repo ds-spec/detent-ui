@@ -1,8 +1,6 @@
 export type Promo = { price: number; off: string; until: string; ends: number; name?: string }
 
-export const REGIONAL: Record<string, { price: number; off: string; name: string }> = {
-  IN: { price: 59, off: '40%', name: 'India price' },
-}
+export const REGIONAL: Record<string, { price: number; off: string; name: string }> = {}
 
 export const PROMO: Promo | null = null
 

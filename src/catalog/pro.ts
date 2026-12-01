@@ -81,7 +81,6 @@ export const INDIA_PRODUCT = 'pdt_0NsYWZkMeS8m4L1Jhhwqn'
 
 export const CHECKOUT = {
   pro: comeBack(process.env.NEXT_PUBLIC_CHECKOUT_PRO ?? '#checkout'),
-  india: comeBack(`https://checkout.dodopayments.com/buy/${INDIA_PRODUCT}?quantity=1`),
   all: comeBack(process.env.NEXT_PUBLIC_CHECKOUT_ALL ?? '#checkout'),
 }
 
@@ -89,7 +88,7 @@ export const CHECKOUT = {
 /* A guest gives their email before checkout (BuyGate), so it's locked here like a signed-in buyer's: the
    payment lands on the address they'll sign in with. */
 export function checkoutFor(plan: keyof typeof CHECKOUT, account: { id: string; email: string } | null, meta: Record<string, string> = {}, guestEmail?: string) {
-  const link = plan === 'pro' && meta.country === 'IN' ? CHECKOUT.india : CHECKOUT[plan]
+  const link = CHECKOUT[plan]
   if (!/^https?:\/\//.test(link)) return null
   const url = new URL(link)
   for (const [key, value] of Object.entries(meta)) url.searchParams.set(`metadata_${key}`, value)
