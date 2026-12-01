@@ -5,6 +5,7 @@ import { RELEASES } from '@/catalog/trust'
 import { BLOCKS } from '@/catalog/blocks'
 import { url } from '@/site/seo'
 import { TEMPLATES } from '@/catalog/templates'
+import { GUIDES } from '@/catalog/guides'
 // Filled from git by scripts/build-lastmod.mjs at deploy; empty in the repo, so dev falls back to the last release.
 import LASTMOD from '@/catalog/lastmod.json'
 
@@ -22,6 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     at('/agencies', 0.8),
     at('/components', 0.9),
     at('/blocks', 0.8),
+    at('/guides', 0.6),
+    ...GUIDES.filter((g) => g.path !== '/premium-shadcn-components').map((g) => at(g.path, 0.7)),
     at('/premium-shadcn-components', 0.8),
     at('/templates', 0.8),
     ...(AI_SDK ? [at('/ai-sdk', 0.8)] : []),

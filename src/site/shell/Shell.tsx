@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { PLANS } from '@/catalog/pro'
 import { AI_SDK, FIRST_BLOCK, FIRST_COMPONENT } from '@/catalog/site'
-import { ArrowRight, Clock, Folder, Layers, Orbit, Search, Sliders, Table } from '@/lab/icons'
+import { ArrowRight, Clock, Folder, Layers, Note, Orbit, Search, Sliders, Table } from '@/lab/icons'
 import { Rail } from '../exhibit/Rail'
 import type { RailGroup } from '../exhibit/Rail'
 import { Header } from '../Header'
@@ -25,6 +25,7 @@ const NAV = [
   ...(AI_SDK ? [{ href: '/ai-sdk', section: '/ai-sdk', label: 'AI SDK', icon: <Orbit size={16} /> }] : []),
   { href: '/system', section: '/system', label: 'System', icon: <Sliders size={16} /> },
   { href: '/changelog', section: '/changelog', label: 'Changelog', icon: <Clock size={16} /> },
+  { href: '/guides', section: '/guides', label: 'Guides', icon: <Note size={16} /> },
 ]
 
 export const scroller = () => document.querySelector<HTMLElement>('[data-scroller]')

@@ -19,6 +19,7 @@ const PLACES = [
   { href: FIRST_BLOCK, section: '/blocks', label: 'Blocks', icon: <I.Table size={14} /> },
   { href: '/templates', section: '/templates', label: 'Templates', icon: <I.Folder size={14} /> },
   { href: '/changelog', section: '/changelog', label: 'Changelog', icon: <I.Clock size={14} /> },
+  { href: '/guides', section: '/guides', label: 'Guides', icon: <I.Note size={14} /> },
 ]
 const OUT = [
   { href: 'https://github.com/ds-spec/detent-ui', label: 'GitHub', icon: <I.Fork size={14} /> },

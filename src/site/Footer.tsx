@@ -17,6 +17,7 @@ const COLUMNS: { title: string; items: Item[] }[] = [
       { href: FIRST_BLOCK, label: 'Blocks', count: BLOCKS.length },
       { href: '/templates', label: 'Templates', count: TEMPLATES.length },
       { href: '/changelog', label: 'Changelog' },
+      { href: '/guides', label: 'Guides' },
     ],
   },
   {

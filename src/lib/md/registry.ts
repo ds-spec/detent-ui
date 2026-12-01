@@ -53,6 +53,7 @@ function renderHome(): string {
       { label: 'Blocks', href: abs('/blocks'), desc: 'Whole screens built from Detent components' },
       { label: 'Templates', href: abs('/templates'), desc: 'Landing pages and full apps' },
       { label: 'Changelog', href: abs('/changelog'), desc: 'Every update, newest first' },
+      { label: 'Guides', href: abs('/guides'), desc: 'Long reads on building the hard parts of an AI product' },
     ]),
   ].join('\n')
 

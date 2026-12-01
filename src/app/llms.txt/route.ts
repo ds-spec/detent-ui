@@ -5,6 +5,7 @@ import { TEMPLATES } from '@/catalog/templates'
 import { CONTACT, RELEASES } from '@/catalog/trust'
 import { SEARCH, searchPhrase } from '@/catalog/search'
 import { BRAND, NAME, DESCRIPTION, TAGLINE } from '@/site/seo'
+import { GUIDES } from '@/catalog/guides'
 
 export function GET() {
   const free = ENTRIES.filter((e) => !isProComponent(e.id))
@@ -67,6 +68,9 @@ export function GET() {
       (t) =>
         `- [${t.name}](${SITE}/templates/${t.id}.md) (${t.form === 'app' ? 'app' : 'landing page'}, ${t.kind}): ${t.line} \`${installCommand(`template-${t.id}`, false)}\``,
     ),
+    '',
+    '## Guides',
+    ...GUIDES.map((g) => `- [${g.title}](${SITE}${g.path}): ${g.line}`),
     '',
     '## Machine-readable',
     `- [Full content](${SITE}/llms-full.txt): Every page concatenated in a single text document`,
