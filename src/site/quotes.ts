@@ -22,6 +22,16 @@ export const VOICES: Voice[] = [
     text: 'Detent is helping Nuanced ship rich UI experiences faster for users. It’s easy to signup and use within your app!',
   },
   {
+    id: 'tyler',
+    name: 'Tyler Primmer',
+    handle: 'ledomestique',
+    role: 'Pro customer, Le Domestique',
+    key: '1',
+    place: 'rail',
+    photo: '/media/quotes/tylerprimmer.jpg',
+    text: 'Detent helps us build extremely fast and have full insights into our product.',
+  },
+  {
     id: 'zihua',
     name: 'Zihua',
     handle: 'luinlee',
