@@ -115,11 +115,13 @@ export function Header() {
                 </Link>
               )
             })}
-            <Link href={STUDIO.href} data-cta="nav-studio" aria-current={studioOn ? 'page' : undefined} className={`${link(studioOn)} gap-2`}>
-              {STUDIO.label}
+            {/* Work with us is off the bar for now; /studio stays live. Put this back to show it again.
+            <Link href={ STUDIO.href} data-cta="nav-studio" aria-current={studioOn ? 'page' : undefined} className={`${link(studioOn)} gap-2`}>
+              { STUDIO.label}
               <NewTag />
               <DitherBar on={studioOn} />
             </Link>
+            */}
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
@@ -192,10 +194,12 @@ function Menu({ path, onClose }: { path: string; onClose: () => void }) {
           {n.label}
         </Link>
       ))}
+      {/* Work with us is off the menu for now.
       <Link href={STUDIO.href} data-cta="menu-studio" onClick={onClose} aria-current={here(STUDIO.section, path) ? 'page' : undefined} className={row(here(STUDIO.section, path))}>
         {STUDIO.label}
         <NewTag />
       </Link>
+      */}
       <a href={`https://github.com/${REPO}`} target="_blank" rel="noopener noreferrer" className={row(false)}>
         <span className="flex items-center gap-3">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden>
