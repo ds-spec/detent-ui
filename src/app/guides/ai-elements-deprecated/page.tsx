@@ -190,7 +190,7 @@ export default async function GuideAiElements() {
 
             <Section id="gaps" title="What was not rebuilt">
               <p className={P}>
-                shadcn/ui did not rebuild about seventeen elements, because few people used them. Your copies keep working, and the docs suggest which shadcn/ui parts to build each one from.
+                shadcn/ui did not rebuild 23 of the files, seven of them the React Flow canvas pieces, because few people used them. Your copies keep working, and the docs suggest which shadcn/ui parts to build each one from.
                 <Note n={3} /> If you depend on one, these are your options:
               </p>
               <ul className="mt-7 divide-y divide-[var(--line)] border-y border-[var(--line)]">
