@@ -132,7 +132,7 @@ function Card({ g, tall = false }: { g: Guide; tall?: boolean }) {
   const Art = ART[g.art]
   return (
     <Link href={g.path} className={`ring-focus group/c relative flex flex-col justify-end overflow-hidden rounded-[6px] bg-surface p-6 shadow-[0_0_0_1px_var(--line)] transition-shadow duration-200 hover:shadow-[0_0_0_1px_var(--line-strong),0_8px_24px_-12px_rgb(0_0_0/0.12)] sm:p-7 ${tall ? 'min-h-[560px] lg:row-span-2 lg:min-h-0' : 'min-h-[400px]'}`}>
-      <Art />
+      <Art tall={tall} />
       <div className="relative sm:max-w-[38%]">
         <p className="text-[clamp(24px,2.1vw,30px)] leading-[1.15] tracking-[-0.035em] text-ink">{g.short}</p>
         <p className="mt-2.5 text-[15.5px] leading-[1.55] text-ink-3">{g.line}</p>

@@ -74,4 +74,67 @@ export function ComparisonArt() {
   )
 }
 
-export const ART = { approvals: ApprovalsArt, comparison: ComparisonArt }
+/* Your components/ai-elements folder after the move: most files have a shadcn/ui pattern now, a few were not rebuilt.
+   Grey says it moved and keeps working; amber says you choose what replaces it. Facts from ui.shadcn.com/docs/ai-elements. */
+const FILES: { file: string; to: string; gone?: boolean }[] = [
+  { file: 'message.tsx', to: 'Message' },
+  { file: 'prompt-input.tsx', to: 'Prompt Input' },
+  { file: 'confirmation.tsx', to: 'Confirmation' },
+  { file: 'audio-player.tsx', to: 'Not rebuilt', gone: true },
+  { file: 'transcription.tsx', to: 'Not rebuilt', gone: true },
+  { file: 'artifact.tsx', to: 'Not rebuilt', gone: true },
+]
+
+/* The whole folder, for the tall bento card: enough rows to carry the card down to its title. Same facts, more of them. */
+const ALL_FILES: { file: string; to: string; gone?: boolean }[] = [
+  { file: 'conversation.tsx', to: 'Chat' },
+  { file: 'message.tsx', to: 'Message' },
+  { file: 'prompt-input.tsx', to: 'Prompt Input' },
+  { file: 'reasoning.tsx', to: 'Reasoning' },
+  { file: 'tool.tsx', to: 'Tool' },
+  { file: 'confirmation.tsx', to: 'Confirmation' },
+  { file: 'sources.tsx', to: 'Sources' },
+  { file: 'model-selector.tsx', to: 'Model Selector' },
+  { file: 'audio-player.tsx', to: 'Not rebuilt', gone: true },
+  { file: 'transcription.tsx', to: 'Not rebuilt', gone: true },
+  { file: 'artifact.tsx', to: 'Not rebuilt', gone: true },
+  { file: 'web-preview.tsx', to: 'Not rebuilt', gone: true },
+]
+
+export function MigratePanel({ className = 'rounded-[10px]', all = false }: { className?: string; all?: boolean }) {
+  return (
+    <div className={`overflow-hidden bg-surface shadow-[0_0_0_1px_var(--line)] ${className}`}>
+      <p className="px-4 py-2.5 font-mono text-[12px] text-ink-3 shadow-[0_1px_0_var(--line)]">components/ai-elements</p>
+      <ul>
+        {(all ? ALL_FILES : FILES).map((f) => (
+          <li key={f.file} className={`items-center gap-4 px-4 py-2.5 text-[13px] shadow-[0_1px_0_var(--line)] last:shadow-none ${all && !FILES.some((s) => s.file === f.file) ? 'hidden lg:grid lg:grid-cols-[1fr_auto]' : 'grid grid-cols-[1fr_auto]'} ${f.gone ? 'bg-[color-mix(in_oklab,#d97706_6%,var(--surface))]' : ''}`}>
+            <span className="font-mono text-[12.5px] text-ink-2">{f.file}</span>
+            {f.gone ? (
+              <span className="flex items-center gap-1.5 text-[12px] text-[#b45309]">
+                <span className="size-1.5 rounded-full bg-[#d97706]" /> {f.to}
+              </span>
+            ) : (
+              <span className="flex items-center gap-1.5 text-[12px] text-ink-3">
+                <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden>
+                  <path d="M2 6h7M6.5 3.5 9 6 6.5 8.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {f.to}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/* In the tall card the whole folder runs down beside the title; in a short card, six rows. */
+export function MigrateArt({ tall = false }: { tall?: boolean }) {
+  return (
+    <div aria-hidden className={`pointer-events-none relative -mr-6 mb-8 [mask-image:linear-gradient(90deg,transparent,#000_30%)] sm:absolute sm:right-0 sm:top-7 sm:mb-0 sm:mr-0 ${tall ? 'sm:w-[58%] sm:max-w-[480px]' : 'sm:w-[56%] sm:max-w-[440px]'}`}>
+      <MigratePanel className="rounded-l-[10px]" all={tall} />
+    </div>
+  )
+}
+
+export const ART: Record<'approvals' | 'comparison' | 'migrate', (p: { tall?: boolean }) => React.JSX.Element> = { approvals: ApprovalsArt, comparison: ComparisonArt, migrate: MigrateArt }

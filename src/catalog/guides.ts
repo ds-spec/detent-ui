@@ -11,10 +11,21 @@ export type Guide = {
   topic: string
   minutes: number
   /** which drawn product moment the card shows (see app/guides/Art.tsx) */
-  art: 'approvals' | 'comparison'
+  art: 'approvals' | 'comparison' | 'migrate'
 }
 
 export const GUIDES: Guide[] = [
+  {
+    path: '/guides/ai-elements-deprecated',
+    title: 'AI Elements Is Being Deprecated: What to Do With the Code You Copied',
+    short: 'After AI Elements',
+    line: 'Vercel’s AI Elements moves to shadcn/ui. What keeps working, what has no replacement, and what to use instead.',
+    date: 'Dec 2, 2026',
+    iso: '2026-12-02',
+    topic: 'AI SDK',
+    minutes: 4,
+    art: 'migrate',
+  },
   {
     path: '/guides/human-in-the-loop-approvals',
     title: 'Human-in-the-Loop Approvals for AI Agents in React (AI SDK)',
