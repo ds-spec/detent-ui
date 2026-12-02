@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { page } from '@/site/seo'
 import { SitePage } from '@/site/sheets'
-import { Studio } from '@/site/studio/Studio'
+import { STUDIO_BLACK, Studio } from '@/site/studio/Studio'
 
 export const metadata: Metadata = page({
   title: 'Detent Studio: we design and build AI products that look funded',
@@ -13,8 +13,11 @@ export const metadata: Metadata = page({
 /** Work with us: Detent Studio, the people behind the library, for hire. */
 export default function StudioPage() {
   return (
-    <SitePage>
-      <Studio />
-    </SitePage>
+    <div className="studio-page">
+      <style>{STUDIO_BLACK}</style>
+      <SitePage>
+        <Studio />
+      </SitePage>
+    </div>
   )
 }

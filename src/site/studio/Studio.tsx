@@ -1189,7 +1189,7 @@ function CompShip({ t }: { t: Tone }) {
 const WORK_STEPS: { when: string; title: string; link: string; facts: string[]; tone: string; comp: (p: { t: Tone }) => ReactNode }[] = [
   { when: 'Day 1', title: 'Book a call and get honest notes on your site', link: 'Book a call', facts: ['Thirty minutes on video', 'Notes on your current site', 'A date it has to ship'], tone: 'ember', comp: CompCall },
   { when: 'Week 1', title: 'Agree a fixed plan before anything starts', link: 'See pricing', facts: ['Every screen in writing', 'One fixed price', '50% to start design'], tone: 'teal', comp: CompPlan },
-  { when: 'Weeks 2 to 5', title: 'Watch your product get built, screen by screen', link: 'See the work', facts: ['A preview for every screen', 'Code in your repo from day one', 'Unlimited revisions in the build weeks'], tone: 'moss', comp: CompBuild },
+  { when: 'Weeks 2 to 5', title: 'Watch your product get built, screen by screen', link: 'See the work', facts: ['A preview for every screen', 'Code in your repo from day one', 'Revision rounds set in the plan'], tone: 'moss', comp: CompBuild },
   { when: 'Launch', title: 'Ship it live, and keep every line of code', link: 'Book a call', facts: ['Live on your domain', 'Checked on every screen', 'A handoff call for your team'], tone: 'sand', comp: CompShip },
 ]
 function HowWeWork() {
@@ -1284,7 +1284,7 @@ const PACKAGES = [
       "Custom design in your brand, desktop and phone",
       "Built in Next.js and Tailwind, live on your domain",
       "Dark and light mode, motion worked out",
-      "Unlimited revisions in the build weeks",
+      "Two revision rounds",
     ],
   },
   {
@@ -1298,7 +1298,7 @@ const PACKAGES = [
       "Dashboards and charts on your real data",
       "React components in your codebase",
       "Loading, empty and error states done",
-      "Unlimited revisions in the build weeks",
+      "Three revision rounds",
     ],
     lit: true,
   },
@@ -1312,7 +1312,7 @@ const PACKAGES = [
       "Everything in both packages",
       "One type, colour and component set",
       "Connected to your existing API",
-      "Unlimited revisions in the build weeks",
+      "Three revision rounds",
       "Two weeks of support after launch",
     ],
   },
@@ -1469,7 +1469,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "How many revisions do I get?",
-    "As many as you need inside the build weeks, on the agreed scope. Send your notes as one list per preview and we work them all in before the next one. A new direction, new pages or new features are not revisions: we price them first, in writing, and they move the date. After launch, changes are new work.",
+    "Two rounds for a landing page, three for product UI or landing plus product, across the whole project. A round is one full list of notes on a preview, sent together, and we work it all in before the next one. Extra rounds, a new direction, new pages or new features are priced first, in writing, and they move the date. After launch, changes are new work, quoted or hourly.",
   ],
   [
     "Is this a Detent template with my logo on it?",
@@ -1485,7 +1485,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "How does paying work?",
-    "50% when we start, and the rest in parts as screens ship. The exact split is in the written plan, before you pay anything.",
+    "50% when we start, and the rest in parts as screens ship. The exact split is in the written plan, before you pay anything. If you change your mind before work starts, you get it all back. Once design starts, payments are not refundable.",
   ],
   [
     "Can my engineers keep building on it?",
@@ -1618,9 +1618,9 @@ function KindWords() {
         </div>
       </div>
       <div className={`${WRAP} !max-w-[1240px] mt-4`}>
-        <ul className={`${card} grid grid-cols-2 md:grid-cols-4`}>
+        <ul className={`${card} grid sm:grid-cols-3`}>
           {PROOF.map(([n, l], i) => (
-            <li key={l} className={`px-7 py-6 ${i ? 'border-l border-[var(--faint)]' : ''} ${i === 2 ? 'max-md:border-l-0 max-md:border-t' : ''} ${i === 3 ? 'max-md:border-t' : ''}`}>
+            <li key={l} className={`px-7 py-6 ${i ? 'border-[var(--faint)] max-sm:border-t sm:border-l' : ''}`}>
               <p className="text-[34px] leading-none tracking-[-0.05em] text-ink">{n}</p>
               <p className="mt-2 text-[13px] text-ink-3">{l}</p>
             </li>
@@ -1636,8 +1636,12 @@ const PROOF: [string, string][] = [
   ['61', 'Components, blocks and templates shipped'],
   ['1,000+', 'Bookmarks on one block, on X'],
   ['#8', 'Featured in Shadcn Weekly'],
-  ['2', 'Builds taken a month'],
 ]
+
+/* The page follows the theme. In dark mode it is black end to end: header, every sheet and the footer sit on one
+   black ground. Pages wrap SitePage in .studio-page and render this style. */
+export const STUDIO_BLACK =
+  'html[data-theme="dark"], html[data-theme="dark"] body { background: #000 } [data-theme="dark"] .studio-page { --bg: #000; --ground: #000; --leaf: #000; --leaf-edge: none }'
 
 export function Studio() {
   return (
