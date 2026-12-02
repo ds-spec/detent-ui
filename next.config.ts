@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // A guessed URL Google found and logged as a 404: pricing lives on /pro.
+      { source: '/pricing', destination: '/pro', permanent: true },
       { source: '/components/stats', destination: '/components/metric', permanent: true },
       { source: '/components/cropper', destination: '/components', permanent: true },
       { source: '/blocks/feature-story', destination: '/blocks', permanent: true },
