@@ -40,7 +40,18 @@ const SECTIONS = [
   { id: 'move', name: 'Moving one file' },
   { id: 'gaps', name: 'What was not rebuilt' },
   { id: 'new', name: 'Starting a new project' },
+  { id: 'finished', name: 'Finished pieces' },
   { id: 'notes', name: 'Notes' },
+]
+
+/* Only the files where Detent ships a real counterpart; everything else is shadcn/ui's to replace. */
+const DETENT: { file: string; name: string; href: string; pro?: boolean }[] = [
+  { file: 'prompt-input.tsx', name: 'Prompt box', href: '/components/prompt' },
+  { file: 'model-selector.tsx', name: 'Model & effort', href: '/components/models' },
+  { file: 'audio-player.tsx, transcription.tsx', name: 'Voice note', href: '/components/voicenote' },
+  { file: 'confirmation.tsx', name: 'Agent chat, with tool approvals', href: '/blocks/agent-chat', pro: true },
+  { file: 'artifact.tsx, canvas.tsx', name: 'Agent canvas', href: '/components/agent-canvas', pro: true },
+  { file: 'Not in AI Elements', name: 'Diff review, for code an agent wants to change', href: '/components/diff' },
 ]
 
 const P = 'mt-5 text-[17px] leading-[28px] tracking-[-0.01em] text-[color-mix(in_oklab,var(--ink)_90%,transparent)]'
@@ -247,6 +258,24 @@ export default async function GuideAiElements() {
                 </Link>
                 .
               </p>
+            </Section>
+
+            <Section id="finished" title="If you want finished pieces instead">
+              <p className={P}>
+                shadcn/ui covers most files, and for those its version is the one to use. Where you would rather install something with its motion and states already worked out, these are the Detent
+                pieces that do the same job. Everything else on the list has no Detent counterpart.
+              </p>
+              <ul className="mt-7 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+                {DETENT.map((d) => (
+                  <li key={d.file} className="grid gap-1 py-4 sm:grid-cols-[1fr_1.2fr_72px] sm:items-baseline sm:gap-6">
+                    <span className="font-mono text-[13.5px] text-ink-2 [overflow-wrap:anywhere]">{d.file}</span>
+                    <Link href={d.href} className={`${A} justify-self-start text-[15px] text-ink`}>
+                      {d.name}
+                    </Link>
+                    <span className="text-[13px] text-ink-3">{d.pro ? 'Pro' : 'Free, MIT'}</span>
+                  </li>
+                ))}
+              </ul>
             </Section>
 
             <Section id="notes" title="Notes">
