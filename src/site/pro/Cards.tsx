@@ -59,7 +59,7 @@ export function PricingCards({ cta = 'cards' }: { cta?: string }) {
   const price = priceWith(promo, plan.price)
   const sale = promo?.name ?? null
   return (
-    <div className="mx-auto grid w-full max-w-[920px] gap-3 md:grid-cols-2">
+    <div className="mx-auto grid w-full max-w-[920px] gap-3 text-left md:grid-cols-2">
       <div className="flex flex-col rounded-[28px] bg-surface p-7 shadow-[var(--card-edge)] max-md:order-last sm:p-8">
         <p className="text-[20px] tracking-[-0.025em] text-ink">Free</p>
         <p className="mt-6 flex items-baseline gap-2">
