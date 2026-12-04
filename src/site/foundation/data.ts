@@ -28,7 +28,7 @@ export const GROUPS: { name: string; pages: PageInfo[] }[] = [
   {
     name: 'Primitives',
     pages: [
-      { slug: 'button', title: 'Button', line: 'One action in four weights, three sizes and every state, on the tokens locked Dec 4.', step: 5 },
+      { slug: 'button', title: 'Button', line: 'One action in four weights, three sizes and every state.', step: 5 },
       { slug: 'input', title: 'Input', line: 'Fields, text areas and the label and note around them. Same heights as Button.', step: 5 },
       { slug: 'segmented', title: 'Segmented', line: 'Pick one of a few ways to show the same thing, in place.', step: 5 },
       { slug: 'tabs', title: 'Tabs', line: 'Move between the views of one page.', step: 5 },
