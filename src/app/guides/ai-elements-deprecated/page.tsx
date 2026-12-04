@@ -20,7 +20,10 @@ const TITLE = G.title
 const LEDE =
   'Vercel’s AI Elements is deprecated at the end of November 2026 and moves to shadcn/ui. Code you already copied keeps working, so you don’t have to migrate. What changes is where new patterns come from, and which elements were not rebuilt.'
 
-export const metadata: Metadata = page({ title: TITLE, absolute: true, description: LEDE, path: PATH })
+/* What shows under the title in search: kept under 155 characters so Google doesn't cut it. */
+const DESC = 'AI Elements moves to shadcn/ui. Your copied code keeps working. What moved, which 23 files were not rebuilt, and what to use instead.'
+
+export const metadata: Metadata = page({ title: TITLE, absolute: true, description: DESC, path: PATH })
 
 const articleGraph = () => ({
   '@context': 'https://schema.org',
@@ -252,11 +255,18 @@ export default async function GuideAiElements() {
                 <Link href="/blocks/agent-chat" className={A}>
                   Agent chat
                 </Link>{' '}
-                with tool approvals (Pro). They use the same AI SDK hooks, so they sit beside shadcn/ui patterns without conflict. For approvals specifically, see{' '}
+                with tool approvals (Pro). They install with the shadcn CLI, so they sit beside shadcn/ui patterns without conflict. For approvals specifically, see{' '}
                 <Link href="/guides/human-in-the-loop-approvals" className={A}>
                   Agents that ask first
                 </Link>
                 .
+              </p>
+              <p className={P}>
+                <Lead>Comparing all of them?</Lead> The{' '}
+                <Link href="/guides/ai-elements-alternatives" className={A}>
+                  AI Elements alternatives
+                </Link>{' '}
+                guide puts six libraries side by side, with price, licence, AI SDK support and what each covers.
               </p>
             </Section>
 

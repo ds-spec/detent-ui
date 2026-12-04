@@ -21,7 +21,10 @@ const G = guide(PATH)
 const TITLE = G.title
 const LEDE = 'An agent that can refund an order, send an email or delete a record should ask first. With the AI SDK that takes three small changes: mark the tool on the server, show the request in the chat, and send the answer back.'
 
-export const metadata: Metadata = page({ title: TITLE, absolute: true, description: LEDE, path: PATH })
+/* What shows under the title in search: kept under 155 characters so Google doesn't cut it. */
+const DESC = 'Make an AI agent ask before it refunds, sends or deletes. Tool approvals with the AI SDK in React: three small changes, with a live demo.'
+
+export const metadata: Metadata = page({ title: TITLE, absolute: true, description: DESC, path: PATH })
 
 const articleGraph = () => ({
   '@context': 'https://schema.org',
@@ -182,6 +185,17 @@ export default async function GuideApprovals() {
                   Diff review
                 </Link>{' '}
                 does the same ask-first job for code an agent wants to change.
+              </p>
+              <p className={P}>
+                Choosing a library for the rest of the chat? See{' '}
+                <Link href="/guides/ai-elements-alternatives" className={A}>
+                  AI Elements alternatives
+                </Link>
+                , six libraries compared, and{' '}
+                <Link href="/guides/ai-elements-deprecated" className={A}>
+                  what the AI Elements deprecation means
+                </Link>{' '}
+                for code you already copied.
               </p>
             </Section>
 

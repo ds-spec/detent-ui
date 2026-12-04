@@ -137,4 +137,45 @@ export function MigrateArt({ tall = false }: { tall?: boolean }) {
   )
 }
 
-export const ART: Record<'approvals' | 'comparison' | 'migrate', (p: { tall?: boolean }) => React.JSX.Element> = { approvals: ApprovalsArt, comparison: ComparisonArt, migrate: MigrateArt }
+/* The libraries people move to after AI Elements, with what each one is: a pattern set, a runtime, a kit, finished pieces.
+   Same facts as the alternatives guide (checked Dec 4, 2026); our row lit as on the comparison card. */
+export const ALTS: { name: string; kind: string; price: string; ours?: boolean }[] = [
+  { name: 'shadcn/ui AI Elements', kind: 'Patterns', price: 'Free' },
+  { name: 'assistant-ui', kind: 'Runtime + UI', price: 'Free' },
+  { name: 'prompt-kit', kind: 'Chat kit', price: 'Free' },
+  { name: 'CopilotKit', kind: 'Agent framework', price: 'Free' },
+  { name: 'ElevenLabs UI', kind: 'Voice kit', price: 'Free' },
+  { name: 'Detent UI', kind: 'Finished pieces', price: 'Free + $99', ours: true },
+]
+
+export function AltPanel({ className = 'rounded-[10px]' }: { className?: string }) {
+  return (
+    <div className={`overflow-hidden bg-surface shadow-[0_0_0_1px_var(--line)] ${className}`}>
+      <p className="px-4 py-2.5 text-[12px] text-ink-3 shadow-[0_1px_0_var(--line)]">After AI Elements</p>
+      <ul>
+        {ALTS.map((a) => (
+          <li key={a.name} className={`grid grid-cols-[1fr_auto_76px] items-center gap-4 px-4 py-2.5 text-[13px] shadow-[0_1px_0_var(--line)] last:shadow-none ${a.ours ? 'bg-[color-mix(in_oklab,var(--accent)_7%,var(--surface))]' : ''}`}>
+            <span className={a.ours ? 'text-ink' : 'text-ink-2'}>{a.name}</span>
+            <span className="text-[12px] text-ink-3">{a.kind}</span>
+            <span className="tnum justify-self-end text-[12.5px] text-ink">{a.price}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export function AlternativesArt() {
+  return (
+    <div aria-hidden className="pointer-events-none relative -mr-6 mb-8 [mask-image:linear-gradient(90deg,transparent,#000_30%)] sm:absolute sm:right-0 sm:top-7 sm:mb-0 sm:mr-0 sm:w-[56%] sm:max-w-[440px]">
+      <AltPanel className="rounded-l-[10px]" />
+    </div>
+  )
+}
+
+export const ART: Record<'approvals' | 'comparison' | 'migrate' | 'alternatives', (p: { tall?: boolean }) => React.JSX.Element> = {
+  approvals: ApprovalsArt,
+  comparison: ComparisonArt,
+  migrate: MigrateArt,
+  alternatives: AlternativesArt,
+}

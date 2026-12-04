@@ -208,7 +208,8 @@ export default function PremiumShadcnComponents() {
               <PriceTable rows={ROWS} />
             </div>
             <p className="mt-5 text-[13.5px] leading-[1.6] text-ink-3">
-              Building the inside of a product rather than a landing page? <Link href="#detent" className={A}>See Detent’s section</Link>, or <Link href="/pro" data-cta="seo-premium-table" className={A}>Detent Pro</Link> at ${PLANS[0].price}, once.
+              Building the inside of a product rather than a landing page? <Link href="#detent" className={A}>See Detent’s section</Link>, or <Link href="/pro" data-cta="seo-premium-table" className={A}>Detent Pro</Link> at ${PLANS[0].price}, once. Free AI chat libraries are compared in{' '}
+              <Link href="/guides/ai-elements-alternatives" className={A}>AI Elements alternatives</Link>.
             </p>
           </section>
 

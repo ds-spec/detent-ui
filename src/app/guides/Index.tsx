@@ -164,8 +164,9 @@ export function Index({ guides }: { guides: Guide[] }) {
   const shown = guides
     .filter((g) => (topic === 'all' || g.topic === topic) && (!q.trim() || `${g.title} ${g.line} ${g.topic}`.toLowerCase().includes(q.trim().toLowerCase())))
     .sort((a, b) => (order === 'new' ? b.iso.localeCompare(a.iso) : a.iso.localeCompare(b.iso)))
-  // Vercel's bento: with three or more, the newest runs the full height on the left and two stack beside it
-  const bento = shown.length >= 3
+  // Vercel's bento: with an odd count of three or more, the newest runs the full height on the left and two stack beside it;
+  // an even count fills a plain grid, so no card is left alone on the last row
+  const bento = shown.length >= 3 && shown.length % 2 === 1
 
   return (
     <>

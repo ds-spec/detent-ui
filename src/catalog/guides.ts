@@ -11,10 +11,21 @@ export type Guide = {
   topic: string
   minutes: number
   /** which drawn product moment the card shows (see app/guides/Art.tsx) */
-  art: 'approvals' | 'comparison' | 'migrate'
+  art: 'approvals' | 'comparison' | 'migrate' | 'alternatives'
 }
 
 export const GUIDES: Guide[] = [
+  {
+    path: '/guides/ai-elements-alternatives',
+    title: 'AI Elements Alternatives (2026): 6 AI Chat UI Libraries Compared',
+    short: 'AI Elements alternatives',
+    line: 'Six libraries for AI chat UI in React, what each one covers, what it costs, and which to pick.',
+    date: 'Dec 4, 2026',
+    iso: '2026-12-04',
+    topic: 'Comparisons',
+    minutes: 6,
+    art: 'alternatives',
+  },
   {
     path: '/guides/ai-elements-deprecated',
     title: 'AI Elements Is Being Deprecated: What to Do With the Code You Copied',
