@@ -4,6 +4,7 @@ import { BLOCKS } from '@/catalog/blocks'
 import { TEMPLATES } from '@/catalog/templates'
 import { Missing, Nearest, SearchPill } from './NotFoundParts'
 import type { Page } from './NotFoundParts'
+import { buttonLook } from '@/ui/look'
 
 const plain = (p: string): Page => ({ path: p, href: p })
 
@@ -27,7 +28,7 @@ export function NotFound() {
           <Nearest pages={PAGES} />
         </div>
         <div className="mt-9 flex max-w-full flex-wrap items-center justify-center gap-3">
-          <Link href="/" className="ring-focus flex h-11 items-center rounded-full bg-ink px-6 text-callout font-medium text-surface transition-opacity duration-150 hover:opacity-90">
+          <Link href="/" {...buttonLook({ variant: 'primary', size: 'lg' })}>
             Back to home
           </Link>
           <SearchPill />

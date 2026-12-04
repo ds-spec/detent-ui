@@ -2,14 +2,17 @@
 
 import { useState } from 'react'
 import type { ReactNode } from 'react'
+import { BTN } from '@/site/shell/side'
 
 export const WRAP = 'mx-auto w-full max-w-[1040px] px-5'
 export const H2 = 'text-center text-[clamp(30px,3.4vw,46px)] font-normal leading-[1.04] tracking-[-0.05em] text-ink'
 export const SECTION = 'py-20 sm:py-28'
-export const PILL = 'ring-focus inline-flex h-[42px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-5 text-[14px] transition-[background-color,transform] duration-150 active:scale-[0.97]'
-export const PILL_DARK = `${PILL} bg-ink text-surface`
-export const PILL_SOFT = `${PILL} bg-[color-mix(in_oklch,var(--ink)_5%,transparent)] text-ink hover:bg-[color-mix(in_oklch,var(--ink)_8%,transparent)]`
-export const PILL_PRO = `${PILL} bg-[var(--accent)] text-white hover:bg-[color-mix(in_oklch,var(--accent)_90%,black)]`
+/* The home's buttons, on the Button primitive's lg size (36px, 6px radius, 14px Inter 500). Blue is for
+   selection and focus, so the Pro button is ink like every other main action. */
+export const PILL = 'ring-focus inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[6px] px-3.5 text-[14px] font-medium tracking-[-0.012em] transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.97]'
+export const PILL_DARK = `${PILL} ${BTN.accent}`
+export const PILL_SOFT = `${PILL} ${BTN.plate}`
+export const PILL_PRO = PILL_DARK
 
 export function ProBadge() {
   return <span className="rounded-[6px] bg-ink px-1.5 text-[11px] font-medium leading-[20px] text-surface">Pro</span>
@@ -19,7 +22,7 @@ export function ProBadge() {
 export function Leaf({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <div className="px-2.5 sm:px-5">
-      <div className={`mx-auto max-w-[1440px] rounded-[26px] sm:rounded-[36px] ${className}`} style={{ background: 'var(--leaf)', boxShadow: 'var(--leaf-edge)' }}>
+      <div className={`mx-auto max-w-[1440px] rounded-[12px] sm:rounded-[12px] ${className}`} style={{ background: 'var(--leaf)', boxShadow: 'var(--leaf-edge)' }}>
         {children}
       </div>
     </div>

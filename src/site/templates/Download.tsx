@@ -47,7 +47,7 @@ export function DownloadStarter({ id, name }: { id: string; name: string }) {
   }
 
   const button = (
-    <button type="submit" disabled={state.kind === 'busy'} className="ring-focus flex h-9 w-full items-center justify-center gap-1.5 rounded-[10px] bg-ink text-footnote font-medium text-surface transition-[opacity,transform] duration-150 enabled:hover:opacity-90 enabled:active:scale-[0.97] disabled:opacity-60">
+    <button type="submit" disabled={state.kind === 'busy'} className="ring-focus flex h-9 w-full items-center justify-center gap-1.5 rounded-[8px] bg-ink text-footnote font-medium text-surface transition-[opacity,transform] duration-150 enabled:hover:opacity-90 enabled:active:scale-[0.97] disabled:opacity-60">
       {state.kind === 'busy' ? 'Getting it ready…' : state.kind === 'done' ? (
         <>
           <Check size={13} /> Downloaded
@@ -59,7 +59,7 @@ export function DownloadStarter({ id, name }: { id: string; name: string }) {
   )
 
   return (
-    <div className="mt-8 max-w-[320px] rounded-[16px] p-4 shadow-[inset_0_0_0_1px_var(--line)]">
+    <div className="mt-8 max-w-[320px] rounded-[12px] p-4 shadow-[inset_0_0_0_1px_var(--line)]">
       <p className="text-headline text-ink">Starting fresh?</p>
       <p className="mt-1 text-footnote leading-[1.55] text-ink-3">Download {name} as a whole Next.js project: unzip, npm install, npm run dev.</p>
       {owns ? (
@@ -98,7 +98,7 @@ export function DownloadStarter({ id, name }: { id: string; name: string }) {
                 autoComplete="off"
                 autoFocus
                 spellCheck={false}
-                className="ring-focus h-9 rounded-[10px] bg-surface-2 px-3 font-mono text-footnote text-ink placeholder:font-sans placeholder:text-ink-3"
+                className="ring-focus h-9 rounded-[8px] bg-surface-2 px-3 font-mono text-footnote text-ink placeholder:font-sans placeholder:text-ink-3"
               />
               {button}
             </form>

@@ -38,7 +38,7 @@ const GLYPH: Record<string, ReactNode> = {
   onboarding: <I.Plane size={13} />, 'sign-in': <I.Shield size={13} />, billing: <I.Bag size={13} />,
 }
 
-const row = 'ring-focus flex h-[30px] items-center gap-2.5 rounded-[7px] px-2 text-[13.5px] transition-colors duration-100'
+const row = 'ring-focus flex h-[30px] items-center gap-2.5 rounded-[6px] px-2 text-[13.5px] transition-colors duration-100'
 
 export function SideNext({ groups, current, onPick, preview, label = 'Components' }: { groups: RailGroup[]; current: string; onPick: (id: string) => void; preview?: Parameters<typeof usePeek>[1]; label?: string }) {
   const path = usePathname()
@@ -82,7 +82,7 @@ export function SideNext({ groups, current, onPick, preview, label = 'Components
           ))}
         </nav>
 
-        <label className="mt-6 flex h-[30px] items-center gap-2 rounded-[7px] px-2 text-[13px] text-ink-3 focus-within:bg-[var(--shell-hover)]">
+        <label className="mt-6 flex h-[30px] items-center gap-2 rounded-[6px] px-2 text-[13px] text-ink-3 focus-within:bg-[var(--shell-hover)]">
           <I.Search size={13} />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={count === 1 ? `Filter 1 ${label.toLowerCase().replace(/s$/, '')}` : `Filter ${count} ${label.toLowerCase()}`} className="w-full bg-transparent text-ink outline-none placeholder:text-ink-3" />
         </label>
@@ -107,8 +107,8 @@ export function SideNext({ groups, current, onPick, preview, label = 'Components
       {card}
       <ForPlan
         none={
-          <Link href="/pro" className="ring-focus group/pro mt-1 flex items-center gap-2 rounded-[10px] px-2.5 py-2 text-[12.5px] text-ink-2 transition-colors hover:bg-[var(--shell-hover)] hover:text-ink">
-            <span className="rounded-[5px] bg-[var(--accent)] px-1.5 text-[10.5px] font-medium leading-[18px] text-white">Pro</span>
+          <Link href="/pro" className="ring-focus group/pro mt-1 flex items-center gap-2 rounded-[8px] px-2.5 py-2 text-[12.5px] text-ink-2 transition-colors hover:bg-[var(--shell-hover)] hover:text-ink">
+            <span className="rounded-[4px] bg-[var(--accent)] px-1.5 text-[10.5px] font-medium leading-[18px] text-white">Pro</span>
             Pricing
             <span className="ml-auto text-ink-3"><PriceNow value={PLANS[0].price} /></span>
             <I.ArrowRight size={12} className="text-ink-3" />

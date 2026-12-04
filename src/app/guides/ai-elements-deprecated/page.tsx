@@ -58,14 +58,14 @@ const DETENT: { file: string; name: string; href: string; pro?: boolean }[] = [
 ]
 
 const P = 'mt-5 text-[17px] leading-[28px] tracking-[-0.01em] text-[color-mix(in_oklab,var(--ink)_90%,transparent)]'
-const A = 'ring-focus rounded-[3px] underline decoration-[var(--line-strong)] underline-offset-[4px] transition-colors duration-150 hover:decoration-ink'
+const A = 'ring-focus rounded-[4px] underline decoration-[var(--line-strong)] underline-offset-[4px] transition-colors duration-150 hover:decoration-ink'
 
 async function paint(code: string) {
   'use cache'
   return codeToHtml(code.replace(/^\/\/ \S+\n/, ''), { lang: 'tsx', themes: { light: 'github-light', dark: 'github-dark-default' }, defaultColor: false })
 }
 
-const Code = ({ children }: { children: ReactNode }) => <code className="rounded-[5px] bg-surface-2 px-1 py-px font-mono text-[14px] [overflow-wrap:anywhere]">{children}</code>
+const Code = ({ children }: { children: ReactNode }) => <code className="rounded-[4px] bg-surface-2 px-1 py-px font-mono text-[14px] [overflow-wrap:anywhere]">{children}</code>
 const Lead = ({ children }: { children: ReactNode }) => <span className="font-medium text-ink">{children}</span>
 const Out = ({ href, children }: { href: string; children: ReactNode }) => (
   <a href={href} className={A} target="_blank" rel="noreferrer">
@@ -74,7 +74,7 @@ const Out = ({ href, children }: { href: string; children: ReactNode }) => (
 )
 const Note = ({ n }: { n: number }) => (
   <sup className="ml-px">
-    <a href={`#note-${n}`} id={`ref-${n}`} className="ring-focus rounded-[3px] px-px text-[12px] text-ink-3 transition-colors duration-150 hover:text-ink">
+    <a href={`#note-${n}`} id={`ref-${n}`} className="ring-focus rounded-[4px] px-px text-[12px] text-ink-3 transition-colors duration-150 hover:text-ink">
       {n}
     </a>
   </sup>

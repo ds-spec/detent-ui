@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Geist_Mono, Inter } from 'next/font/google'
 import './globals.css'
+import './primitives.css'
 import { SITE } from '@/catalog/pro'
 import { Analytics } from '@/site/Analytics'
 import { BuyGate } from '@/site/BuyGate'
 import { Providers } from '@/site/Providers'
 import { DESCRIPTION, NAME, TAGLINE } from '@/site/seo'
 
-const sans = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
+// Inter is the system face (locked Dec 4); Geist Mono stays for labels.
+const sans = Inter({ subsets: ['latin'], axes: ['opsz'], variable: '--font-inter', display: 'swap' })
 const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap', preload: false })
 
 export const metadata: Metadata = {

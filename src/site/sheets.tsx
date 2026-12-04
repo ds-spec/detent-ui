@@ -43,4 +43,4 @@ export function BandHead({ as = 'h2', title, quiet, line, tag, children }: { as?
   )
 }
 
-export const card = 'rounded-[22px] bg-surface p-6 shadow-[var(--card-edge)]'
+export const card = 'rounded-[12px] bg-surface p-6 shadow-[var(--card-edge)]'

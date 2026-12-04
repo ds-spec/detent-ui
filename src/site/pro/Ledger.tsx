@@ -15,6 +15,7 @@ import { ArrowRight } from '@/lab/icons'
 import { BLOCK_VIEWS, TEMPLATE_VIEWS } from '@pro'
 import { Backdrop, Window } from '../blocks/Studio'
 import { Fit } from '../Fit'
+import { buttonLook } from '@/ui/look'
 
 type Item = { id: string; name: string; line: string; days: number; href: string; stage: () => ReactNode }
 
@@ -129,7 +130,7 @@ export function Ledger() {
   const item = hot ? ALL.find((i) => i.id === hot) : null
 
   return (
-    <div className="overflow-hidden rounded-[28px] bg-surface shadow-[var(--card-edge)]" onPointerLeave={leave}>
+    <div className="overflow-hidden rounded-[12px] bg-surface shadow-[var(--card-edge)]" onPointerLeave={leave}>
       {GROUPS.map((g) => {
         const sum = g.items.reduce((n, i) => n + i.days, 0)
         const open = more.includes(g.name)
@@ -189,7 +190,7 @@ export function Ledger() {
             <span className="block text-[13.5px] text-ink-3">With Pro</span>
             <span className="tnum block text-[32px] leading-none tracking-[-0.04em] text-ink"><Price value={pro.price} /></span>
           </p>
-          <a href="#pricing" className="ring-focus flex h-11 items-center rounded-full bg-ink px-5 text-[14px] font-medium text-surface transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.97]">
+          <a href="#pricing" {...buttonLook({ variant: 'primary', size: 'lg' })}>
             {pro.cta}
           </a>
         </div>
@@ -200,7 +201,7 @@ export function Ledger() {
           <motion.div
             key="peek"
             aria-hidden
-            className="pointer-events-none fixed left-0 top-0 z-50 w-[360px] overflow-hidden rounded-[18px] bg-surface shadow-modal"
+            className="pointer-events-none fixed left-0 top-0 z-50 w-[360px] overflow-hidden rounded-[12px] bg-surface shadow-modal"
             style={{ x: sx, y: sy }}
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}

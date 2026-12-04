@@ -17,6 +17,7 @@ import { useSite } from '../Providers'
 import { SideNext } from './SideNext'
 import { BTN, useSideNew } from './side'
 import { PanelIcon, STRIP_GAP, STRIP_W, Strip } from './Strip'
+import { Tooltip } from '@/ui/Hint'
 
 const NAV = [
   { href: FIRST_COMPONENT, section: '/components', label: 'Components', icon: <Layers size={16} /> },
@@ -54,9 +55,11 @@ export function Shell({ list, bar, children, bare = false }: { list: ReactNode; 
             <span className="text-[15px] font-medium tracking-[-0.02em] text-ink">Detent</span>
           </Link>
           <span className="flex-1" />
-          <button type="button" onClick={openSearch} data-search aria-label="Search (⌘K)" title="Search  ⌘K" className="ring-focus grid size-8 place-items-center rounded-[8px] text-ink-3 transition-[background-color,color,transform] duration-150 hover:bg-[var(--shell-hover)] hover:text-ink active:scale-[0.97]">
+          <Tooltip content="Search" shortcut={['⌘', 'K']} side="bottom">
+          <button type="button" onClick={openSearch} data-search aria-label="Search (⌘K)" className="ring-focus grid size-8 place-items-center rounded-[8px] text-ink-3 transition-[background-color,color,transform] duration-150 hover:bg-[var(--shell-hover)] hover:text-ink active:scale-[0.97]">
             <Search size={15} />
           </button>
+          </Tooltip>
         </div>
         <nav aria-label="Main" className="mt-3 flex flex-col gap-px pr-3">
           {NAV.map((n) => {
@@ -73,8 +76,8 @@ export function Shell({ list, bar, children, bare = false }: { list: ReactNode; 
         <div className="flex min-h-0 flex-1 flex-col">{list}</div>
         <ForPlan
           none={
-            <Link href="/pro" className="ring-focus group/pro mr-3 mt-2 flex items-center gap-2 rounded-[10px] px-2.5 py-2 text-[12.5px] text-ink-2 transition-colors hover:bg-[var(--shell-hover)] hover:text-ink active:bg-[var(--shell-on)]">
-              <span className="rounded-[5px] bg-ink px-1.5 text-[10.5px] font-medium leading-[18px] text-surface">Pro</span>
+            <Link href="/pro" className="ring-focus group/pro mr-3 mt-2 flex items-center gap-2 rounded-[8px] px-2.5 py-2 text-[12.5px] text-ink-2 transition-colors hover:bg-[var(--shell-hover)] hover:text-ink active:bg-[var(--shell-on)]">
+              <span className="rounded-[4px] bg-ink px-1.5 text-[10.5px] font-medium leading-[18px] text-surface">Pro</span>
               Pricing
               <span className="ml-auto text-ink-3"><PriceNow value={PLANS[0].price} /></span>
               <ArrowRight size={12} className="text-ink-3 transition-transform duration-150 group-hover/pro:translate-x-0.5" />
@@ -85,7 +88,7 @@ export function Shell({ list, bar, children, bare = false }: { list: ReactNode; 
       )}
 
       <div className="min-w-0 lg:h-dvh lg:py-2 lg:pr-2">
-        <div data-scroller className="relative lg:h-full lg:overflow-y-auto lg:rounded-[18px] lg:[scrollbar-width:thin]" style={{ background: 'var(--panel)', boxShadow: 'var(--panel-edge)' }}>
+        <div data-scroller className="relative lg:h-full lg:overflow-y-auto lg:rounded-[12px] lg:[scrollbar-width:thin]" style={{ background: 'var(--panel)', boxShadow: 'var(--panel-edge)' }}>
           <div className={`sticky top-0 z-30 hidden h-[52px] items-center gap-3 px-6 ${side && rail?.groups ? '' : 'lg:flex'}`} style={{ background: 'color-mix(in oklch, var(--panel) 88%, transparent)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', boxShadow: 'inset 0 -1px 0 var(--line)' }}>
             {bar}
             <span className="flex-1" />
@@ -133,14 +136,14 @@ function Bare({ rail, children }: { rail: { groups: RailGroup[]; current: string
     m.addEventListener('change', on)
     return () => m.removeEventListener('change', on)
   }, [])
-  const tool = 'ring-focus grid size-9 place-items-center rounded-[10px] text-ink-3 transition-[background-color,color,transform] duration-150 hover:bg-[var(--shell-hover)] hover:text-ink active:scale-[0.94]'
+  const tool = 'ring-focus grid size-9 place-items-center rounded-[8px] text-ink-3 transition-[background-color,color,transform] duration-150 hover:bg-[var(--shell-hover)] hover:text-ink active:scale-[0.94]'
   return (
     <div className="lg:fixed lg:inset-0 lg:p-2 lg:transition-[padding] lg:duration-300 lg:[transition-timing-function:cubic-bezier(0.2,0.9,0.25,1)]" style={{ background: 'var(--shell)', paddingLeft: wide && shown ? STRIP_W + STRIP_GAP * 2 : undefined }}>
       <div className="lg:hidden">
         <Header />
       </div>
       <Strip groups={rail.groups} current={rail.current} onPick={rail.onPick} preview={rail.preview} label={label} open={shown} onHide={() => showIndex(false)} />
-      <div data-scroller className="relative lg:h-full lg:overflow-y-auto lg:rounded-[18px] lg:[scrollbar-width:thin]" style={{ background: 'var(--panel)', boxShadow: 'var(--panel-edge)' }}>
+      <div data-scroller className="relative lg:h-full lg:overflow-y-auto lg:rounded-[12px] lg:[scrollbar-width:thin]" style={{ background: 'var(--panel)', boxShadow: 'var(--panel-edge)' }}>
         <div className="sticky top-0 z-30 hidden h-14 items-center gap-1 px-4 lg:flex" style={{ background: 'var(--panel)', boxShadow: 'inset 0 -1px 0 var(--line)' }}>
           {!shown && (
             <button type="button" onClick={() => showIndex(true)} aria-label="Show the index" title="Show the index" className={`${tool} mr-1`}>
@@ -152,7 +155,7 @@ function Bare({ rail, children }: { rail: { groups: RailGroup[]; current: string
             <span className="text-[15px] font-medium tracking-[-0.02em] text-ink">Detent</span>
           </Link>
           <span aria-hidden className="mx-1.5 text-ink-3/50">/</span>
-          <Link href={`/${label.toLowerCase()}`} className="ring-focus group/back flex h-9 items-center gap-1.5 rounded-[10px] px-2 text-[14px] text-ink-3 transition-colors hover:bg-[var(--shell-hover)] hover:text-ink">
+          <Link href={`/${label.toLowerCase()}`} className="ring-focus group/back flex h-9 items-center gap-1.5 rounded-[8px] px-2 text-[14px] text-ink-3 transition-colors hover:bg-[var(--shell-hover)] hover:text-ink">
             {label}
           </Link>
           <span className="flex-1" />
@@ -162,7 +165,7 @@ function Bare({ rail, children }: { rail: { groups: RailGroup[]; current: string
           <ThemeButton />
           <ForPlan
             none={
-              <Link href="/pro" className={`ring-focus ml-1.5 flex h-8 items-center rounded-[9px] px-3 text-[13px] font-medium transition-transform duration-150 active:scale-[0.97] ${BTN.accent}`}>
+              <Link href="/pro" className={`ring-focus ml-1.5 flex h-8 items-center rounded-[6px] px-3 text-[13px] font-medium transition-transform duration-150 active:scale-[0.97] ${BTN.accent}`}>
                 Get Pro
               </Link>
             }

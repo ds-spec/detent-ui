@@ -95,7 +95,7 @@ export function Gap() {
               role="tab"
               aria-selected={at}
               onClick={() => pick(k)}
-              className={`ring-focus relative shrink-0 rounded-[18px] px-4 py-3 text-left transition-colors duration-150 lg:px-5 lg:py-4 ${at ? 'bg-surface shadow-[var(--card-edge)]' : 'hover:bg-surface-2 active:bg-surface-2'}`}
+              className={`ring-focus relative shrink-0 rounded-[12px] px-4 py-3 text-left transition-colors duration-150 lg:px-5 lg:py-4 ${at ? 'bg-surface shadow-[var(--card-edge)]' : 'hover:bg-surface-2 active:bg-surface-2'}`}
             >
               <span className={`block text-[15px] tracking-[-0.01em] lg:text-[17px] ${at ? 'text-ink' : 'text-ink-3'}`}>{x.tab}</span>
               <span className={`hidden overflow-hidden text-[14px] leading-[1.55] text-ink-3 transition-[max-height,opacity,margin] duration-300 lg:block ${at ? 'mt-1.5 max-h-40 opacity-100' : 'max-h-0 opacity-0'}`}>{x.pain}</span>
@@ -104,9 +104,9 @@ export function Gap() {
         })}
       </div>
 
-      <div className="flex min-w-0 flex-col rounded-[28px] bg-surface p-2 shadow-[var(--card-edge)]">
-        <div className="relative isolate h-[516px] overflow-hidden rounded-[22px] sm:h-[540px]" style={{ background: on ? wellOf(c.tone) : 'var(--surface-2)' }}>
-          <div aria-hidden className="absolute inset-0 rounded-[22px] shadow-[inset_0_0_0_1px_var(--line)]" />
+      <div className="flex min-w-0 flex-col rounded-[12px] bg-surface p-2 shadow-[var(--card-edge)]">
+        <div className="relative isolate h-[516px] overflow-hidden rounded-[12px] sm:h-[540px]" style={{ background: on ? wellOf(c.tone) : 'var(--surface-2)' }}>
+          <div aria-hidden className="absolute inset-0 rounded-[12px] shadow-[inset_0_0_0_1px_var(--line)]" />
           <AnimatePresence initial={false} mode="popLayout">
             <motion.div
               key={`${c.id}-${on}`}
@@ -190,7 +190,7 @@ const MONO = 'font-mono text-[12.5px] leading-[1.6]'
 function Answer() {
   return (
     <div className={`w-[560px] max-w-full ${SYS} text-[14px] leading-[1.6] text-ink-2`}>
-      <div className="ml-auto w-fit max-w-[380px] rounded-[10px] bg-[var(--line)] px-3 py-2 text-ink">What’s our refund policy for annual plans?</div>
+      <div className="ml-auto w-fit max-w-[380px] rounded-[8px] bg-[var(--line)] px-3 py-2 text-ink">What’s our refund policy for annual plans?</div>
       <div className="mt-5 text-ink-3">Thinking...</div>
       <div className="mt-3 whitespace-pre-wrap">
         {'**Annual plans** can be refunded within 30 days of purchase [1]. After that, refunds are prorated:\n\n- Unused months are refunded at the monthly rate\n- Add-ons are **not** refundable [2\n\n```ts\nconst refund = (months'}

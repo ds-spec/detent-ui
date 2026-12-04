@@ -67,7 +67,7 @@ export function Library({ shelf }: { shelf: Shelf }) {
         {SHELVES.map((s) => {
           const on = s.id === shelf
           return (
-            <Link key={s.id} href={s.href} aria-current={on ? 'page' : undefined} className={`ring-focus rounded-[10px] text-[clamp(30px,3.4vw,46px)] font-normal leading-[1.1] tracking-[-0.045em] transition-colors duration-200 ${on ? 'text-ink' : 'text-ink-3/45 hover:text-ink-3'}`}>
+            <Link key={s.id} href={s.href} aria-current={on ? 'page' : undefined} className={`ring-focus rounded-[8px] text-[clamp(30px,3.4vw,46px)] font-normal leading-[1.1] tracking-[-0.045em] transition-colors duration-200 ${on ? 'text-ink' : 'text-ink-3/45 hover:text-ink-3'}`}>
               {s.name}
             </Link>
           )
@@ -91,7 +91,7 @@ export function Library({ shelf }: { shelf: Shelf }) {
           <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 sm:mt-10">
             <div role="radiogroup" aria-label="Show" className="flex items-center gap-1">
               {(['all', 'free', 'pro'] as const).map((p) => (
-                <button key={p} type="button" role="radio" aria-checked={plan === p} onClick={() => setPlan(p)} className={`ring-focus h-9 rounded-[10px] px-3.5 text-[14px] transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${plan === p ? 'bg-ink text-surface' : 'text-ink-3 hover:bg-[color-mix(in_oklch,var(--ink)_5%,transparent)] hover:text-ink'}`}>
+                <button key={p} type="button" role="radio" aria-checked={plan === p} onClick={() => setPlan(p)} className={`ring-focus h-9 rounded-[8px] px-3.5 text-[14px] transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${plan === p ? 'bg-ink text-surface' : 'text-ink-3 hover:bg-[color-mix(in_oklch,var(--ink)_5%,transparent)] hover:text-ink'}`}>
                   {p === 'all' ? 'All' : p === 'free' ? 'Free' : 'Pro'}
                   <span className="tnum ml-1.5 opacity-55">{p === 'all' ? cards.length : p === 'pro' ? pro : cards.length - pro}</span>
                 </button>
@@ -100,7 +100,7 @@ export function Library({ shelf }: { shelf: Shelf }) {
             {pro > 0 && (
               <ForPlan
                 none={
-                <Link href="/pro" className="ring-focus group/pro flex items-center gap-2 rounded-[10px] text-[14px] text-ink-3 transition-colors hover:text-ink">
+                <Link href="/pro" className="ring-focus group/pro flex items-center gap-2 rounded-[8px] text-[14px] text-ink-3 transition-colors hover:text-ink">
                   <span>
                     <span className="text-ink">{pro} of these are Pro.</span> All of them, and every one we add, for <PriceNow value={PLANS[0].price} /> once.
                   </span>
@@ -142,8 +142,8 @@ function Tile({ card, shelf }: { card: Card; shelf: Shelf }) {
   const reduce = useReducedMotion()
   return (
     <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-30px' }} transition={{ type: 'spring', stiffness: 260, damping: 32 }}>
-      <Link ref={box} href={card.href} className="ring-focus group/tile block rounded-[16px] bg-[var(--mount)] p-2 shadow-[0_0_0_1px_var(--line)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_var(--line-strong)]">
-        <div className="relative isolate aspect-[4/3] overflow-clip rounded-[10px] shadow-[0_0_0_1px_var(--line)]" style={{ background: wellOf(card.tone) }}>
+      <Link ref={box} href={card.href} className="ring-focus group/tile block rounded-[12px] bg-[var(--mount)] p-2 shadow-[0_0_0_1px_var(--line)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_var(--line-strong)]">
+        <div className="relative isolate aspect-[4/3] overflow-clip rounded-[8px] shadow-[0_0_0_1px_var(--line)]" style={{ background: wellOf(card.tone) }}>
           <div aria-hidden inert className="pointer-events-none absolute inset-0 transition-transform duration-500 [transition-timing-function:cubic-bezier(0.2,0.9,0.25,1)] group-hover/tile:scale-[1.025]">
             {near && <InPlay.Provider value={seen && !scrolling}>{shelf === 'components' ? <ComponentPiece id={card.id} /> : <BlockPiece id={card.id} />}</InPlay.Provider>}
           </div>
@@ -226,7 +226,7 @@ function ScreenPiece({ onReady, children }: { onReady?: () => void; children: Re
   }, [])
   return (
     <div className="absolute inset-0 flex items-center justify-center p-[6%]">
-      <div ref={frame} className="relative w-full overflow-hidden rounded-[10px] bg-bg shadow-[0_0_0_.5px_var(--line-strong),0_18px_40px_-16px_rgb(0_0_0/0.28)]" style={{ aspectRatio: `${SCREEN[0]} / ${SCREEN[1]}` }}>
+      <div ref={frame} className="relative w-full overflow-hidden rounded-[8px] bg-bg shadow-[0_0_0_.5px_var(--line-strong),0_18px_40px_-16px_rgb(0_0_0/0.28)]" style={{ aspectRatio: `${SCREEN[0]} / ${SCREEN[1]}` }}>
         {scale > 0 && (
           <div className="absolute left-0 top-0 origin-top-left overflow-hidden text-ink" style={{ width: SCREEN[0], height: SCREEN[1], transform: `scale(${scale})` }}>
             {children}

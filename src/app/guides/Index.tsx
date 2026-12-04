@@ -100,7 +100,7 @@ function Pills({ topics, topic, setTopic }: { topics: string[]; topic: string; s
   return (
     <div role="tablist" aria-label="Topics" className="-m-1 flex items-center gap-1 overflow-x-auto p-1">
       {[['all', 'All'], ...topics.map((t) => [t, t])].map(([v, t]) => (
-        <button key={v} type="button" role="tab" aria-selected={topic === v} onClick={() => setTopic(v)} className={`ring-focus h-9 shrink-0 rounded-[9px] px-3.5 text-[14px] transition-colors duration-150 ${topic === v ? 'bg-surface text-ink shadow-[0_0_0_1px_var(--line),0_1px_2px_rgb(0_0_0/0.05)]' : 'text-ink-2 hover:text-ink'}`}>
+        <button key={v} type="button" role="tab" aria-selected={topic === v} onClick={() => setTopic(v)} className={`ring-focus h-9 shrink-0 rounded-[8px] px-3.5 text-[14px] transition-colors duration-150 ${topic === v ? 'bg-surface text-ink shadow-[0_0_0_1px_var(--line),0_1px_2px_rgb(0_0_0/0.05)]' : 'text-ink-2 hover:text-ink'}`}>
           {t}
         </button>
       ))}
@@ -110,17 +110,17 @@ function Pills({ topics, topic, setTopic }: { topics: string[]; topic: string; s
 
 function Find({ find, q, setQ }: { find: RefObject<HTMLInputElement | null>; q: string; setQ: (v: string) => void }) {
   return (
-    <label className={`flex h-9 items-center gap-2 rounded-[9px] bg-surface pl-3.5 pr-1.5 shadow-[0_0_0_1px_var(--line),0_1px_2px_rgb(0_0_0/0.04)] transition-shadow duration-150 focus-within:shadow-[0_0_0_1px_var(--line-strong),0_0_0_4px_color-mix(in_oklab,var(--accent)_12%,transparent)] w-full sm:w-[230px]`}>
+    <label className={`flex h-9 items-center gap-2 rounded-[8px] bg-surface pl-3.5 pr-1.5 shadow-[0_0_0_1px_var(--line),0_1px_2px_rgb(0_0_0/0.04)] transition-shadow duration-150 focus-within:shadow-[0_0_0_1px_var(--line-strong),0_0_0_4px_color-mix(in_oklab,var(--accent)_12%,transparent)] w-full sm:w-[230px]`}>
       <Search size={14} className="shrink-0 text-ink-3" />
       <input ref={find} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search guides" aria-label="Search guides" className="min-w-0 flex-1 bg-transparent text-[14px] text-ink outline-none placeholder:text-ink-3" />
-      <kbd className="grid h-6 min-w-6 place-items-center rounded-[5px] bg-surface-2 px-1.5 font-sans text-[11.5px] text-ink-3">/</kbd>
+      <kbd className="grid h-6 min-w-6 place-items-center rounded-[4px] bg-surface-2 px-1.5 font-sans text-[11.5px] text-ink-3">/</kbd>
     </label>
   )
 }
 
 function Order({ order, setOrder }: { order: 'new' | 'old'; setOrder: (o: 'new' | 'old') => void }) {
   return (
-    <button type="button" onClick={() => setOrder(order === 'new' ? 'old' : 'new')} className="ring-focus flex h-9 shrink-0 items-center gap-1.5 rounded-[9px] px-3 text-[14px] text-ink-2 transition-colors duration-150 hover:text-ink">
+    <button type="button" onClick={() => setOrder(order === 'new' ? 'old' : 'new')} className="ring-focus flex h-9 shrink-0 items-center gap-1.5 rounded-[8px] px-3 text-[14px] text-ink-2 transition-colors duration-150 hover:text-ink">
       {order === 'new' ? 'Newest' : 'Oldest'}
       <ChevronDown size={13} className={`transition-transform duration-200 ${order === 'old' ? 'rotate-180' : ''}`} />
     </button>

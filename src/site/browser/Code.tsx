@@ -57,7 +57,7 @@ export function Code({ id }: { id: string }) {
   }
 
   return (
-    <div className="absolute inset-x-3 bottom-3 top-[68px] flex flex-col overflow-hidden rounded-[20px] bg-surface shadow-border">
+    <div className="absolute inset-x-3 bottom-3 top-[68px] flex flex-col overflow-hidden rounded-[12px] bg-surface shadow-border">
       <div className="flex h-12 shrink-0 items-center gap-1 px-2.5 shadow-[inset_0_-1px_0_var(--line)]">
         {(files ?? []).map((f, i) => (
           <button
@@ -101,7 +101,7 @@ function Locked({ files }: { id: string; files: SourceFile[] }) {
   const app = TEMPLATES.find((t) => t.form === 'app')
   const total = files.reduce((n, f) => n + f.lines, 0)
   return (
-    <div className="absolute inset-x-3 bottom-3 top-[68px] flex flex-col overflow-hidden rounded-[20px] bg-surface shadow-border">
+    <div className="absolute inset-x-3 bottom-3 top-[68px] flex flex-col overflow-hidden rounded-[12px] bg-surface shadow-border">
       <div className="flex h-12 shrink-0 items-center gap-1 px-2.5 shadow-[inset_0_-1px_0_var(--line)]">
         <div className="flex min-w-0 flex-1 items-center gap-1 overflow-hidden">
           {files.map((f, i) => (
@@ -116,7 +116,7 @@ function Locked({ files }: { id: string; files: SourceFile[] }) {
         <div className="code px-2 py-4 font-mono text-footnote leading-5 [mask-image:linear-gradient(to_bottom,#000_20%,transparent_78%)]" aria-hidden dangerouslySetInnerHTML={{ __html: files[0].html }} />
         <div className="absolute inset-x-0 top-0 flex justify-center px-6 pt-[clamp(32px,9vh,96px)]">
           <motion.div
-            className="w-full max-w-[400px] rounded-[24px] bg-surface p-6 text-center shadow-modal"
+            className="w-full max-w-[400px] rounded-[12px] bg-surface p-6 text-center shadow-modal"
             initial={{ opacity: 0, y: 10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.22, ease: [0.2, 0.9, 0.25, 1] }}
@@ -128,10 +128,10 @@ function Locked({ files }: { id: string; files: SourceFile[] }) {
             </p>
             <SaleClock className="mt-4" />
             <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:justify-center">
-              <a href={plan.href} data-cta="code-lock" className={side ? `ring-focus flex h-10 items-center justify-center rounded-[10px] ${BTN.accent} px-5 text-footnote font-medium transition-[opacity,transform] duration-150 active:scale-[0.97]` : "ring-focus flex h-10 items-center justify-center rounded-full bg-ink px-5 text-footnote font-medium text-surface transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.97]"}>
+              <a href={plan.href} data-cta="code-lock" className={side ? `ring-focus flex h-10 items-center justify-center rounded-[6px] ${BTN.accent} px-5 text-footnote font-medium transition-[opacity,transform] duration-150 active:scale-[0.97]` : "ring-focus flex h-10 items-center justify-center rounded-full bg-ink px-5 text-footnote font-medium text-surface transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.97]"}>
                 {plan.cta} · <PriceNow value={plan.price} /> once
               </a>
-              <Link href="/pro" className={side ? `ring-focus flex h-10 items-center justify-center rounded-[10px] ${BTN.plate} px-5 text-footnote font-medium text-ink transition-[background-color,transform] duration-150 active:scale-[0.97]` : "ring-focus flex h-10 items-center justify-center rounded-full bg-surface-2 px-5 text-footnote font-medium text-ink transition-[background-color,transform] duration-150 hover:bg-card active:scale-[0.97]"}>
+              <Link href="/pro" className={side ? `ring-focus flex h-10 items-center justify-center rounded-[6px] ${BTN.plate} px-5 text-footnote font-medium text-ink transition-[background-color,transform] duration-150 active:scale-[0.97]` : "ring-focus flex h-10 items-center justify-center rounded-full bg-surface-2 px-5 text-footnote font-medium text-ink transition-[background-color,transform] duration-150 hover:bg-card active:scale-[0.97]"}>
                 What&rsquo;s in Pro
               </Link>
             </div>

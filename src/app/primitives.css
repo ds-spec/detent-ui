@@ -1,0 +1,354 @@
+/*
+ * Foundation primitives, on the tokens locked Dec 4 (DECISIONS.md):
+ * Inter with size-based tracking, cool zinc greys, blue for focus, controls at 6px radius.
+ * `data-force` pins a state so the States table can show hover, pressed and focus at rest.
+ */
+
+/* In the components layer, so Tailwind utilities (hidden, w-full, layout) still win over the primitives. */
+@layer components {
+
+
+.f-btn {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-family: var(--font-inter), var(--font-sans);
+  font-feature-settings: "cv11", "ss03";
+  font-weight: 500;
+  white-space: nowrap;
+  user-select: none;
+  outline: none;
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+.f-btn:focus-visible,
+.f-btn[data-force="focus"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.f-btn:disabled {
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* Primary: the ink itself. One per view. */
+.f-btn[data-variant="primary"] {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 0 0 0.5px rgb(0 0 0 / 0.5),
+    0 1px 2px rgb(0 0 0 / 0.16);
+}
+.f-btn[data-variant="primary"]:hover,
+.f-btn[data-variant="primary"][data-force="hover"] {
+  background: color-mix(in oklch, var(--ink), var(--bg) 14%);
+}
+.f-btn[data-variant="primary"]:active,
+.f-btn[data-variant="primary"][data-force="pressed"] {
+  background: var(--ink);
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.4),
+    0 0 0 0.5px rgb(0 0 0 / 0.5);
+}
+
+/* Secondary: a raised hairline surface. The default. */
+.f-btn[data-variant="secondary"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.16),
+    0 1px 1px -1px rgb(0 0 0 / 0.12),
+    0 1px 2px rgb(0 0 0 / 0.06);
+}
+.f-btn[data-variant="secondary"]:hover,
+.f-btn[data-variant="secondary"][data-force="hover"] {
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.24),
+    0 1px 1px -1px rgb(0 0 0 / 0.14),
+    0 1px 3px rgb(0 0 0 / 0.08);
+}
+.f-btn[data-variant="secondary"]:active,
+.f-btn[data-variant="secondary"][data-force="pressed"] {
+  background: var(--surface-2);
+  box-shadow:
+    inset 0 1px 1px rgb(0 0 0 / 0.08),
+    0 0 0 0.5px rgb(0 0 0 / 0.2);
+}
+
+/* Ghost: no frame until touched. Toolbars, rows, menus. */
+.f-btn[data-variant="ghost"] {
+  background: transparent;
+  color: var(--ink-2);
+}
+.f-btn[data-variant="ghost"]:hover,
+.f-btn[data-variant="ghost"][data-force="hover"] {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.f-btn[data-variant="ghost"]:active,
+.f-btn[data-variant="ghost"][data-force="pressed"] {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+/* A ghost that is switched on (aria-pressed) keeps its hover fill. */
+.f-btn[data-variant="ghost"][aria-pressed="true"] {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+/* Danger: a red wash, never a solid red block. */
+.f-btn[data-variant="danger"] {
+  background: color-mix(in oklch, var(--danger) 10%, transparent);
+  color: var(--danger);
+}
+.f-btn[data-variant="danger"]:hover,
+.f-btn[data-variant="danger"][data-force="hover"] {
+  background: color-mix(in oklch, var(--danger) 16%, transparent);
+}
+.f-btn[data-variant="danger"]:active,
+.f-btn[data-variant="danger"][data-force="pressed"] {
+  background: color-mix(in oklch, var(--danger) 22%, transparent);
+}
+
+[data-theme="dark"] .f-btn[data-variant="primary"] {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+}
+[data-theme="dark"] .f-btn[data-variant="primary"]:active,
+[data-theme="dark"] .f-btn[data-variant="primary"][data-force="pressed"] {
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.35);
+}
+[data-theme="dark"] .f-btn[data-variant="secondary"] {
+  background: var(--surface-2);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.04),
+    0 0 0 0.5px rgb(255 255 255 / 0.14),
+    0 1px 2px rgb(0 0 0 / 0.5);
+}
+[data-theme="dark"] .f-btn[data-variant="secondary"]:hover,
+[data-theme="dark"] .f-btn[data-variant="secondary"][data-force="hover"] {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 0 0 0.5px rgb(255 255 255 / 0.22),
+    0 1px 2px rgb(0 0 0 / 0.5);
+}
+[data-theme="dark"] .f-btn[data-variant="secondary"]:active,
+[data-theme="dark"] .f-btn[data-variant="secondary"][data-force="pressed"] {
+  background: var(--surface);
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.5),
+    0 0 0 0.5px rgb(255 255 255 / 0.12);
+}
+[data-theme="dark"] .f-btn[data-variant="danger"] {
+  background: color-mix(in oklch, var(--danger) 14%, transparent);
+  box-shadow: inset 0 0 0 0.5px color-mix(in oklch, var(--danger) 30%, transparent);
+}
+
+/* Tracking by size, with the extra tightening medium weight gets. */
+.f-type-12 { font-size: 12px; line-height: 16px; letter-spacing: -0.002em; }
+.f-type-13 { font-size: 13px; line-height: 18px; letter-spacing: -0.009em; }
+.f-type-14 { font-size: 14px; line-height: 20px; letter-spacing: -0.012em; }
+
+/* ── Field: Input and Textarea ───────────────────────────────────────────── */
+
+.f-field {
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-inter), var(--font-sans);
+  font-feature-settings: "cv11", "ss03";
+  font-weight: 400;
+  box-shadow:
+    inset 0 1px 1px rgb(0 0 0 / 0.03),
+    0 0 0 0.5px rgb(0 0 0 / 0.16);
+  transition: box-shadow 150ms ease-out, background-color 150ms ease-out;
+  cursor: text;
+}
+.f-field:hover,
+.f-field[data-force="hover"] {
+  box-shadow:
+    inset 0 1px 1px rgb(0 0 0 / 0.03),
+    0 0 0 0.5px rgb(0 0 0 / 0.26);
+}
+.f-field:focus-within,
+.f-field[data-force="focus"] {
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 0 0 4px color-mix(in oklch, var(--accent) 16%, transparent);
+}
+.f-field[data-invalid="true"] {
+  box-shadow:
+    0 0 0 1px var(--danger),
+    0 0 0 4px color-mix(in oklch, var(--danger) 14%, transparent);
+}
+.f-field[data-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+  background: var(--surface-2);
+}
+.f-field[data-readonly="true"] {
+  background: var(--surface-2);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.1);
+}
+.f-field input,
+.f-field textarea {
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+  background: transparent;
+  outline: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  resize: none;
+}
+.f-field input::placeholder,
+.f-field textarea::placeholder {
+  color: var(--ink-3);
+  opacity: 0.8;
+}
+.f-field .f-affix {
+  flex-shrink: 0;
+  color: var(--ink-3);
+}
+[data-theme="dark"] .f-field {
+  background: color-mix(in oklch, var(--surface-2) 60%, var(--bg));
+  box-shadow:
+    inset 0 1px 1px rgb(0 0 0 / 0.25),
+    0 0 0 0.5px rgb(255 255 255 / 0.14);
+}
+[data-theme="dark"] .f-field:hover,
+[data-theme="dark"] .f-field[data-force="hover"] {
+  box-shadow:
+    inset 0 1px 1px rgb(0 0 0 / 0.25),
+    0 0 0 0.5px rgb(255 255 255 / 0.24);
+}
+[data-theme="dark"] .f-field:focus-within,
+[data-theme="dark"] .f-field[data-force="focus"] {
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 0 0 4px color-mix(in oklch, var(--accent) 22%, transparent);
+}
+[data-theme="dark"] .f-field[data-invalid="true"] {
+  box-shadow:
+    0 0 0 1px var(--danger),
+    0 0 0 4px color-mix(in oklch, var(--danger) 20%, transparent);
+}
+[data-theme="dark"] .f-field[data-readonly="true"] {
+  background: var(--surface);
+  box-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.1);
+}
+
+.f-type-12r { font-size: 12px; line-height: 16px; letter-spacing: 0; }
+.f-type-13r { font-size: 13px; line-height: 18px; letter-spacing: -0.006em; }
+.f-type-14r { font-size: 14px; line-height: 20px; letter-spacing: -0.009em; }
+
+/* ── Segmented and Tabs ──────────────────────────────────────────────────── */
+
+.f-ui {
+  font-family: var(--font-inter), var(--font-sans);
+  font-feature-settings: "cv11", "ss03";
+}
+.f-seg {
+  display: inline-flex;
+  padding: 2px;
+  font-weight: 500;
+  border-radius: 6px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.06);
+}
+.f-seg-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-weight: 500;
+  color: var(--ink-3);
+  outline: none;
+  transition: color 150ms ease-out;
+}
+.f-seg-item:hover { color: var(--ink-2); }
+.f-seg-item[aria-checked="true"] { color: var(--ink); }
+.f-seg-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.f-seg-thumb {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.1),
+    0 1px 2px rgb(0 0 0 / 0.08);
+}
+[data-theme="dark"] .f-seg {
+  background: color-mix(in oklch, var(--surface-2) 60%, var(--bg));
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.08);
+}
+[data-theme="dark"] .f-seg-thumb {
+  background: var(--surface-3);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 0 0 0.5px rgb(255 255 255 / 0.1),
+    0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+.f-tabs {
+  display: flex;
+  gap: 20px;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: -0.009em;
+  font-weight: 500;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.f-tab {
+  position: relative;
+  display: inline-flex;
+  height: 36px;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: -0.009em;
+  font-weight: 500;
+  color: var(--ink-3);
+  outline: none;
+  transition: color 150ms ease-out;
+}
+.f-tab:hover { color: var(--ink-2); }
+.f-tab[aria-selected="true"] { color: var(--ink); }
+.f-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+.f-tab-bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--ink);
+}
+.f-count {
+  font-weight: 400;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Links that wear the Button look press with CSS, since they aren't motion elements. */
+.f-btn-link {
+  gap: inherit;
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out,
+    box-shadow 150ms ease-out,
+    scale 120ms ease-out;
+}
+.f-btn-link:active { scale: 0.97; }
+
+}

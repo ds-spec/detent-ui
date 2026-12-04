@@ -71,7 +71,7 @@ export function SearchButton() {
       onClick={openSearch}
       data-search
       aria-label="Search components"
-      className={side ? `ring-focus flex h-8 items-center gap-2 rounded-[9px] bg-surface pl-3 pr-1.5 text-footnote text-ink-3 shadow-border transition-[color,box-shadow] duration-150 hover:text-ink-2 hover:shadow-[var(--elev-raised-hover)] max-xl:size-8 max-xl:justify-center max-xl:p-0 xl:w-[200px]` : "ring-focus flex h-8 items-center gap-2 rounded-full bg-surface pl-3 pr-1.5 text-footnote text-ink-3 shadow-border transition-[color,box-shadow] duration-150 hover:text-ink-2 hover:shadow-[var(--elev-raised-hover)] max-xl:size-8 max-xl:justify-center max-xl:p-0 xl:w-[200px]"}
+      className={side ? `ring-focus flex h-8 items-center gap-2 rounded-[8px] bg-surface pl-3 pr-1.5 text-footnote text-ink-3 shadow-border transition-[color,box-shadow] duration-150 hover:text-ink-2 hover:shadow-[var(--elev-raised-hover)] max-xl:size-8 max-xl:justify-center max-xl:p-0 xl:w-[200px]` : "ring-focus flex h-8 items-center gap-2 rounded-full bg-surface pl-3 pr-1.5 text-footnote text-ink-3 shadow-border transition-[color,box-shadow] duration-150 hover:text-ink-2 hover:shadow-[var(--elev-raised-hover)] max-xl:size-8 max-xl:justify-center max-xl:p-0 xl:w-[200px]"}
     >
       <Search size={14} />
       <span className="flex-1 text-left max-xl:hidden">Search</span>
@@ -132,7 +132,7 @@ export function CopyCommand({ command: given, fill = false, onCopy }: { command:
     timer.current = window.setTimeout(() => setCopied(0), 1600)
   }
   return (
-    <div className={`${fill ? 'flex w-full' : 'inline-flex max-w-full'} h-10 items-center gap-2 pl-0.5 pr-1 font-mono text-footnote ${side ? `rounded-[11px] ${BTN.plate}` : 'rounded-full bg-surface shadow-raised'}`}>
+    <div className={`${fill ? 'flex w-full' : 'inline-flex max-w-full'} h-10 items-center gap-2 pl-0.5 pr-1 font-mono text-footnote ${side ? `rounded-[6px] ${BTN.plate}` : 'rounded-full bg-surface shadow-raised'}`}>
       {managed ? (
         <Popup label="Package manager" options={firsts} value={first} onChange={(w) => setManager(MANAGERS[firsts.indexOf(w)])} radius={side ? 9 : 18} textClass="font-mono text-footnote" className="shrink-0" />
       ) : (

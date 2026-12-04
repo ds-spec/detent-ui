@@ -18,6 +18,7 @@ import { siGithub } from 'simple-icons'
 import { PLANS } from '@/catalog/pro'
 import { AI_SDK, FIRST_BLOCK, FIRST_COMPONENT } from '@/catalog/site'
 import { ArrowRight, Search } from '@/lab/icons'
+import { buttonLook } from '@/ui/look'
 import { Mark, ThemeButton } from './parts'
 import { DitherWord } from './Dither'
 import { useSite } from './Providers'
@@ -36,8 +37,9 @@ const NAV = [
 const STUDIO = { href: '/studio', section: '/studio', label: 'Work with us' }
 
 const here = (section: string, path: string) => path.startsWith(section)
-const ICON = 'ring-focus grid size-9 place-items-center rounded-full text-ink-2 transition-colors duration-150 hover:bg-[var(--line)] hover:text-ink active:scale-[0.97]'
-const GO = `ring-focus group/go hidden h-9 items-center gap-1.5 rounded-full bg-ink pl-4 pr-3.5 text-[14px] font-medium text-surface transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.97] sm:flex`
+const ICON = buttonLook({ variant: 'ghost', icon: true }).className
+const ICON_LOOK = { 'data-variant': 'ghost' } as const
+const GO = buttonLook({ variant: 'primary', trail: true, extra: 'group/go hidden sm:inline-flex' })
 
 /** The New tag on the studio link: the word printed in blue dots, like the headline's "expensive". */
 function NewTag() {
@@ -124,31 +126,31 @@ export function Header() {
 
           <div className="ml-auto flex items-center gap-2">
             {/* GitHub as a mark only: the repo is one click away; the star count waits until it helps (about 1k). */}
-            <a href={`https://github.com/${REPO}`} target="_blank" rel="noopener noreferrer" aria-label="Detent on GitHub" title="GitHub" className={`${ICON} hidden sm:grid`}>
+            <a href={`https://github.com/${REPO}`} target="_blank" rel="noopener noreferrer" aria-label="Detent on GitHub" {...ICON_LOOK} className={`${ICON} hidden sm:inline-flex`}>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden>
                 <path d={siGithub.path} />
               </svg>
             </a>
-            <button type="button" onClick={openSearch} data-search aria-label="Search components (⌘K)" title="Search  ⌘K" className={ICON}>
+            <button type="button" onClick={openSearch} data-search aria-label="Search components (⌘K)" {...ICON_LOOK} className={ICON}>
               <Search size={15} />
             </button>
             {/* Light and dark, sized to sit with the other icons. */}
-            <span className="hidden size-9 place-items-center sm:grid [&>button]:size-9 [&>button]:rounded-full">
+            <span className="hidden size-8 place-items-center sm:grid [&>button]:size-8 [&>button]:rounded-[6px]">
               <ThemeButton />
             </span>
             {/* Signed out: the way in and the way to start. Signed in: who it is, and their menu. Which shows is
                 decided before first paint (<html data-in>), so the bar never flashes the other. */}
             <div className="when-out contents">
-              <Link href="/account" aria-current={here('/account', path) ? 'page' : undefined} className={`ring-focus hidden h-9 items-center rounded-full px-3 text-[14px] transition-colors duration-150 hover:text-ink sm:flex ${here('/account', path) ? 'text-ink' : 'text-ink-2'}`}>
+              <Link href="/account" aria-current={here('/account', path) ? 'page' : undefined} {...buttonLook({ variant: 'ghost', extra: 'hidden sm:inline-flex' })}>
                 Sign in
               </Link>
               {here('/pro', path) ? (
-                <a href={PLANS[0].href} data-cta="header-pro" className={GO}>
+                <a href={PLANS[0].href} data-cta="header-pro" {...GO}>
                   Get Pro
                   <ArrowRight size={13} className="transition-transform duration-150 group-hover/go:translate-x-0.5" />
                 </a>
               ) : (
-                <Link href="/pro" data-cta="header" className={GO}>
+                <Link href="/pro" data-cta="header" {...GO}>
                   Get Pro
                   <ArrowRight size={13} className="transition-transform duration-150 group-hover/go:translate-x-0.5" />
                 </Link>
@@ -157,7 +159,7 @@ export function Header() {
             <div className="when-in">
               <UserMenu />
             </div>
-            <button type="button" aria-label={menu ? 'Close menu' : 'Menu'} aria-expanded={menu} onClick={() => setMenu((m) => !m)} className={`${ICON} lg:hidden`}>
+            <button type="button" aria-label={menu ? 'Close menu' : 'Menu'} aria-expanded={menu} onClick={() => setMenu((m) => !m)} {...ICON_LOOK} className={`${ICON} lg:hidden`}>
               <span aria-hidden className="relative block h-3 w-4">
                 <motion.span className="absolute left-0 top-0 h-[1.5px] w-4 rounded-full bg-current" initial={false} animate={menu ? { y: 5.25, rotate: 45 } : { y: 0, rotate: 0 }} transition={{ type: 'spring', stiffness: 520, damping: 34 }} />
                 <motion.span className="absolute bottom-0 left-0 h-[1.5px] w-4 rounded-full bg-current" initial={false} animate={menu ? { y: -5.25, rotate: -45 } : { y: 0, rotate: 0 }} transition={{ type: 'spring', stiffness: 520, damping: 34 }} />
@@ -176,11 +178,11 @@ function Menu({ path, onClose }: { path: string; onClose: () => void }) {
   const router = useRouter()
   const stars = useStars()
   useEffect(() => [...NAV, STUDIO].forEach((n) => router.prefetch(n.href)), [router])
-  const row = (on: boolean) => `ring-focus flex h-12 items-center justify-between rounded-[14px] px-3.5 text-[17px] tracking-[-0.01em] hover:bg-[var(--line)] active:bg-[var(--line)] ${on ? 'text-ink' : 'text-ink-2'}`
+  const row = (on: boolean) => `ring-focus flex h-12 items-center justify-between rounded-[12px] px-3.5 text-[17px] tracking-[-0.01em] hover:bg-[var(--line)] active:bg-[var(--line)] ${on ? 'text-ink' : 'text-ink-2'}`
   return (
     <motion.nav
       aria-label="Main"
-      className="absolute inset-x-3 top-[calc(100%+8px)] origin-top rounded-[22px] p-2 lg:hidden"
+      className="absolute inset-x-3 top-[calc(100%+8px)] origin-top rounded-[12px] p-2 lg:hidden"
       style={{ background: 'var(--leaf)', boxShadow: 'var(--leaf-edge), 0 24px 48px -20px rgb(0 0 0 / 0.3)' }}
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -213,7 +215,7 @@ function Menu({ path, onClose }: { path: string; onClose: () => void }) {
         <Link href="/account" onClick={onClose} aria-current={here('/account', path) ? 'page' : undefined} className={`${row(here('/account', path))} sm:hidden`}>
           Sign in
         </Link>
-        <Link href={FIRST_COMPONENT} onClick={onClose} className={`ring-focus mt-1 flex h-11 items-center justify-center gap-1.5 rounded-full bg-ink text-[14px] font-medium text-surface transition-transform duration-150 active:scale-[0.97] sm:hidden`}>
+        <Link href={FIRST_COMPONENT} onClick={onClose} {...buttonLook({ variant: 'primary', size: 'lg', trail: true, extra: 'mt-1 flex w-full sm:hidden' })}>
           Get started
           <ArrowRight size={13} />
         </Link>

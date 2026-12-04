@@ -19,14 +19,14 @@ export function LivePlate({ id, bleed = false, well, caption, className = '', pa
   return (
     <motion.div
       ref={box}
-      className={`relative flex flex-col rounded-[28px] bg-surface p-2 shadow-[var(--card-edge)] ${className}`}
+      className={`relative flex flex-col rounded-[12px] bg-surface p-2 shadow-[var(--card-edge)] ${className}`}
       initial={reduce ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ type: 'spring', stiffness: 220, damping: 30 }}
       style={{ height: tall ? tall + CAPTION : undefined }}
     >
-      <div className="relative isolate min-h-0 flex-1 overflow-hidden rounded-[22px]" style={{ background: well }}>
+      <div className="relative isolate min-h-0 flex-1 overflow-hidden rounded-[12px]" style={{ background: well }}>
         <div className="library-grain pointer-events-none absolute inset-0 -z-10" />
         <div className="absolute inset-0">
           {near && Demo ? (
@@ -41,7 +41,7 @@ export function LivePlate({ id, bleed = false, well, caption, className = '', pa
             )
           ) : null}
         </div>
-        <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[22px] shadow-[inset_0_0_0_1px_var(--line)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[12px] shadow-[inset_0_0_0_1px_var(--line)]" />
       </div>
       {caption}
     </motion.div>

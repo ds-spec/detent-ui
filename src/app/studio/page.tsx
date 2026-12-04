@@ -4,9 +4,9 @@ import { SitePage } from '@/site/sheets'
 import { STUDIO_BLACK, Studio } from '@/site/studio/Studio'
 
 export const metadata: Metadata = page({
-  title: 'Detent Studio: we design and build AI products that look funded',
+  title: 'Detent Studio: your AI product, designed and live in weeks',
   absolute: true,
-  description: 'The team behind Detent designs and builds AI products for you, in your brand and with your data. A fixed price agreed first, 50% to start, the rest as screens ship.',
+  description: 'The team behind Detent designs and ships your AI product in two to six weeks: the landing page and the product screens, as code in your repo. Fixed price, 50% to start.',
   path: '/studio',
 })
 

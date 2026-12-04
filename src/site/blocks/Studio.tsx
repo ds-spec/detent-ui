@@ -28,7 +28,7 @@ export function Window({ title, width, chrome = 'app', compact = false, solid = 
       initial={reduce ? false : { opacity: 0, y: 14, scale: 0.99 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ type: 'spring', stiffness: 260, damping: 30, mass: 0.9 }}
-      className={`relative flex h-full flex-col overflow-hidden text-ink ${compact ? 'rounded-[26px] bg-surface' : 'rounded-[12px]'} ${unified && !solid ? 'pro-vibrant' : 'bg-surface'}`}
+      className={`relative flex h-full flex-col overflow-hidden text-ink ${compact ? 'rounded-[12px] bg-surface' : 'rounded-[12px]'} ${unified && !solid ? 'pro-vibrant' : 'bg-surface'}`}
       style={{
         width: width ?? '100%',
         boxShadow:
@@ -37,7 +37,7 @@ export function Window({ title, width, chrome = 'app', compact = false, solid = 
     >
       {bar && chrome === 'browser' && (
         <div className="relative flex h-10 shrink-0 items-center gap-4 bg-[light-dark(#f1f0ed,#0a0a0a)] px-3.5 shadow-[inset_0_-0.5px_0_light-dark(rgb(0_0_0/0.12),transparent),inset_0_-1px_0_light-dark(transparent,rgb(255_255_255/0.1))]">
-          <span className="mx-auto flex h-[26px] w-[min(420px,60%)] items-center justify-center gap-1.5 rounded-[7px] bg-[light-dark(rgb(0_0_0/0.05),rgb(255_255_255/0.07))] text-[12px] text-ink-2">
+          <span className="mx-auto flex h-[26px] w-[min(420px,60%)] items-center justify-center gap-1.5 rounded-[6px] bg-[light-dark(rgb(0_0_0/0.05),rgb(255_255_255/0.07))] text-[12px] text-ink-2">
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden>
               <rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor" stroke="none" />
               <path d="M8 11V8a4 4 0 0 1 8 0v3" />

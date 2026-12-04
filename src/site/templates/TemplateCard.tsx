@@ -44,8 +44,8 @@ export function TemplateCard({ t }: { t: Template }) {
   }
 
   return (
-    <article className="group/card relative rounded-[30px] bg-surface p-2 shadow-[var(--card-edge)] transition-shadow duration-300 [transition-timing-function:cubic-bezier(0.2,0,0,1)] hover:shadow-[var(--card-lift)]" onPointerEnter={(e) => e.pointerType === 'mouse' && go(true)} onPointerLeave={() => go(false)}>
-      <div className="relative overflow-hidden rounded-[24px] p-3 sm:p-10">
+    <article className="group/card relative rounded-[12px] bg-surface p-2 shadow-[var(--card-edge)] transition-shadow duration-300 [transition-timing-function:cubic-bezier(0.2,0,0,1)] hover:shadow-[var(--card-lift)]" onPointerEnter={(e) => e.pointerType === 'mouse' && go(true)} onPointerLeave={() => go(false)}>
+      <div className="relative overflow-hidden rounded-[12px] p-3 sm:p-10">
         <Backdrop tone={TONE[t.id] ?? 'rose'} />
         <div ref={box} className="relative h-[clamp(520px,58vw,780px)]" inert>
           <Window title={t.window} chrome="browser">
@@ -84,7 +84,7 @@ export function TemplateCard({ t }: { t: Template }) {
           <ArrowUpRight size={16} className="transition-transform duration-200 group-hover/card:-translate-y-px group-hover/card:translate-x-px" />
         </span>
       </div>
-      <Link href={`/templates/${t.id}`} aria-label={`${t.name}, ${app ? 'an app' : 'a landing page'} for ${t.suits}`} className="ring-focus absolute inset-0 z-10 rounded-[30px]" />
+      <Link href={`/templates/${t.id}`} aria-label={`${t.name}, ${app ? 'an app' : 'a landing page'} for ${t.suits}`} className="ring-focus absolute inset-0 z-10 rounded-[12px]" />
     </article>
   )
 }

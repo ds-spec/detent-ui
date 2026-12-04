@@ -22,11 +22,11 @@ import { BTN } from '@/site/shell/side'
 import { Light } from './Light'
 import { SMALL } from './Settings'
 
-const PRIMARY = 'ring-focus grid h-10 items-center rounded-[10px] bg-ink text-[14px] font-medium text-surface shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_rgb(0_0_0/0.18)] transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-60'
-const PLATE = `ring-focus relative grid h-10 w-full items-center rounded-[10px] ${BTN.plate} text-[14px] font-medium transition-[background-color,transform] duration-150 hover:bg-surface-2 active:scale-[0.98] disabled:opacity-70`
+const PRIMARY = 'ring-focus grid h-10 items-center rounded-[8px] bg-ink text-[14px] font-medium text-surface shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_rgb(0_0_0/0.18)] transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-60'
+const PLATE = `ring-focus relative grid h-10 w-full items-center rounded-[6px] ${BTN.plate} text-[14px] font-medium transition-[background-color,transform] duration-150 hover:bg-surface-2 active:scale-[0.98] disabled:opacity-70`
 const QUIET = 'ring-focus flex h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-footnote text-ink-3 transition-colors duration-150 hover:bg-[color-mix(in_oklch,var(--ink)_7%,transparent)] hover:text-ink'
-const FIELD = 'block h-10 w-full rounded-[10px] px-3 text-[16px] text-ink outline-none transition-[box-shadow] duration-150 placeholder:text-ink-3 sm:text-[14px]'
-const FIELD_IDLE = 'bg-surface shadow-[inset_0_0_0_1px_var(--line-strong)] hover:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--ink)_28%,transparent)] focus:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--accent)_70%,transparent),0_0_0_3px_color-mix(in_oklch,var(--accent)_16%,transparent)]'
+const FIELD = 'block h-9 w-full rounded-[6px] px-3 text-[16px] text-ink outline-none transition-[box-shadow] duration-150 placeholder:text-ink-3 sm:text-[14px]'
+const FIELD_IDLE = 'bg-surface shadow-[inset_0_1px_1px_rgb(0_0_0/0.03),0_0_0_0.5px_rgb(0_0_0/0.16)] hover:shadow-[inset_0_1px_1px_rgb(0_0_0/0.03),0_0_0_0.5px_rgb(0_0_0/0.26)] dark:shadow-[inset_0_1px_1px_rgb(0_0_0/0.25),0_0_0_0.5px_rgb(255_255_255/0.14)] dark:hover:shadow-[inset_0_1px_1px_rgb(0_0_0/0.25),0_0_0_0.5px_rgb(255_255_255/0.24)] focus:shadow-[0_0_0_1px_var(--accent),0_0_0_4px_color-mix(in_oklch,var(--accent)_16%,transparent)] dark:focus:shadow-[0_0_0_1px_var(--accent),0_0_0_4px_color-mix(in_oklch,var(--accent)_22%,transparent)]'
 const FIELD_ERROR = 'bg-surface shadow-field-error'
 const LABEL = 'mb-1.5 block text-[13px] font-medium text-ink-2'
 const LINK = 'ring-focus rounded-[4px] text-[var(--accent-ink)] underline decoration-[color-mix(in_oklch,var(--accent)_35%,transparent)] underline-offset-2 hover:decoration-[var(--accent-ink)]'
@@ -80,7 +80,7 @@ export type Buying = { id: 'pro' | 'all'; name: string; price: number; line: str
 
 function Split({ plan, children }: { plan?: Buying; children: ReactNode }) {
   return (
-    <div className="relative isolate -mx-5 grid min-h-[calc(100svh-72px)] place-items-center overflow-hidden px-4 pb-16 pt-10 sm:-mx-6 lg:mx-0 lg:mb-3 lg:rounded-[20px]">
+    <div className="relative isolate -mx-5 grid min-h-[calc(100svh-72px)] place-items-center overflow-hidden px-4 pb-16 pt-10 sm:-mx-6 lg:mx-0 lg:mb-3 lg:rounded-[12px]">
       <Light />
       <div className="relative w-full max-w-[400px]">
         {plan && (
@@ -91,7 +91,7 @@ function Split({ plan, children }: { plan?: Buying; children: ReactNode }) {
             <span className="tnum text-white/70"><PriceNow value={plan.price} /></span>
           </p>
         )}
-        <div className="overflow-hidden rounded-[16px] bg-surface text-ink shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_28px_70px_-24px_rgb(2_6_40/0.7),0_10px_24px_-12px_rgb(2_6_40/0.4)]">{children}</div>
+        <div className="overflow-hidden rounded-[12px] bg-surface text-ink shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_28px_70px_-24px_rgb(2_6_40/0.7),0_10px_24px_-12px_rgb(2_6_40/0.4)]">{children}</div>
         <p className="mt-5 text-center text-[12px] text-white/65">Pro follows your email · You stay signed in for 30 days</p>
       </div>
     </div>
@@ -155,7 +155,7 @@ function Sent({ email, next, onBack }: { email: string; next: Next; onBack: () =
         Use a different email
       </button>
       <motion.span
-        className={`relative mt-6 grid size-14 place-items-center rounded-[16px] ${ACCENT_TILE}`}
+        className={`relative mt-6 grid size-14 place-items-center rounded-[12px] ${ACCENT_TILE}`}
         initial={reduce ? false : { scale: 0.85, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 380, damping: 22, delay: 0.05 }}
@@ -385,7 +385,7 @@ export function CopyButton({ value, label = 'Copy' }: { value: string; label?: s
 export function Snippet({ file, code }: { file?: string; code: string }) {
   const text = code.trimEnd()
   return (
-    <div className="overflow-hidden rounded-[10px] bg-surface shadow-[0_0_0_1px_var(--line)]">
+    <div className="overflow-hidden rounded-[8px] bg-surface shadow-[0_0_0_1px_var(--line)]">
       <div className="flex h-9 items-center justify-between gap-3 pl-3.5 pr-1 shadow-[inset_0_-1px_0_var(--line)]">
         <span className="flex min-w-0 items-center gap-1.5 truncate font-mono text-caption text-ink-3">
           {!file && <Terminal size={12} className="shrink-0" />}
@@ -519,7 +519,7 @@ export function KeySheet({ count, max, compact = false }: { count: number; max: 
                   role="dialog"
                   aria-modal="true"
                   aria-labelledby={titleId}
-                  className="relative w-full max-w-[420px] rounded-t-[26px] bg-surface p-6 pb-[max(24px,env(safe-area-inset-bottom))] shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45),0_0_0_1px_var(--line)] sm:m-6 sm:rounded-[22px] sm:p-7"
+                  className="relative w-full max-w-[420px] rounded-t-[12px] bg-surface p-6 pb-[max(24px,env(safe-area-inset-bottom))] shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45),0_0_0_1px_var(--line)] sm:m-6 sm:rounded-[12px] sm:p-7"
                   initial={reduce ? { opacity: 0 } : { opacity: 0, y: 28, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={reduce ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.98, transition: { duration: 0.16 } }}
@@ -547,7 +547,7 @@ export function KeySheet({ count, max, compact = false }: { count: number; max: 
                     </div>
                   ) : (
                     <form action={action} onSubmit={() => posthog.capture('api_key_creation_submitted')}>
-                      <span className={`grid size-12 place-items-center rounded-[14px] ${ACCENT_TILE}`}>
+                      <span className={`grid size-12 place-items-center rounded-[12px] ${ACCENT_TILE}`}>
                         <Key size={20} />
                       </span>
                       <h2 id={titleId} className="mt-5 text-title text-ink">

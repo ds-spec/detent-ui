@@ -20,7 +20,7 @@ export function Example({ code, html }: { code: string; html: string }) {
         <p className="mt-1 text-[14px] text-ink-3">A whole page, ready to paste.</p>
       </div>
     )}
-    <section aria-label="Full example" className={side ? 'overflow-hidden rounded-[14px] shadow-[0_0_0_1px_var(--line)]' : 'mt-6 overflow-hidden rounded-[26px] bg-surface shadow-[var(--card-edge)]'}>
+    <section aria-label="Full example" className={side ? 'overflow-hidden rounded-[12px] shadow-[0_0_0_1px_var(--line)]' : 'mt-6 overflow-hidden rounded-[12px] bg-surface shadow-[var(--card-edge)]'}>
       <div className={`flex items-center justify-between shadow-[inset_0_-1px_0_var(--line)] ${side ? 'h-11 pl-4 pr-1.5' : 'h-12 px-6'}`}>
         {side ? (
           <p className="font-mono text-[12.5px] text-ink-3">page.tsx</p>

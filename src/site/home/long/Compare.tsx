@@ -10,6 +10,7 @@ import { InPlay } from '@/lab/blocks/kit/director'
 import { BlockPiece } from '@/site/library/Library'
 import { PriceNow } from '@/site/Promo'
 import { Tabs, WRAP } from './parts'
+import { buttonLook } from '@/ui/look'
 
 /**
  * Same prompt, two builds: what a coding agent ships on its own, and the Detent Agent chat block.
@@ -30,7 +31,7 @@ function Frame({ children }: { children: ReactNode }) {
   }, [])
   return (
     <div className="absolute inset-0 flex items-center justify-center p-[6%]">
-      <div ref={box} className="relative w-full overflow-hidden rounded-[10px] bg-white shadow-[0_0_0_.5px_var(--line-strong),0_18px_40px_-16px_rgb(0_0_0/0.28)]" style={{ aspectRatio: `${SCREEN[0]} / ${SCREEN[1]}` }}>
+      <div ref={box} className="relative w-full overflow-hidden rounded-[8px] bg-white shadow-[0_0_0_.5px_var(--line-strong),0_18px_40px_-16px_rgb(0_0_0/0.28)]" style={{ aspectRatio: `${SCREEN[0]} / ${SCREEN[1]}` }}>
         {scale > 0 && (
           <div className="absolute left-0 top-0 origin-top-left overflow-hidden" style={{ width: SCREEN[0], height: SCREEN[1], transform: `scale(${scale})` }}>
             {children}
@@ -239,7 +240,7 @@ export function Compare() {
         </div>
       </div>
 
-      <div className="mt-6 rounded-[20px] bg-[var(--mount)] p-2 shadow-[0_0_0_1px_var(--line)]" onPointerDown={() => setHeld(true)}>
+      <div className="mt-6 rounded-[12px] bg-[var(--mount)] p-2 shadow-[0_0_0_1px_var(--line)]" onPointerDown={() => setHeld(true)}>
         <div className="relative isolate aspect-[16/10] overflow-clip rounded-[12px] bg-surface-2 shadow-[0_0_0_1px_var(--line)]">
           <motion.div className="absolute inset-0" initial={false} animate={fade(detent)} transition={{ duration: reduce ? 0 : 0.45, ease: UI }} style={{ pointerEvents: detent ? 'auto' : 'none' }}>
             <div className="pointer-events-none absolute inset-0">
@@ -266,10 +267,10 @@ export function Compare() {
           <span className="text-ink">{build.name}</span> is a Pro screen. So is every other whole screen.
         </p>
         <div className="flex flex-wrap justify-center gap-2">
-          <Link href="/pro" className="ring-focus inline-flex h-[42px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-5 text-[14px] text-white transition-transform duration-150 active:scale-[0.97]">
+          <Link href="/pro" {...buttonLook({ variant: 'primary', size: 'lg' })}>
             Get Pro, <PriceNow value={PLANS[0].price} /> once
           </Link>
-          <Link href={`/blocks/${build.id}`} className="ring-focus inline-flex h-[42px] items-center gap-1.5 rounded-full bg-[color-mix(in_oklch,var(--ink)_5%,transparent)] px-5 text-[14px] text-ink transition-transform duration-150 active:scale-[0.97]">
+          <Link href={`/blocks/${build.id}`} {...buttonLook({ variant: 'secondary', size: 'lg' })}>
             Open {build.name.toLowerCase()}
           </Link>
         </div>

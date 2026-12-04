@@ -359,7 +359,7 @@ function Card({ e, at }: { e: Entry; at: [Slot, Slot] }) {
         ref={box}
         onPointerEnter={() => setHover(true)}
         onPointerLeave={() => setHover(false)}
-        className="relative h-[var(--fluid)] overflow-hidden rounded-[32px] bg-card md:h-full shadow-[inset_0_0_0_1px_light-dark(transparent,var(--line))]"
+        className="relative h-[var(--fluid)] overflow-hidden rounded-[12px] bg-card md:h-full shadow-[inset_0_0_0_1px_light-dark(transparent,var(--line))]"
         style={{ ['--fluid' as string]: fluid(e.id) }}
       >
         <Invite box={box} active={near && !hover} />

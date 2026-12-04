@@ -7,7 +7,7 @@ import { recipe } from '@/catalog/recipes'
 import { planPrompt } from '@/catalog/prompts'
 
 const ease = [0.2, 0, 0, 1] as const
-const SHEET = 'rounded-[18px] bg-surface shadow-[var(--card-edge)]'
+const SHEET = 'rounded-[12px] bg-surface shadow-[var(--card-edge)]'
 
 export function Built() {
   const [at, setAt] = useState(0)
@@ -45,7 +45,7 @@ export function Built() {
       </div>
 
       <div className="mt-6 grid gap-5 lg:grid-cols-[340px_minmax(0,1fr)]">
-        <div className="flex flex-col gap-1.5 rounded-[24px] bg-surface-2 p-1.5 max-lg:order-last dark:bg-transparent dark:shadow-[inset_0_0_0_1px_var(--line)]">
+        <div className="flex flex-col gap-1.5 rounded-[12px] bg-surface-2 p-1.5 max-lg:order-last dark:bg-transparent dark:shadow-[inset_0_0_0_1px_var(--line)]">
           <p className="px-3 pb-0.5 pt-2 text-[12.5px] text-ink-3">You type</p>
           <div className={`${SHEET} px-4 py-3.5 text-[14px] text-ink`}>
             <AnimatePresence mode="wait" initial={false}>
@@ -58,7 +58,7 @@ export function Built() {
           <p className="px-3 pb-0.5 pt-2 text-[12.5px] text-ink-3">Your agent gets</p>
           <div className={`${SHEET} relative h-[232px] overflow-hidden px-4 py-3.5`}>
             <pre className="whitespace-pre-wrap break-words font-sans text-[12px] leading-[1.6] text-ink-2">{prompt}</pre>
-            <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 rounded-b-[18px]" style={{ background: 'linear-gradient(transparent, var(--surface))' }} />
+            <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 rounded-b-[12px]" style={{ background: 'linear-gradient(transparent, var(--surface))' }} />
           </div>
 
           <p className="px-3 pb-0.5 pt-2 text-[12.5px] text-ink-3">On the page</p>
@@ -75,7 +75,7 @@ export function Built() {
         </div>
 
         <figure className="min-w-0">
-          <div className="overflow-hidden rounded-[18px] bg-surface shadow-[0_0_0_1px_var(--line),0_30px_60px_-30px_rgb(0_0_0/.25)]">
+          <div className="overflow-hidden rounded-[12px] bg-surface shadow-[0_0_0_1px_var(--line),0_30px_60px_-30px_rgb(0_0_0/.25)]">
             <div className="flex h-9 items-center gap-1.5 border-b border-line px-3.5">
               <span className="size-2.5 rounded-full bg-surface-3" />
               <span className="size-2.5 rounded-full bg-surface-3" />

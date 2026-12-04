@@ -255,7 +255,7 @@ function Switcher({ current, prev, next, go }: { current: string; prev: Block; n
             ref={list}
             role="listbox"
             aria-label="Blocks"
-            className="absolute right-0 top-[calc(100%+8px)] z-30 max-h-[min(460px,70vh)] w-[280px] overflow-y-auto rounded-[16px] bg-surface p-1.5 shadow-modal [scrollbar-width:thin]"
+            className="absolute right-0 top-[calc(100%+8px)] z-30 max-h-[min(460px,70vh)] w-[280px] overflow-y-auto rounded-[12px] bg-surface p-1.5 shadow-modal [scrollbar-width:thin]"
             initial={{ opacity: 0, y: -4, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.98, transition: { duration: 0.12 } }}
@@ -269,7 +269,7 @@ function Switcher({ current, prev, next, go }: { current: string; prev: Block; n
                     {KINDS[k]}s <span className="tnum ml-1.5">{items.length}</span>
                   </p>
                   {items.map((x) => (
-                    <Link key={x.id} href={`/blocks/${x.id}`} role="option" aria-selected={x.id === current} data-row onClick={(e) => (setOpen(false), movesTo(go, x.id)(e))} className="ring-focus relative flex h-9 items-center gap-3 rounded-[9px] px-2.5">
+                    <Link key={x.id} href={`/blocks/${x.id}`} role="option" aria-selected={x.id === current} data-row onClick={(e) => (setOpen(false), movesTo(go, x.id)(e))} className="ring-focus relative flex h-9 items-center gap-3 rounded-[8px] px-2.5">
                       <span className={`min-w-0 flex-1 truncate text-footnote ${x.id === current ? 'font-medium text-ink' : 'text-ink-2'}`}>{x.name}</span>
                       {x.id === current && <Check size={14} className="shrink-0 text-ink" />}
                     </Link>
@@ -301,7 +301,7 @@ function Step({ b, dir, go }: { b: Block; dir: 'prev' | 'next'; go: (id: string)
             transition={{ duration: 0.15 }}
           >
             {b.name}
-            <kbd className="flex h-5 min-w-5 items-center justify-center rounded-[5px] bg-[color-mix(in_oklch,var(--surface)_18%,transparent)] px-1 font-sans text-caption">{dir === 'prev' ? '←' : '→'}</kbd>
+            <kbd className="flex h-5 min-w-5 items-center justify-center rounded-[4px] bg-[color-mix(in_oklch,var(--surface)_18%,transparent)] px-1 font-sans text-caption">{dir === 'prev' ? '←' : '→'}</kbd>
           </motion.span>
         )}
       </AnimatePresence>
@@ -315,7 +315,7 @@ function Neighbour({ b, dir, go }: { b: Block; dir: 'prev' | 'next'; go: (id: st
     <Link
       href={`/blocks/${b.id}`}
       onClick={movesTo(go, b.id)}
-      className={`ring-focus group/n flex items-center gap-4 rounded-[18px] p-5 shadow-[inset_0_0_0_1px_var(--line)] transition-[background-color,box-shadow] duration-200 active:bg-[color-mix(in_oklch,var(--accent)_9%,transparent)] hover:bg-[color-mix(in_oklch,var(--accent)_5%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--accent)_30%,transparent)] ${back ? '' : 'flex-row-reverse text-right'}`}
+      className={`ring-focus group/n flex items-center gap-4 rounded-[12px] p-5 shadow-[inset_0_0_0_1px_var(--line)] transition-[background-color,box-shadow] duration-200 active:bg-[color-mix(in_oklch,var(--accent)_9%,transparent)] hover:bg-[color-mix(in_oklch,var(--accent)_5%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--accent)_30%,transparent)] ${back ? '' : 'flex-row-reverse text-right'}`}
     >
       <span
         className={`flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-2 text-ink-2 transition-[transform,color,background-color] duration-300 ease-[cubic-bezier(0.2,0.9,0.25,1)] group-hover/n:bg-accent group-hover/n:text-white ${back ? 'group-hover/n:-translate-x-1' : 'group-hover/n:translate-x-1'}`}
@@ -347,7 +347,7 @@ function Usage({ b }: { b: Block }) {
 function Snippet({ id, label, file, text }: { id: string; label: string; file: string; text: string }) {
   const [copied, setCopied] = useState(false)
   return (
-    <div className="overflow-hidden rounded-[14px] bg-surface-2">
+    <div className="overflow-hidden rounded-[12px] bg-surface-2">
       <div className="flex h-10 items-center justify-between pl-4 pr-1.5 shadow-[inset_0_-1px_0_var(--line)]">
         <span className="text-caption text-ink-3">{label}</span>
         <button
@@ -515,7 +515,7 @@ export function Desk({ title, chrome, run, mode, theme, present, onExit, view, c
 
   return (
     <>
-      <div data-desk data-theme={theme ?? undefined} className="relative mt-6 rounded-[32px] px-1.5 pb-1.5 pt-1.5 text-ink max-sm:-mx-3 sm:px-8 sm:pb-8 sm:pt-0 [&>span>span:first-child]:top-[-15vh]">
+      <div data-desk data-theme={theme ?? undefined} className="relative mt-6 rounded-[12px] px-1.5 pb-1.5 pt-1.5 text-ink max-sm:-mx-3 sm:px-8 sm:pb-8 sm:pt-0 [&>span>span:first-child]:top-[-15vh]">
         <Backdrop />
         <Ruler max={max} width={width} stops={stops} here={here} onPick={to} />
         <div ref={track} className="relative h-[clamp(560px,calc(100dvh-320px),840px)] max-sm:h-[max(560px,calc(100dvh-150px))]" style={{ height: tall ?? undefined }}>

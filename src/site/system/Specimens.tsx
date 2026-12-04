@@ -23,7 +23,7 @@ const SCALE = [
 
 export function Type() {
   return (
-    <div className="rounded-[28px] bg-card px-6 sm:px-8">
+    <div className="rounded-[12px] bg-card px-6 sm:px-8">
       {SCALE.map((t, i) => (
         <div key={t.name} className="grid items-baseline gap-x-8 gap-y-1 py-5 sm:grid-cols-[184px_minmax(0,1fr)]" style={{ boxShadow: i ? 'inset 0 1px 0 var(--line)' : undefined }}>
           <div>
@@ -40,7 +40,7 @@ export function Type() {
 function Tile({ name, line, children }: { name: string; line: string; children: ReactNode }) {
   return (
     <div>
-      <div className="relative flex h-[220px] items-center justify-center overflow-hidden rounded-[28px] bg-card">{children}</div>
+      <div className="relative flex h-[220px] items-center justify-center overflow-hidden rounded-[12px] bg-card">{children}</div>
       <p className="mt-3 text-headline text-ink">{name}</p>
       <p className="mt-0.5 text-footnote text-ink-3">{line}</p>
     </div>
@@ -55,7 +55,7 @@ export function Materials() {
         <span className="text-callout text-ink-3">The card is the base</span>
       </Tile>
       <Tile name="Raised" line="Components. A hairline, a tight shadow, and light on the top edge in dark.">
-        <div className="flex h-24 w-44 items-center justify-center rounded-[22px] bg-surface text-callout font-medium text-ink shadow-float">Raised</div>
+        <div className="flex h-24 w-44 items-center justify-center rounded-[12px] bg-surface text-callout font-medium text-ink shadow-float">Raised</div>
       </Tile>
       <Tile name="Floating" line="Menus and popovers. Glass: what's beneath stays faintly there.">
         <div aria-hidden className="absolute inset-0 flex flex-col justify-center gap-2 px-6 opacity-80">
@@ -65,7 +65,7 @@ export function Materials() {
             </p>
           ))}
         </div>
-        <div className="glass relative flex h-24 w-48 flex-col justify-center rounded-[18px] bg-surface px-4 shadow-modal">
+        <div className="glass relative flex h-24 w-48 flex-col justify-center rounded-[12px] bg-surface px-4 shadow-modal">
           <p className="text-headline text-ink">Floating</p>
           <p className="text-footnote text-ink-3">Over whatever is below</p>
         </div>
@@ -100,7 +100,7 @@ function Intelligence() {
   }, [])
   return (
     <div>
-      <div className="relative flex h-[220px] items-center justify-center overflow-hidden rounded-[28px] bg-card">
+      <div className="relative flex h-[220px] items-center justify-center overflow-hidden rounded-[12px] bg-card">
         <div className="relative w-[340px] max-w-[calc(100%-32px)]">
           <Glow on={on} layer="halo" radius={28} style={{ height: 56, bottom: 'auto' }} />
           <div className="relative flex h-14 items-center gap-3 rounded-full bg-surface pl-5 pr-5 shadow-float">
@@ -179,9 +179,9 @@ export function Shape() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
       <Tile name="Concentric radii" line="An inner radius is the outer one minus the padding between: 28 − 8 = 20, 20 − 4 = 16, 16 − 4 = 12.">
-        <div className="rounded-[28px] bg-surface p-2 shadow-float">
-          <div className="rounded-[20px] bg-surface-2 p-1">
-            <div className="rounded-[16px] bg-plate p-1 shadow-raised">
+        <div className="rounded-[12px] bg-surface p-2 shadow-float">
+          <div className="rounded-[12px] bg-surface-2 p-1">
+            <div className="rounded-[12px] bg-plate p-1 shadow-raised">
               <div className="flex h-12 w-40 items-center justify-center rounded-[12px] bg-ink text-callout font-medium text-surface">12</div>
             </div>
           </div>
@@ -189,7 +189,7 @@ export function Shape() {
       </Tile>
       <Tile name="4pt grid, 32pt targets" line="Every size and gap is a multiple of four; nothing you press is smaller than 32 points.">
         <div className="relative">
-          <div aria-hidden className="absolute -inset-6 rounded-[16px]" style={{ backgroundImage: 'linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px)', backgroundSize: '8px 8px' }} />
+          <div aria-hidden className="absolute -inset-6 rounded-[12px]" style={{ backgroundImage: 'linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px)', backgroundSize: '8px 8px' }} />
           <div className="relative flex items-center gap-2">
             {[32, 36, 40, 44].map((s) => (
               <span key={s} className="tnum flex items-center justify-center rounded-full bg-surface text-caption font-medium text-ink-2 shadow-raised" style={{ width: s, height: s }}>

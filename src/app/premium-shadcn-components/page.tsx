@@ -13,6 +13,7 @@ import type { Library } from './libraries'
 import { ProCta, Showcase } from './Showcase'
 import { FitTable, PriceTable } from './Tables'
 import { Toc } from './Toc'
+import { buttonLook } from '@/ui/look'
 
 const PATH = '/premium-shadcn-components'
 const TITLE = 'Best Premium shadcn/ui Component Libraries (2026), Compared'
@@ -78,7 +79,7 @@ const articleGraph = () => ({
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-[14px] bg-surface-2 px-4 py-3">
+    <div className="rounded-[12px] bg-surface-2 px-4 py-3">
       <p className="text-[11.5px] text-ink-3">{label}</p>
       <p className={`tnum mt-1 text-[14px] leading-[1.35] tracking-[-0.01em] ${value === 'Not stated' ? 'text-ink-3' : 'text-ink'}`}>{value === 'Not stated' ? '—' : value}</p>
     </div>
@@ -87,7 +88,7 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 function Card({ l, i }: { l: Library; i: number }) {
   return (
-    <div className={`relative overflow-hidden rounded-[24px] bg-surface p-5 sm:p-7 ${l.ours ? 'shadow-[var(--elev-raised)]' : 'shadow-[var(--card-edge)]'}`}>
+    <div className={`relative overflow-hidden rounded-[12px] bg-surface p-5 sm:p-7 ${l.ours ? 'shadow-[var(--elev-raised)]' : 'shadow-[var(--card-edge)]'}`}>
       {l.ours ? <span aria-hidden className="pointer-events-none absolute inset-x-16 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--accent),transparent)] opacity-70" /> : null}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
@@ -168,7 +169,7 @@ export default function PremiumShadcnComponents() {
             </p>
             <h1 className="mt-5 text-[clamp(32px,4vw,50px)] font-normal leading-[1.05] tracking-[-0.05em] text-ink">{TITLE}</h1>
             <p className="mt-5 text-[16.5px] leading-[1.65] text-ink-2">{LEDE}</p>
-            <div className="mt-6 flex gap-3 rounded-[16px] bg-surface-2 px-4 py-3.5 text-[13.5px] leading-[1.6] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)]">
+            <div className="mt-6 flex gap-3 rounded-[12px] bg-surface-2 px-4 py-3.5 text-[13.5px] leading-[1.6] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)]">
               <span className="mt-[3px] grid size-[16px] shrink-0 place-items-center rounded-full bg-surface text-ink-3 shadow-[inset_0_0_0_1px_var(--line)]">
                 <Alert size={10} strokeWidth={2.4} />
               </span>
@@ -185,7 +186,7 @@ export default function PremiumShadcnComponents() {
             <ul className="mt-5 grid gap-2 sm:grid-cols-2">
               {ROWS.map((l) => (
                 <li key={l.id}>
-                  <a href={`#${l.id}`} className={`ring-focus group/p flex h-full items-start justify-between gap-4 rounded-[16px] px-4 py-3.5 transition-colors duration-150 ${l.ours ? 'bg-[color-mix(in_oklab,var(--accent)_6%,var(--surface))] shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--accent)_25%,transparent)]' : 'bg-surface shadow-[var(--card-edge)] hover:bg-surface-2'}`}>
+                  <a href={`#${l.id}`} className={`ring-focus group/p flex h-full items-start justify-between gap-4 rounded-[12px] px-4 py-3.5 transition-colors duration-150 ${l.ours ? 'bg-[color-mix(in_oklab,var(--accent)_6%,var(--surface))] shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--accent)_25%,transparent)]' : 'bg-surface shadow-[var(--card-edge)] hover:bg-surface-2'}`}>
                     <span className="min-w-0">
                       <span className="block text-[14px] text-ink">{l.name}</span>
                       <span className="mt-0.5 block text-[12.5px] leading-[1.45] text-ink-3">{l.bestFor}</span>
@@ -256,7 +257,7 @@ export default function PremiumShadcnComponents() {
               <h2 id="how-title" className={H2}>
                 How we compared them
               </h2>
-              <dl className="mt-5 divide-y divide-[var(--line)] rounded-[18px] bg-surface shadow-[var(--card-edge)]">
+              <dl className="mt-5 divide-y divide-[var(--line)] rounded-[12px] bg-surface shadow-[var(--card-edge)]">
                 {(
                   [
                     ['Which libraries', 'Paid libraries built for shadcn/ui that show up when you search for premium shadcn components, still selling and updated in 2026, and that install as code in your own project. General React kits that don’t use shadcn/ui were left out.'],
@@ -300,7 +301,7 @@ export default function PremiumShadcnComponents() {
                     ['Then try the free tier', 'Every library here has one. Install a free piece into your real project, switch to dark mode, and open it on your phone. That tells you more about the paid set than any list.'],
                   ] as [string, string][]
                 ).map(([t, d], k) => (
-                  <li key={t} className="flex gap-4 rounded-[18px] bg-surface p-5 shadow-[var(--card-edge)]">
+                  <li key={t} className="flex gap-4 rounded-[12px] bg-surface p-5 shadow-[var(--card-edge)]">
                     <span className="tnum grid size-7 shrink-0 place-items-center rounded-full bg-surface-2 text-[12.5px] text-ink-2">{k + 1}</span>
                     <div>
                       <p className="text-[14.5px] text-ink">{t}</p>
@@ -341,16 +342,16 @@ export default function PremiumShadcnComponents() {
             </section>
 
             <section aria-label="Try Detent" className="mt-16">
-              <div className="flex flex-col gap-5 rounded-[22px] bg-surface p-6 shadow-[var(--card-edge)] sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-5 rounded-[12px] bg-surface p-6 shadow-[var(--card-edge)] sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-[15.5px] leading-[1.4] tracking-[-0.015em] text-ink">
                   Start with the free set, upgrade when it earns it.
                   <span className="block text-[13px] tracking-normal text-ink-3">Detent Pro is ${PLANS[0].price} once, for life.</span>
                 </p>
                 <div className="flex shrink-0 items-center gap-2">
-                  <Link href="/components" className="ring-focus flex h-9 items-center rounded-full px-4 text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.97]">
+                  <Link href="/components" {...buttonLook({ variant: 'secondary', size: 'md' })}>
                     Free components
                   </Link>
-                  <Link href="/pro" data-cta="seo-premium-end" className="ring-focus flex h-9 items-center rounded-full bg-ink px-4 text-[13px] font-medium text-surface transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.97]">
+                  <Link href="/pro" data-cta="seo-premium-end" {...buttonLook({ variant: 'primary', size: 'md' })}>
                     Get Detent Pro
                   </Link>
                 </div>
@@ -358,8 +359,8 @@ export default function PremiumShadcnComponents() {
             </section>
 
             <aside aria-labelledby="author" className="mt-6 pb-8">
-              <div className="flex gap-4 rounded-[20px] bg-surface-2 p-5 shadow-[inset_0_0_0_1px_var(--line)]">
-                <img src="/icon.svg" alt="" width={36} height={36} className="size-9 shrink-0 rounded-[10px]" />
+              <div className="flex gap-4 rounded-[12px] bg-surface-2 p-5 shadow-[inset_0_0_0_1px_var(--line)]">
+                <img src="/icon.svg" alt="" width={36} height={36} className="size-9 shrink-0 rounded-[8px]" />
                 <div>
                   <p id="author" className="text-[13px] text-ink">
                     About the author

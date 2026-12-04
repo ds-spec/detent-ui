@@ -241,8 +241,8 @@ export function Tile({ it, wide = false }: { it: Item; wide?: boolean }) {
     return () => clearTimeout(t)
   }, [])
   return (
-    <div className="group relative block rounded-[16px] bg-[var(--mount)] p-2 shadow-[0_0_0_1px_var(--line)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_var(--line-strong),0_12px_30px_-16px_rgb(0_0_0/0.18)]">
-      <div className={`relative isolate ${wide ? 'aspect-[4/3] sm:aspect-[16/9]' : 'aspect-[4/3]'} overflow-clip rounded-[10px] shadow-[0_0_0_1px_var(--line)]`} style={{ background: wellOf(it.tone) }}>
+    <div className="group relative block rounded-[12px] bg-[var(--mount)] p-2 shadow-[0_0_0_1px_var(--line)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_var(--line-strong),0_12px_30px_-16px_rgb(0_0_0/0.18)]">
+      <div className={`relative isolate ${wide ? 'aspect-[4/3] sm:aspect-[16/9]' : 'aspect-[4/3]'} overflow-clip rounded-[8px] shadow-[0_0_0_1px_var(--line)]`} style={{ background: wellOf(it.tone) }}>
         <div aria-hidden inert className={`pointer-events-none absolute inset-0 transition-[opacity,transform] duration-500 [transition-timing-function:cubic-bezier(0.2,0.9,0.25,1)] group-hover:scale-[1.02] ${ready ? 'opacity-100' : 'opacity-0'}`}>
           <InPlay.Provider value>{it.piece(() => setReady(true))}</InPlay.Provider>
         </div>
@@ -265,7 +265,7 @@ export function Tile({ it, wide = false }: { it: Item; wide?: boolean }) {
           <ArrowUpRight size={12} />
         </span>
       </div>
-      <Link href={it.href} aria-label={`${it.name}, ${it.pro ? 'in Pro' : 'free'}`} className="ring-focus absolute inset-0 z-10 rounded-[16px]" />
+      <Link href={it.href} aria-label={`${it.name}, ${it.pro ? 'in Pro' : 'free'}`} className="ring-focus absolute inset-0 z-10 rounded-[12px]" />
     </div>
   )
 }
@@ -386,7 +386,7 @@ export function Own() {
         </div>
       </div>
 
-      <div className="rounded-[20px] bg-[var(--mount)] p-2 shadow-[0_0_0_1px_var(--line)]">
+      <div className="rounded-[12px] bg-[var(--mount)] p-2 shadow-[0_0_0_1px_var(--line)]">
         <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-2.5 pt-1">
           <div className="flex items-center gap-1.5" role="radiogroup" aria-label="Primary colour">
             {THEMES.map((t) => (
@@ -535,7 +535,7 @@ export function Doors({ buy = '/pro' }: { buy?: string } = {}) {
       </h2>
       <ul className={`${WRAP} !max-w-[1120px] mt-10 grid gap-3.5 md:grid-cols-2`}>
         {DOORS.map((d) => (
-          <li key={d.who} className="flex flex-col rounded-[20px] bg-[var(--mount)] p-7 shadow-[0_0_0_1px_var(--line)] sm:p-9">
+          <li key={d.who} className="flex flex-col rounded-[12px] bg-[var(--mount)] p-7 shadow-[0_0_0_1px_var(--line)] sm:p-9">
             <span className="text-[13px] text-ink-3">{d.who}</span>
             <h3 className="mt-3 text-balance text-[24px] font-normal leading-[1.15] tracking-[-0.03em] text-ink sm:text-[28px]">{d.title}</h3>
             <p className="mt-4 max-w-[440px] text-[15px] leading-[1.6] text-ink-3">{d.line}</p>

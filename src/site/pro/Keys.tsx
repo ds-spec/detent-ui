@@ -661,7 +661,7 @@ export function Keys() {
                 <span className="relative inline-grid shrink-0">
                   <span className={`col-start-1 row-start-1 transition-opacity duration-200 ${done ? 'opacity-0' : 'opacity-100'}`}>typing…</span>
                   {source(v) ? (
-                    <a href={source(v)} target="_blank" rel="noopener noreferrer" tabIndex={done ? 0 : -1} className={`ring-focus group/src col-start-1 row-start-1 inline-flex items-center gap-0.5 rounded-[3px] transition-[opacity,color] duration-200 hover:text-ink ${done ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
+                    <a href={source(v)} target="_blank" rel="noopener noreferrer" tabIndex={done ? 0 : -1} className={`ring-focus group/src col-start-1 row-start-1 inline-flex items-center gap-0.5 rounded-[4px] transition-[opacity,color] duration-200 hover:text-ink ${done ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
                       on X
                       <ArrowUpRight size={10} strokeWidth={2.2} className="transition-transform duration-150 group-hover/src:-translate-y-px group-hover/src:translate-x-px" />
                     </a>

@@ -6,6 +6,7 @@ import { ArrowUpRight } from '@/lab/icons'
 import { LivePlate } from '@/site/LivePlate'
 import { wellOf } from '@/site/wells'
 import type { Tone } from '@/site/home/lights'
+import { buttonLook } from '@/ui/look'
 
 const PIECES: { id: string; tone: Tone; bleed?: boolean; className: string }[] = [
   { id: 'askchart', tone: 'blue', className: 'h-[540px] lg:col-span-7' },
@@ -30,7 +31,7 @@ export function Pieces() {
                   {e?.name ?? p.id}
                   {e?.short ? <span className="text-ink-3"> · {e.short}</span> : null}
                 </p>
-                <Link href={`/components/${p.id}`} className="ring-focus group/open flex h-9 shrink-0 items-center gap-1 rounded-full px-3.5 text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.97]">
+                <Link href={`/components/${p.id}`} {...buttonLook({ variant: 'secondary', size: 'md', trail: true, extra: 'group/open shrink-0' })}>
                   Open
                   <ArrowUpRight size={12} className="transition-transform duration-150 group-hover/open:-translate-y-px group-hover/open:translate-x-px" />
                 </Link>

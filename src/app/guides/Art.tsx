@@ -14,13 +14,13 @@ const STEPS: { what: string; via: string; done?: string }[] = [
 export function ApprovalsArt() {
   return (
     <div aria-hidden className="pointer-events-none relative -mr-6 mb-8 [mask-image:linear-gradient(90deg,transparent,#000_30%)] sm:absolute sm:right-0 sm:top-7 sm:mb-0 sm:mr-0 sm:w-[56%] sm:max-w-[440px]">
-      <RunPanel className="rounded-l-[10px]" />
+      <RunPanel className="rounded-l-[8px]" />
     </div>
   )
 }
 
 /* The run itself, on its own: used inside the card above and, larger, as the guide's cover. */
-export function RunPanel({ className = 'rounded-[10px]' }: { className?: string }) {
+export function RunPanel({ className = 'rounded-[8px]' }: { className?: string }) {
   return (
       <div className={`overflow-hidden bg-surface shadow-[0_0_0_1px_var(--line)] ${className}`}>
         <ul>
@@ -61,7 +61,7 @@ export function ComparisonArt() {
   const rows = LIBRARIES.map((l) => ({ name: l.name, price: l.price.split(',')[0].replace(' for a year', '/yr').replace(' a month or $389 a year', '/mo'), once: l.model === 'One-time', ours: !!l.ours }))
   return (
     <div aria-hidden className="pointer-events-none relative -mr-6 mb-8 [mask-image:linear-gradient(90deg,transparent,#000_30%)] sm:absolute sm:right-0 sm:top-7 sm:mb-0 sm:mr-0 sm:w-[56%] sm:max-w-[440px]">
-      <ul className="overflow-hidden rounded-l-[10px] bg-surface shadow-[0_0_0_1px_var(--line)]">
+      <ul className="overflow-hidden rounded-l-[8px] bg-surface shadow-[0_0_0_1px_var(--line)]">
         {rows.map((r) => (
           <li key={r.name} className={`grid grid-cols-[1fr_auto_88px] items-center gap-4 px-4 py-2.5 text-[13px] shadow-[0_1px_0_var(--line)] last:shadow-none ${r.ours ? 'bg-[color-mix(in_oklab,var(--accent)_7%,var(--surface))]' : ''}`}>
             <span className={r.ours ? 'text-ink' : 'text-ink-2'}>{r.name}</span>
@@ -101,7 +101,7 @@ const ALL_FILES: { file: string; to: string; gone?: boolean }[] = [
   { file: 'web-preview.tsx', to: 'Not rebuilt', gone: true },
 ]
 
-export function MigratePanel({ className = 'rounded-[10px]', all = false }: { className?: string; all?: boolean }) {
+export function MigratePanel({ className = 'rounded-[8px]', all = false }: { className?: string; all?: boolean }) {
   return (
     <div className={`overflow-hidden bg-surface shadow-[0_0_0_1px_var(--line)] ${className}`}>
       <p className="px-4 py-2.5 font-mono text-[12px] text-ink-3 shadow-[0_1px_0_var(--line)]">components/ai-elements</p>
@@ -132,7 +132,7 @@ export function MigratePanel({ className = 'rounded-[10px]', all = false }: { cl
 export function MigrateArt({ tall = false }: { tall?: boolean }) {
   return (
     <div aria-hidden className={`pointer-events-none relative -mr-6 mb-8 [mask-image:linear-gradient(90deg,transparent,#000_30%)] sm:absolute sm:right-0 sm:top-7 sm:mb-0 sm:mr-0 ${tall ? 'sm:w-[58%] sm:max-w-[480px]' : 'sm:w-[56%] sm:max-w-[440px]'}`}>
-      <MigratePanel className="rounded-l-[10px]" all={tall} />
+      <MigratePanel className="rounded-l-[8px]" all={tall} />
     </div>
   )
 }
@@ -148,7 +148,7 @@ export const ALTS: { name: string; kind: string; price: string; ours?: boolean }
   { name: 'Detent UI', kind: 'Finished pieces', price: 'Free + $99', ours: true },
 ]
 
-export function AltPanel({ className = 'rounded-[10px]' }: { className?: string }) {
+export function AltPanel({ className = 'rounded-[8px]' }: { className?: string }) {
   return (
     <div className={`overflow-hidden bg-surface shadow-[0_0_0_1px_var(--line)] ${className}`}>
       <p className="px-4 py-2.5 text-[12px] text-ink-3 shadow-[0_1px_0_var(--line)]">After AI Elements</p>
@@ -168,7 +168,7 @@ export function AltPanel({ className = 'rounded-[10px]' }: { className?: string 
 export function AlternativesArt() {
   return (
     <div aria-hidden className="pointer-events-none relative -mr-6 mb-8 [mask-image:linear-gradient(90deg,transparent,#000_30%)] sm:absolute sm:right-0 sm:top-7 sm:mb-0 sm:mr-0 sm:w-[56%] sm:max-w-[440px]">
-      <AltPanel className="rounded-l-[10px]" />
+      <AltPanel className="rounded-l-[8px]" />
     </div>
   )
 }

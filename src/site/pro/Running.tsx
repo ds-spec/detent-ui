@@ -7,6 +7,7 @@ import { BLOCK_VIEWS } from '@pro'
 import { Backdrop, Window } from '../blocks/Studio'
 import { Fit } from '../Fit'
 import { useNear } from '../near'
+import { buttonLook } from '@/ui/look'
 
 export function Running({ id, name, title, count }: { id: string; name: string; title: string; count: number }) {
   const box = useRef<HTMLDivElement>(null)
@@ -14,7 +15,7 @@ export function Running({ id, name, title, count }: { id: string; name: string; 
   const View = BLOCK_VIEWS[id]
   return (
     <div ref={box} className="mx-auto max-w-[1180px]">
-      <div className="relative isolate aspect-[4/5] overflow-hidden rounded-[24px] sm:aspect-[16/10] sm:rounded-[28px] lg:aspect-auto lg:h-[600px]">
+      <div className="relative isolate aspect-[4/5] overflow-hidden rounded-[12px] sm:aspect-[16/10] sm:rounded-[12px] lg:aspect-auto lg:h-[600px]">
         <Backdrop tone="violet" />
         {near && View ? (
           <div inert className="absolute inset-0">
@@ -35,7 +36,7 @@ export function Running({ id, name, title, count }: { id: string; name: string; 
           {name}
         </p>
         <span className="hidden shrink-0 text-[13px] text-ink-3 sm:inline">One of {count} blocks</span>
-        <Link href={`/blocks/${id}`} className="ring-focus group/open flex h-8 shrink-0 items-center gap-1 rounded-full px-3 text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.97]">
+        <Link href={`/blocks/${id}`} {...buttonLook({ variant: 'secondary', size: 'md', trail: true, extra: 'group/open shrink-0' })}>
           Open
           <ArrowUpRight size={12} className="transition-transform duration-150 group-hover/open:-translate-y-px group-hover/open:translate-x-px" />
         </Link>

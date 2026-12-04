@@ -276,7 +276,7 @@ export function StartStep({ n, step }: { n: number; step: Step }) {
           </div>
         )}
         {step.code && block && (
-          <div className="mt-4 overflow-hidden rounded-[14px] bg-surface-2">
+          <div className="mt-4 overflow-hidden rounded-[12px] bg-surface-2">
             <div className="flex h-10 items-center justify-between pl-4 pr-1.5 shadow-[inset_0_-1px_0_var(--line)]">
               <span className="truncate font-mono text-caption text-ink-3">{step.file}</span>
               <button type="button" onClick={copy} aria-label={copied ? 'Copied' : 'Copy'} className="ring-focus grid size-8 shrink-0 place-items-center rounded-full text-ink-3 transition-colors hover:bg-surface hover:text-ink">

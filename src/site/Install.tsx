@@ -90,8 +90,8 @@ export function Install({ id, free, bare = false }: { id: string; free: boolean;
 
 const primary = (side: boolean) =>
   side
-    ? `ring-focus flex h-10 shrink-0 items-center gap-2 rounded-[11px] ${BTN.accent} pl-3.5 pr-4 text-[13px] font-medium transition-transform duration-150 active:scale-[0.97]`
-    : 'ring-focus flex h-10 shrink-0 items-center gap-2 rounded-full bg-ink pl-3.5 pr-4 text-[13px] font-medium text-surface transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.97]'
+    ? `ring-focus flex h-10 shrink-0 items-center gap-2 rounded-[6px] ${BTN.accent} pl-3.5 pr-4 text-[13px] font-medium transition-transform duration-150 active:scale-[0.97]`
+    : `ring-focus flex h-10 shrink-0 items-center gap-2 rounded-[6px] ${BTN.accent} pl-3.5 pr-4 text-[13px] font-medium transition-transform duration-150 active:scale-[0.97]`
 
 /* Copies the prompt a coding agent follows to add this piece: it fetches the piece's markdown and its steps.
    On a Pro piece for someone without Pro the agent could only stop and ask for a key, so it opens Pro's plans instead. */

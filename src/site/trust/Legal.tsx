@@ -65,7 +65,7 @@ export function LegalPage({ label, title, intro, updated, sections, summary }: {
           </header>
 
           {summary && (
-            <section aria-label="The short version" className="mt-10 rounded-[18px] p-5 shadow-[inset_0_0_0_1px_var(--line-strong)] sm:p-6">
+            <section aria-label="The short version" className="mt-10 rounded-[12px] p-5 shadow-[inset_0_0_0_1px_var(--line-strong)] sm:p-6">
               <p className="text-[13px] font-medium text-ink">The short version</p>
               <ol className="mt-4 flex flex-col gap-3">
                 {summary.map((s, i) => (
@@ -93,14 +93,14 @@ export function LegalPage({ label, title, intro, updated, sections, summary }: {
           </div>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            <Link href={next.href} className="ring-focus group rounded-[16px] p-4 shadow-[inset_0_0_0_1px_var(--line)] transition-colors hover:bg-surface-2">
+            <Link href={next.href} className="ring-focus group rounded-[12px] p-4 shadow-[inset_0_0_0_1px_var(--line)] transition-colors hover:bg-surface-2">
               <p className="text-[12px] text-ink-3">Next</p>
               <p className="mt-1 flex items-center gap-1.5 text-[14px] font-medium text-ink">
                 {next.name}
                 <ArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-0.5" />
               </p>
             </Link>
-            <a href={`mailto:${CONTACT}`} className="ring-focus rounded-[16px] p-4 shadow-[inset_0_0_0_1px_var(--line)] transition-colors hover:bg-surface-2">
+            <a href={`mailto:${CONTACT}`} className="ring-focus rounded-[12px] p-4 shadow-[inset_0_0_0_1px_var(--line)] transition-colors hover:bg-surface-2">
               <p className="text-[12px] text-ink-3">Questions</p>
               <p className="mt-1 text-[14px] font-medium text-ink">{CONTACT}</p>
             </a>

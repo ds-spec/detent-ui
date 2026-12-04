@@ -19,7 +19,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           <button
             type="button"
             onClick={reset}
-            style={{ height: 40, padding: '0 18px', border: 0, borderRadius: 10, background: '#141414', color: '#fafaf9', font: 'inherit', fontSize: 14, fontWeight: 500, cursor: 'pointer' }}
+            style={{ height: 40, padding: '0 18px', border: 0, borderRadius: 6, background: '#141414', color: '#fafaf9', font: 'inherit', fontSize: 14, fontWeight: 500, cursor: 'pointer' }}
           >
             Try again
           </button>

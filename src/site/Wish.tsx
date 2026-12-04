@@ -1,9 +1,11 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import type { FormEvent } from 'react'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Check, Close, Plus } from '@/lab/icons'
+import { buttonLook } from '@/ui/look'
 
 /**
  * "What should I build next?", a two-step, tap-to-answer card in the corner.
@@ -71,6 +73,24 @@ function Ask({ quiet }: { quiet: boolean }) {
   const [noteOpen, setNoteOpen] = useState(false)
   const [note, setNote] = useState('')
   const gone = useRef(done())
+  const wishId = useRef<string | null>(null)
+  const [email, setEmail] = useState('')
+  const [joined, setJoined] = useState<'idle' | 'sending' | 'in' | 'wrong'>('idle')
+
+  const join = (e: FormEvent) => {
+    e.preventDefault()
+    const value = email.trim()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return setJoined('wrong')
+    setJoined('sending')
+    void fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: value, source: 'wish' }) })
+      .then((r) => {
+        if (!r.ok) throw new Error()
+        setJoined('in')
+        if (wishId.current) void fetch('/api/request', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: wishId.current, email: value }) }).catch(() => {})
+        window.setTimeout(() => setShown(false), 2600)
+      })
+      .catch(() => setJoined('wrong'))
+  }
 
   /* Count only the seconds the tab is visible, and keep counting across pages of the same visit */
   useEffect(() => {
@@ -111,11 +131,15 @@ function Ask({ quiet }: { quiet: boolean }) {
     const topicNames = TOPICS.filter(([id]) => topics.includes(id)).map(([, n]) => n)
     const text = [`Wish: ${kindNames.join(', ')}`, topicNames.length ? `for ${topicNames.join(', ')}` : '', note.trim()].filter(Boolean).join(' · ').slice(0, 200)
     const picks = ['wish', ...kinds, ...topics].slice(0, 6).join(',')
-    void fetch('/api/request', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, picks }) }).catch(() => {})
+    void fetch('/api/request', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, picks }) })
+      .then((r) => r.json())
+      .then((d: { id?: string }) => {
+        if (d.id) wishId.current = d.id
+      })
+      .catch(() => {})
     gone.current = true
     remember('sent')
     setStep('sent')
-    window.setTimeout(() => setShown(false), 2200)
   }
 
   /* The card never changes size: both steps and the thank-you share one fixed body height, and only the content fades */
@@ -174,7 +198,7 @@ function Ask({ quiet }: { quiet: boolean }) {
           exit={{ opacity: 0, y: 8, scale: 0.98 }}
           transition={reduce ? { duration: 0 } : { type: 'spring', bounce: 0, duration: 0.4 }}
           style={{ background: 'var(--leaf)' }}
-          className="fixed bottom-3 left-3 right-3 z-40 origin-bottom-right rounded-[20px] p-3 shadow-[0_0_0_1px_var(--line),0_24px_60px_-24px_rgb(0_0_0/0.4)] sm:bottom-5 sm:left-auto sm:right-5 sm:w-[316px]"
+          className="fixed bottom-3 left-3 right-3 z-40 origin-bottom-right rounded-[12px] p-3 shadow-[0_0_0_1px_var(--line),0_24px_60px_-24px_rgb(0_0_0/0.4)] sm:bottom-5 sm:left-auto sm:right-5 sm:w-[316px]"
         >
           {step !== 'sent' && (
             <button type="button" aria-label="Close" onClick={close} className="ring-focus absolute right-2.5 top-2.5 z-10 flex size-7 items-center justify-center rounded-full text-ink-3 transition-colors hover:bg-[color-mix(in_oklch,var(--ink)_6%,transparent)] hover:text-ink pointer-coarse:size-9">
@@ -185,14 +209,56 @@ function Ask({ quiet }: { quiet: boolean }) {
           <div className="relative h-[262px]">
             <AnimatePresence initial={false} mode="wait">
               {step === 'sent' ? (
-                <motion.div key="sent" {...fade} role="status" className="flex h-full flex-col items-center justify-center text-center">
-                  <motion.span initial={reduce ? false : { scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: 'spring', bounce: 0.4, duration: 0.5 }} className="flex size-10 items-center justify-center rounded-full bg-accent text-white shadow-[0_8px_20px_-8px_var(--accent)]">
-                    <Check size={16} strokeWidth={2.6} />
-                  </motion.span>
-                  <p id="wish-title" className="mt-3.5 text-[14px] text-ink">
-                    Thanks, that helps.
-                  </p>
-                  <p className="mt-0.5 text-[13px] text-ink-3">It goes into what ships next.</p>
+                <motion.div key="sent" {...fade} role="status" className="flex h-full flex-col px-1.5 pt-1">
+                  <div className="flex items-center gap-2.5">
+                    <motion.span initial={reduce ? false : { scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: 'spring', bounce: 0.4, duration: 0.5 }} className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+                      <Check size={13} strokeWidth={2.8} />
+                    </motion.span>
+                    <p id="wish-title" className="text-[14px] font-medium leading-5 text-ink">
+                      Thanks, that helps.
+                    </p>
+                  </div>
+                  {joined === 'in' ? (
+                    <div className="flex flex-1 flex-col items-center justify-center text-center">
+                      <p className="text-[15px] text-ink">You’re in.</p>
+                      <p className="mt-1 text-[13px] text-ink-3">Check your inbox for a hello.</p>
+                    </div>
+                  ) : (
+                    <form onSubmit={join} noValidate className="mt-4 flex flex-1 flex-col">
+                      <p className="text-[15px] leading-[21px] tracking-[-0.01em] text-ink">Get the new pieces first.</p>
+                      <p className="mt-1 text-[13px] leading-[18px] text-ink-3">New components and launch deals by email, before anyone else. Unsubscribe in one click.</p>
+                      <label htmlFor="wish-email" className="sr-only">
+                        Email
+                      </label>
+                      <div className={`mt-3 flex h-11 items-center gap-1 rounded-[12px] bg-surface pl-3 pr-1 transition-[box-shadow] duration-150 ${joined === 'wrong' ? 'shadow-field-error' : 'shadow-[inset_0_0_0_1px_var(--line-strong)] focus-within:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--accent)_70%,transparent),0_0_0_3px_color-mix(in_oklch,var(--accent)_14%,transparent)]'}`}>
+                        <input
+                          id="wish-email"
+                          type="email"
+                          inputMode="email"
+                          autoComplete="email"
+                          autoCapitalize="none"
+                          spellCheck={false}
+                          value={email}
+                          onChange={(e) => {
+                            setEmail(e.target.value)
+                            if (joined === 'wrong') setJoined('idle')
+                          }}
+                          placeholder="you@company.com"
+                          aria-invalid={joined === 'wrong'}
+                          className="min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-ink-3 sm:text-[14px]"
+                        />
+                        <button type="submit" disabled={joined === 'sending'} className="ring-focus h-9 shrink-0 rounded-[8px] bg-ink px-3.5 text-[13px] font-medium text-surface transition-[opacity,transform] duration-150 active:scale-[0.97] disabled:opacity-60">
+                          {joined === 'sending' ? 'Joining…' : 'Join'}
+                        </button>
+                      </div>
+                      <div className="mt-auto flex items-center justify-between">
+                        <p className={`text-[12px] ${joined === 'wrong' ? 'text-[color-mix(in_oklch,var(--danger)_80%,var(--ink))]' : 'text-transparent'}`}>{joined === 'wrong' ? 'Check that email.' : '.'}</p>
+                        <button type="button" onClick={() => setShown(false)} className="ring-focus h-8 rounded-full px-2.5 text-[13px] text-ink-3 transition-colors hover:text-ink">
+                          No thanks
+                        </button>
+                      </div>
+                    </form>
+                  )}
                 </motion.div>
               ) : (
                 <motion.div key={step} {...fade} className="flex h-full flex-col">
@@ -214,7 +280,7 @@ function Ask({ quiet }: { quiet: boolean }) {
                             role="checkbox"
                             aria-checked={on}
                             onClick={() => flip(setKinds, k.id)}
-                            className={`ring-focus group/k relative flex h-[78px] flex-col justify-between rounded-[13px] px-3 pb-2.5 pt-3 text-left transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.97] ${on ? 'bg-surface shadow-[inset_0_0_0_1.5px_var(--accent),0_6px_16px_-10px_var(--accent)]' : 'bg-[color-mix(in_oklch,var(--ink)_3.5%,transparent)] shadow-[inset_0_0_0_1px_var(--line)] hover:bg-[color-mix(in_oklch,var(--ink)_6%,transparent)]'}`}
+                            className={`ring-focus group/k relative flex h-[78px] flex-col justify-between rounded-[12px] px-3 pb-2.5 pt-3 text-left transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.97] ${on ? 'bg-surface shadow-[inset_0_0_0_1.5px_var(--accent)]' : 'bg-[color-mix(in_oklch,var(--ink)_3.5%,transparent)] shadow-[inset_0_0_0_1px_var(--line)] hover:bg-[color-mix(in_oklch,var(--ink)_6%,transparent)]'}`}
                           >
                             <span className={`transition-colors duration-150 ${on ? 'text-accent' : 'text-ink-3 group-hover/k:text-ink-2'}`}>{glyph(k.id)}</span>
                             <span className={`text-[13px] leading-4 transition-colors duration-150 ${on ? 'text-ink' : 'text-ink-2'}`}>{k.name}</span>
@@ -254,7 +320,7 @@ function Ask({ quiet }: { quiet: boolean }) {
                             onKeyDown={(e) => e.key === 'Enter' && send()}
                             placeholder="Something specific?"
                             aria-label="Something specific"
-                            className="ring-focus h-8 w-full rounded-[9px] bg-surface px-2.5 text-[16px] text-ink shadow-[inset_0_0_0_1px_var(--line)] placeholder:text-ink-3 sm:text-[13px]"
+                            className="ring-focus h-8 w-full rounded-[8px] bg-surface px-2.5 text-[16px] text-ink shadow-[inset_0_0_0_1px_var(--line)] placeholder:text-ink-3 sm:text-[13px]"
                           />
                         ) : (
                           <button type="button" onClick={() => setNoteOpen(true)} className="ring-focus flex h-8 items-center gap-1 rounded-[6px] text-[13px] text-ink-3 transition-colors hover:text-ink">
@@ -281,7 +347,7 @@ function Ask({ quiet }: { quiet: boolean }) {
                       type="button"
                       disabled={step === 1 && !kinds.length}
                       onClick={step === 1 ? () => setStep(2) : send}
-                      className="ring-focus h-9 rounded-full bg-ink px-4 text-[13px] font-medium text-surface transition-[opacity,transform] duration-150 active:scale-[0.97] disabled:opacity-25"
+                      {...buttonLook({ variant: 'primary', size: 'md' })}
                     >
                       {step === 1 ? 'Next' : 'Send'}
                     </button>

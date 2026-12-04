@@ -5,6 +5,7 @@ import { entry } from '@/catalog/meta'
 import { ArrowUpRight } from '@/lab/icons'
 import { LivePlate } from '../LivePlate'
 import { wellOf } from '../wells'
+import { buttonLook } from '@/ui/look'
 
 export function Beside({ id }: { id: string }) {
   const e = entry(id)
@@ -24,7 +25,7 @@ export function Beside({ id }: { id: string }) {
                 {e.name} <span className="text-quiet">· Pro</span>
               </span>
             </p>
-            <Link href={`/components/${e.id}`} className="ring-focus group/open flex h-9 shrink-0 items-center gap-1 rounded-full px-3.5 text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.97]">
+            <Link href={`/components/${e.id}`} {...buttonLook({ variant: 'secondary', size: 'md', trail: true, extra: 'group/open shrink-0' })}>
               Open
               <ArrowUpRight size={12} className="transition-transform duration-150 group-hover/open:-translate-y-px group-hover/open:translate-x-px" />
             </Link>

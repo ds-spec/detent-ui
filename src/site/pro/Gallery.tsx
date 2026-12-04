@@ -15,6 +15,7 @@ import { Tabs } from '@/site/home/long/parts'
 import { BlockPiece, TemplatePiece } from '@/site/library/Library'
 import { BuyTerms, priceWith, usePromo } from '@/site/Promo'
 import { useChoice } from '@/site/pro/Buy'
+import { buttonLook } from '@/ui/look'
 
 type Item = { id: string; name: string; line: string; href: string; piece: () => ReactNode }
 
@@ -114,7 +115,7 @@ export function Gallery() {
         onPointerLeave={() => setHeld(false)}
         onFocusCapture={() => setHeld(true)}
         onBlurCapture={() => setHeld(false)}
-        className="relative mt-8 overflow-hidden rounded-[26px] bg-[#f1f1f2] shadow-[var(--card-edge),0_40px_80px_-48px_rgb(0_0_0/0.5)] sm:rounded-[34px] dark:bg-[#0a0a0b]"
+        className="relative mt-8 overflow-hidden rounded-[12px] bg-[#f1f1f2] shadow-[var(--card-edge),0_40px_80px_-48px_rgb(0_0_0/0.5)] sm:rounded-[12px] dark:bg-[#0a0a0b]"
       >
 
         <div className="relative flex items-center justify-between gap-3 px-4 pt-4 sm:px-6 sm:pt-5">
@@ -139,7 +140,7 @@ export function Gallery() {
           </div>
         </div>
 
-        <div className="relative mx-2 mt-3 aspect-[5/4] overflow-hidden rounded-[18px] sm:mx-4 sm:aspect-[16/10] lg:mx-auto lg:aspect-auto lg:h-[700px] lg:w-[min(1100px,calc(100%-32px))] lg:rounded-[24px]">
+        <div className="relative mx-2 mt-3 aspect-[5/4] overflow-hidden rounded-[12px] sm:mx-4 sm:aspect-[16/10] lg:mx-auto lg:aspect-auto lg:h-[700px] lg:w-[min(1100px,calc(100%-32px))] lg:rounded-[12px]">
           <AnimatePresence initial={false} mode="popLayout">
             {it && (
               <motion.div
@@ -157,7 +158,7 @@ export function Gallery() {
         </div>
 
         {it && (
-          <div className="relative mx-2 mb-2 mt-2 flex flex-col gap-3 rounded-[20px] bg-white p-4 shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_10px_30px_-18px_rgb(0_0_0/0.25)] dark:bg-[#131315] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_0_0_1px_rgb(255_255_255/0.07)] sm:mx-4 sm:mb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:rounded-[24px] sm:py-3.5 sm:pl-5 sm:pr-3.5">
+          <div className="relative mx-2 mb-2 mt-2 flex flex-col gap-3 rounded-[12px] bg-white p-4 shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_10px_30px_-18px_rgb(0_0_0/0.25)] dark:bg-[#131315] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_0_0_1px_rgb(255_255_255/0.07)] sm:mx-4 sm:mb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:rounded-[12px] sm:py-3.5 sm:pl-5 sm:pr-3.5">
             <AnimatePresence initial={false} mode="wait">
               <motion.div key={`${tab}-${it.id}`} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: reduce ? 0 : 0.22 }} className="min-w-0">
                 <p className="text-[17px] tracking-[-0.02em] text-ink">{it.name}</p>
@@ -165,7 +166,7 @@ export function Gallery() {
               </motion.div>
             </AnimatePresence>
             <div className="flex shrink-0 items-center gap-1.5">
-              <Link href={it.href} className="ring-focus inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[13.5px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line-strong)] transition-colors hover:text-ink">
+              <Link href={it.href} {...buttonLook({ variant: 'secondary', size: 'md' })}>
                 Try it
                 <ArrowUpRight size={12} />
               </Link>
@@ -202,7 +203,7 @@ function BuyHere() {
   const promo = usePromo()
   if (!buyable) return null
   return (
-    <a href={plan.href} data-cta="pro-gallery" className="ring-focus group/buy inline-flex h-9 items-center gap-2 rounded-full bg-[var(--accent)] pl-4 pr-3.5 text-[13.5px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_oklch,var(--accent)_90%,black)] active:scale-[0.97]">
+    <a href={plan.href} data-cta="pro-gallery" {...buttonLook({ variant: 'primary', size: 'md', trail: true, extra: 'group/buy' })}>
       Get all of Pro, ${priceWith(promo, plan.price)} once
       <ArrowRight size={13} className="transition-transform duration-150 group-hover/buy:translate-x-0.5" />
     </a>

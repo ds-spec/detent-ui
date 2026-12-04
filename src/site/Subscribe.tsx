@@ -12,8 +12,8 @@ const OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const SAY = { invalid: 'That email looks incomplete.', limited: 'Too many tries. Give it an hour.', failed: 'That didn’t go through. Try again in a moment.' }
 
 const SIZES = {
-  lg: { box: 'h-11 rounded-[13px] p-1', btn: 'h-9 rounded-[9px] px-4 text-[13px]', text: 'pl-3 text-[13px]' },
-  sm: { box: 'h-9 rounded-[11px] p-[3px]', btn: 'h-[30px] rounded-[8px] px-3 text-[12.5px]', text: 'pl-2.5 text-[13px]' },
+  lg: { box: 'h-11 rounded-[8px] p-1', btn: 'h-9 rounded-[4px] px-4 text-[13px]', text: 'pl-3 text-[13px]' },
+  sm: { box: 'h-9 rounded-[8px] p-[3px]', btn: 'h-[30px] rounded-[5px] px-3 text-[12.5px]', text: 'pl-2.5 text-[13px]' },
 }
 
 export function Subscribe({ source, size = 'lg', label = 'Subscribe', note, center = false, className = '' }: { source: string; size?: Size; label?: string; note?: string; center?: boolean; className?: string }) {
@@ -59,8 +59,8 @@ export function Subscribe({ source, size = 'lg', label = 'Subscribe', note, cent
   const ring = bad
     ? 'shadow-[0_0_0_1px_var(--sub-bad),0_0_0_4px_color-mix(in_oklch,var(--sub-bad)_14%,transparent)]'
     : focused && !done
-      ? 'shadow-[0_0_0_1px_color-mix(in_oklch,var(--accent)_70%,transparent),0_0_0_4px_color-mix(in_oklch,var(--accent)_14%,transparent)]'
-      : 'shadow-[0_0_0_1px_var(--line-strong),0_1px_2px_rgb(0_0_0/0.04)]'
+      ? 'shadow-[0_0_0_1px_var(--accent),0_0_0_4px_color-mix(in_oklch,var(--accent)_16%,transparent)]'
+      : 'shadow-[inset_0_1px_1px_rgb(0_0_0/0.03),0_0_0_0.5px_rgb(0_0_0/0.16)] dark:shadow-[inset_0_1px_1px_rgb(0_0_0/0.25),0_0_0_0.5px_rgb(255_255_255/0.14)]'
 
   return (
     <form noValidate onSubmit={send} className={`w-full [--sub-bad:#e5484d] dark:[--sub-bad:#ff6369] ${className}`}>

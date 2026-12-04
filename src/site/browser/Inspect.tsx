@@ -244,7 +244,7 @@ export function InspectLayer({ on, stage }: { on: boolean; stage: RefObject<HTML
         {on && card && spec && (
           <motion.div
             key="card"
-            className="glass absolute left-0 top-0 rounded-[16px] bg-surface p-3 shadow-modal"
+            className="glass absolute left-0 top-0 rounded-[12px] bg-surface p-3 shadow-modal"
             style={{ width: card.w }}
             initial={{ opacity: 0, x: card.x, y: card.y, scale: 0.98 }}
             animate={{ opacity: 1, x: card.x, y: card.y, scale: 1 }}

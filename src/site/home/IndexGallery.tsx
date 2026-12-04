@@ -17,6 +17,7 @@ import { useNear } from '../near'
 import { FAMILY_EVENT } from './FamilyTag'
 import { useSite } from '../Providers'
 import { watchLine } from '../line'
+import { buttonLook } from '@/ui/look'
 
 const SETTLE = 140
 
@@ -110,7 +111,7 @@ export function IndexGallery() {
       </div>
 
       <div className="sticky top-24 hidden h-[calc(100dvh-128px)] min-h-[560px] lg:block">
-        <div className="relative h-full overflow-hidden rounded-[32px] bg-card shadow-[inset_0_0_0_1px_light-dark(transparent,var(--line))]">
+        <div className="relative h-full overflow-hidden rounded-[12px] bg-card shadow-[inset_0_0_0_1px_light-dark(transparent,var(--line))]">
           <Caption e={current} />
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div key={current.id} className="absolute inset-x-0 bottom-0 top-[76px]" initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1, transition: { duration: 0.32, ease: [0.2, 0.9, 0.25, 1] } }} exit={{ opacity: 0, transition: { duration: 0.12 } }}>
@@ -187,7 +188,7 @@ function Caption({ e }: { e: Entry }) {
           </motion.div>
         </AnimatePresence>
       </div>
-      <Link href={`/components/${e.id}`} className="ring-focus flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-surface px-4 text-footnote font-medium text-ink shadow-border transition-shadow hover:shadow-[var(--elev-raised-hover)]">
+      <Link href={`/components/${e.id}`} {...buttonLook({ variant: 'secondary', size: 'md', extra: 'shrink-0' })}>
         Open
         <ArrowRight size={14} />
       </Link>
@@ -202,12 +203,12 @@ function Mobile({ e, pro }: { e: Entry; pro: boolean }) {
   const [w, h] = SIZE[e.id] ?? [420, 360]
   return (
     <div className="pb-8 lg:hidden">
-      <Link href={`/components/${e.id}`} className="ring-focus flex items-center gap-2 rounded-[10px] pb-3 pt-2">
+      <Link href={`/components/${e.id}`} className="ring-focus flex items-center gap-2 rounded-[8px] pb-3 pt-2">
         <span className="text-[28px] font-normal leading-[1.1] tracking-[-0.045em] text-ink">{e.name}</span>
         {pro && <ProTag />}
         <ArrowRight size={16} className="ml-auto text-ink-3" />
       </Link>
-      <div ref={card} className="relative overflow-hidden rounded-[24px] bg-card" style={{ height: `clamp(${Math.round(h * 0.62 + 40)}px, calc(${(h / w).toFixed(4)} * (100vw - 80px) + 40px), ${h + 40}px)` }}>
+      <div ref={card} className="relative overflow-hidden rounded-[12px] bg-card" style={{ height: `clamp(${Math.round(h * 0.62 + 40)}px, calc(${(h / w).toFixed(4)} * (100vw - 80px) + 40px), ${h + 40}px)` }}>
         {near && Demo && (
           <Fit pad={20} max={1} min={0.62}>
             <Demo />

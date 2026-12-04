@@ -6,6 +6,7 @@ import { sendPulse, type PulseState } from '@/app/feedback/actions'
 import type { Mood } from '@/lib/account/pulse-token'
 import type { Piece, Pulse as Given } from '@/lib/account/pulse'
 import { SMALL } from './Settings'
+import { Checkbox } from '@/ui/Toggle'
 
 const MOODS: [Mood, string][] = [
   ['great', 'Loving it'],
@@ -20,7 +21,7 @@ const ASK: Record<Mood, { label: string; placeholder: string }> = {
 }
 
 const FIELD =
-  'block min-h-[88px] w-full resize-y rounded-[10px] bg-surface px-3 py-2.5 text-[16px] leading-[1.5] text-ink outline-none shadow-[inset_0_0_0_1px_var(--line-strong)] transition-[box-shadow] duration-150 placeholder:text-ink-3 hover:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--ink)_28%,transparent)] focus:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--accent)_70%,transparent),0_0_0_3px_color-mix(in_oklch,var(--accent)_16%,transparent)] sm:text-[14px]'
+  'block min-h-[88px] w-full resize-y rounded-[6px] bg-surface px-3 py-2 text-[16px] leading-[1.5] text-ink outline-none transition-[box-shadow] duration-150 placeholder:text-ink-3 shadow-[inset_0_1px_1px_rgb(0_0_0/0.03),0_0_0_0.5px_rgb(0_0_0/0.16)] hover:shadow-[inset_0_1px_1px_rgb(0_0_0/0.03),0_0_0_0.5px_rgb(0_0_0/0.26)] dark:shadow-[inset_0_1px_1px_rgb(0_0_0/0.25),0_0_0_0.5px_rgb(255_255_255/0.14)] dark:hover:shadow-[inset_0_1px_1px_rgb(0_0_0/0.25),0_0_0_0.5px_rgb(255_255_255/0.24)] focus:shadow-[0_0_0_1px_var(--accent),0_0_0_4px_color-mix(in_oklch,var(--accent)_16%,transparent)] dark:focus:shadow-[0_0_0_1px_var(--accent),0_0_0_4px_color-mix(in_oklch,var(--accent)_22%,transparent)] sm:text-[14px]'
 
 const LABEL = 'text-[14px] font-medium tracking-[-0.005em] text-ink'
 
@@ -73,7 +74,7 @@ export function Pulse({ token, start = null, pieces, given }: { token?: string; 
               role="radio"
               aria-checked={mood === m}
               onClick={() => pick(m)}
-              className={`ring-focus h-10 rounded-[10px] text-[14px] font-medium transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.97] ${mood === m ? 'bg-ink text-surface shadow-none' : 'bg-surface text-ink shadow-[0_0_0_1px_var(--line-strong)] hover:bg-surface-2'}`}
+              className={`ring-focus h-10 rounded-[8px] text-[14px] font-medium transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.97] ${mood === m ? 'bg-ink text-surface shadow-none' : 'bg-surface text-ink shadow-[0_0_0_1px_var(--line-strong)] hover:bg-surface-2'}`}
             >
               {label}
             </button>
@@ -116,10 +117,7 @@ export function Pulse({ token, start = null, pieces, given }: { token?: string; 
             </label>
             <textarea id="pulse-text" value={text} onChange={(e) => setText(e.target.value)} maxLength={600} placeholder={ASK[mood].placeholder} className={FIELD} />
             {mood === 'great' && (
-              <label className="flex cursor-pointer items-start gap-2.5 text-[13.5px] leading-[1.5] text-ink-2">
-                <input type="checkbox" checked={share} onChange={(e) => setShare(e.target.checked)} className="mt-[3px] size-4 shrink-0 accent-[var(--accent)]" />
-                You can show this on detentui.com with my name
-              </label>
+              <Checkbox checked={share} onChange={setShare} label="You can show this on detentui.com with my name" />
             )}
             <div className="flex items-center justify-between gap-3">
               <span aria-live="polite" className={`text-[13px] ${state.error ? 'text-[var(--danger)]' : 'text-ink-3'}`}>

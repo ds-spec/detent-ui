@@ -16,6 +16,7 @@ import { CopyCommand } from '../parts'
 import { Code } from './Code'
 import { InspectLayer } from './Inspect'
 import { useShell } from './shell'
+import { Tooltip } from '@/ui/Hint'
 
 const ease = [0.2, 0.9, 0.25, 1] as const
 const lift = { type: 'spring', stiffness: 380, damping: 40 } as const
@@ -76,7 +77,7 @@ export function View({ id }: { id: string }) {
           data-theme={stage ?? undefined}
           onPointerMove={light}
           className={`group/stage overflow-hidden bg-card text-ink transition-[background-color] duration-300 ${present ? 'fixed inset-3 z-50 sm:inset-4' : 'absolute inset-0'}`}
-          style={{ borderRadius: 28 }}
+          style={{ borderRadius: 12 }}
         >
           <Light group="stage" />
 
@@ -195,7 +196,7 @@ function Notes({ e }: { e: Entry }) {
         {e.keys && (
           <div>
             <h2 className="text-footnote text-ink-3">Keyboard</h2>
-            <dl className="mt-6 rounded-[20px] bg-card px-1 py-1">
+            <dl className="mt-6 rounded-[12px] bg-card px-1 py-1">
               {e.keys.map(([k, what], n) => (
                 <div key={k + what} className="flex items-center justify-between gap-4 px-3.5 py-2.5" style={{ boxShadow: n ? 'inset 0 1px 0 var(--line)' : undefined }}>
                   <dd className="text-callout text-ink-2">{what}</dd>
@@ -221,7 +222,7 @@ function Step({ to, side }: { to: Entry; side: 'prev' | 'next' }) {
       href={`/components/${to.id}`}
       scroll={false}
       onPointerMove={light}
-      className={`ring-focus group/card relative flex h-[96px] flex-col justify-center overflow-hidden rounded-[24px] bg-card px-6 ${next ? 'items-end text-right' : ''}`}
+      className={`ring-focus group/card relative flex h-[96px] flex-col justify-center overflow-hidden rounded-[12px] bg-card px-6 ${next ? 'items-end text-right' : ''}`}
     >
       <Light group="card" size={360} />
       <span className="relative flex items-center gap-1.5 text-footnote text-ink-3">
@@ -236,17 +237,18 @@ function Step({ to, side }: { to: Entry; side: 'prev' | 'next' }) {
 
 function Ghost({ label, on, onClick, children }: { label: string; on?: boolean; onClick: () => void; children: ReactNode }) {
   return (
+    <Tooltip content={label}>
     <motion.button
       type="button"
       whileTap={{ scale: 0.9 }}
       onClick={onClick}
       aria-label={label}
       aria-pressed={on}
-      title={label}
       className={`ring-focus flex size-9 items-center justify-center rounded-full transition-[color,background-color,box-shadow] duration-150 ${on ? 'bg-plate text-ink shadow-raised' : 'text-ink-3 hover:bg-surface/70 hover:text-ink'}`}
     >
       {children}
     </motion.button>
+    </Tooltip>
   )
 }
 

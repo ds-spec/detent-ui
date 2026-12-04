@@ -160,7 +160,7 @@ const listGraph = () => ({
 })
 
 const P = 'mt-5 text-[17px] leading-[28px] tracking-[-0.01em] text-[color-mix(in_oklab,var(--ink)_90%,transparent)]'
-const A = 'ring-focus rounded-[3px] underline decoration-[var(--line-strong)] underline-offset-[4px] transition-colors duration-150 hover:decoration-ink'
+const A = 'ring-focus rounded-[4px] underline decoration-[var(--line-strong)] underline-offset-[4px] transition-colors duration-150 hover:decoration-ink'
 
 const Lead = ({ children }: { children: ReactNode }) => <span className="font-medium text-ink">{children}</span>
 const Out = ({ href, children }: { href: string; children: ReactNode }) =>

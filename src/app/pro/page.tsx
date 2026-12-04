@@ -102,7 +102,7 @@ export default function ProPage() {
             What’s inside.
             <span className="block text-quiet">Every piece, by name.</span>
           </h2>
-          <div className="mt-10 rounded-[28px] bg-surface px-5 shadow-[var(--card-edge)] sm:mt-14 sm:px-8">
+          <div className="mt-10 rounded-[12px] bg-surface px-5 shadow-[var(--card-edge)] sm:mt-14 sm:px-8">
             <Inside />
           </div>
         </section>

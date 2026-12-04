@@ -14,6 +14,7 @@ import { watchLine } from '../line'
 import { useNear } from '../near'
 import { useSite } from '../Providers'
 import { Backdrop, Window } from './Studio'
+import { buttonLook } from '@/ui/look'
 
 const GROUPS = BLOCK_GROUPS
 const ALL = BLOCK_ORDER
@@ -90,7 +91,7 @@ export function BlockIndex() {
 
       <div className="sticky top-24 hidden h-[calc(100dvh-128px)] min-h-[620px] flex-col gap-3 lg:flex">
         <Caption b={b} />
-        <div className="relative min-h-0 flex-1 overflow-hidden rounded-[28px] p-6">
+        <div className="relative min-h-0 flex-1 overflow-hidden rounded-[12px] p-6">
           <Backdrop />
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div key={b.id} className="absolute inset-6" initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1, transition: { duration: 0.32, ease: [0.2, 0.9, 0.25, 1] } }} exit={{ opacity: 0, transition: { duration: 0.12 } }}>
@@ -139,7 +140,7 @@ function Reveal({ children }: { children: ReactNode }) {
 
 function Caption({ b }: { b: Block }) {
   return (
-    <div className="flex h-[84px] shrink-0 items-center gap-6 rounded-[24px] bg-surface px-6 shadow-[inset_0_0_0_1px_var(--line)]">
+    <div className="flex h-[84px] shrink-0 items-center gap-6 rounded-[12px] bg-surface px-6 shadow-[inset_0_0_0_1px_var(--line)]">
       <div className="min-w-0 flex-1">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div key={b.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.2 }}>
@@ -155,7 +156,7 @@ function Caption({ b }: { b: Block }) {
           </motion.div>
         </AnimatePresence>
       </div>
-      <Link href={`/blocks/${b.id}`} className="ring-focus flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 text-footnote font-medium text-surface transition-opacity hover:opacity-90">
+      <Link href={`/blocks/${b.id}`} {...buttonLook({ variant: 'primary', size: 'lg', extra: 'shrink-0' })}>
         Open <ArrowRight size={14} />
       </Link>
     </div>
@@ -168,11 +169,11 @@ function Inline({ b }: { b: Block }) {
   const View = BLOCK_VIEWS[b.id]
   return (
     <div className="pb-8 pt-2 lg:hidden">
-      <Link href={`/blocks/${b.id}`} className="ring-focus flex items-center gap-2 rounded-[10px] pb-3">
+      <Link href={`/blocks/${b.id}`} className="ring-focus flex items-center gap-2 rounded-[8px] pb-3">
         <span className="min-w-0 flex-1 text-[26px] font-normal leading-[1.1] tracking-[-0.045em] text-ink">{b.name}</span>
         <ArrowRight size={16} className="text-ink-3" />
       </Link>
-      <div className="relative h-[600px] overflow-hidden rounded-[24px] p-3">
+      <div className="relative h-[600px] overflow-hidden rounded-[12px] p-3">
         <Backdrop />
         <div ref={box} className="relative h-full">
           <Window title={b.window} chrome={bar(b)}>

@@ -144,7 +144,7 @@ export function UserMenu() {
         aria-controls={open ? id : undefined}
         aria-label={me ? `${me.name}, account menu` : 'Account menu'}
         onClick={() => setOpen((o) => !o)}
-        className="ring-focus flex h-9 items-center gap-2 rounded-[10px] pl-1 pr-1 text-[13px] text-ink transition-colors duration-150 hover:bg-[var(--shell-hover)] sm:pr-2"
+        className="ring-focus flex h-9 items-center gap-2 rounded-[8px] pl-1 pr-1 text-[13px] text-ink transition-colors duration-150 hover:bg-[var(--shell-hover)] sm:pr-2"
       >
         {me ? <Avatar email={me.email} image={me.image} size={26} /> : <span aria-hidden className="size-[26px] shrink-0 rounded-full bg-surface-3" />}
         <span className="hidden max-w-[132px] truncate font-medium sm:block">{me ? first(me.name) : <span aria-hidden className="block h-2.5 w-14 rounded-full bg-surface-3" />}</span>
@@ -158,7 +158,7 @@ export function UserMenu() {
             id={id}
             role="menu"
             aria-label="Account"
-            className="material absolute right-0 top-[calc(100%+8px)] z-50 w-[272px] origin-top-right rounded-[14px] p-1.5"
+            className="material absolute right-0 top-[calc(100%+8px)] z-50 w-[272px] origin-top-right rounded-[12px] p-1.5"
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98, transition: { duration: 0.12 } }}

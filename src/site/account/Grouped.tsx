@@ -11,7 +11,7 @@ export function Section({ id, title, aside, footer, inset = 60, children }: { id
           {aside && <span className="tnum text-footnote text-ink-3">{aside}</span>}
         </div>
       )}
-      <div className="rows overflow-hidden rounded-[14px] bg-[color-mix(in_oklch,var(--ink)_3.5%,transparent)]" style={{ '--rule-inset': `${inset}px` } as CSSProperties}>
+      <div className="rows overflow-hidden rounded-[12px] bg-[color-mix(in_oklch,var(--ink)_3.5%,transparent)]" style={{ '--rule-inset': `${inset}px` } as CSSProperties}>
         {children}
       </div>
       {footer && <p className="mt-2 px-4 text-caption leading-[1.5] text-ink-3">{footer}</p>}

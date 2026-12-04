@@ -14,7 +14,7 @@ const day = (at: number) => new Intl.DateTimeFormat('en', { day: 'numeric', mont
 
 function Stat({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="rounded-[10px] px-3.5 py-3 shadow-[0_0_0_1px_var(--line)]">
+    <div className="rounded-[8px] px-3.5 py-3 shadow-[0_0_0_1px_var(--line)]">
       <dt className="truncate text-[12px] text-ink-3">{label}</dt>
       <dd className="tnum mt-0.5 text-[20px] font-semibold tracking-[-0.02em] text-ink">{value}</dd>
     </div>
@@ -53,7 +53,7 @@ export function Membership({ purchase, arriving, thanks }: { purchase: { plan: P
     return (
       <SettingsCard id="plan" title="Plan" line="Thank you. Your purchase is on its way." foot="This page checks again by itself">
         <div className="flex items-center gap-3 text-[14px] text-ink-2">
-          <span className="grid size-9 place-items-center rounded-[10px] bg-[color-mix(in_oklch,var(--ink)_5%,transparent)]">
+          <span className="grid size-9 place-items-center rounded-[8px] bg-[color-mix(in_oklch,var(--ink)_5%,transparent)]">
             <Arriving />
           </span>
           Payments take a few seconds to confirm. Your badge shows the moment it lands.

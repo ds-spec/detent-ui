@@ -87,7 +87,7 @@ export function AccountView({ account, purchase, keys, usage = null, feedback = 
             action={<KeySheet count={keys.length} max={MAX_KEYS} compact />}
           >
             {keys.length > 0 ? (
-              <ul className="overflow-hidden rounded-[10px] shadow-[0_0_0_1px_var(--line)]">
+              <ul className="overflow-hidden rounded-[8px] shadow-[0_0_0_1px_var(--line)]">
                 {keys.map((key, i) => (
                   <li key={key.id} className={`flex items-center gap-3 px-4 py-3 ${i ? 'shadow-[inset_0_1px_0_var(--line)]' : ''}`}>
                     <span className="grid size-8 shrink-0 place-items-center rounded-[8px] bg-[color-mix(in_oklch,var(--ink)_6%,transparent)] text-ink-2">
@@ -108,8 +108,8 @@ export function AccountView({ account, purchase, keys, usage = null, feedback = 
                 ))}
               </ul>
             ) : (
-              <div className="grid place-items-center rounded-[10px] px-6 py-8 text-center shadow-[inset_0_0_0_1px_var(--line)]">
-                <span className="grid size-10 place-items-center rounded-[10px] bg-[color-mix(in_oklch,var(--ink)_6%,transparent)] text-ink-2">
+              <div className="grid place-items-center rounded-[8px] px-6 py-8 text-center shadow-[inset_0_0_0_1px_var(--line)]">
+                <span className="grid size-10 place-items-center rounded-[8px] bg-[color-mix(in_oklch,var(--ink)_6%,transparent)] text-ink-2">
                   <Key size={16} />
                 </span>
                 <p className="mt-3 text-[14px] font-medium text-ink">No keys yet</p>

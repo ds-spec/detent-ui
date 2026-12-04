@@ -54,6 +54,7 @@ import { Mark } from "@/site/parts";
 const HeroGradient = dynamic(() => import("./HeroGradient"), { ssr: false });
 import { voice } from "@/site/quotes";
 import { Face } from "@/site/VoiceRail";
+import { buttonLook } from "@/ui/look";
 
 /* Detent Studio, in Detent's own language: the home's rounded sheets, centred headings with a grey second line,
    segmented tabs and live pieces everywhere. The hero takes its calm and its small type from studio sites like
@@ -66,8 +67,8 @@ const HH = H2_BASE.replace("tracking-[-0.05em]", "tracking-[-0.032em]");
 /* Booking goes straight to the calendar: no form before it */
 const BOOK = "https://cal.com/deep-builds";
 const LIMIT = "Two builds a month";
-const BTN_BLUE =
-  "ring-focus inline-flex h-10 items-center gap-2 rounded-full bg-[#111] px-5 text-[14px] text-white shadow-[inset_0_1px_0_rgb(255_255_255/.2),0_1px_2px_rgb(0_0_0/.15)] transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98]";
+/* The main action: the Button primitive's primary look, large. */
+const BTN_BLUE = buttonLook({ variant: "primary", size: "lg", trail: true });
 
 /* Conicorn's opening, used everywhere: words rise into place, one after another, the first time they come into view */
 function Rise({
@@ -166,16 +167,16 @@ function Hero() {
       </div>
       <h1 className="relative mt-8 max-w-[920px] text-[clamp(36px,4.6vw,64px)] font-normal leading-[1.04] tracking-[-0.035em]">
         <Rise
-          text="We design and build"
+          text="Your AI product, live in weeks."
           delay={250}
-          quiet="AI products that look funded."
+          quiet="Built to earn trust on first look."
           dim="text-white/60"
         />
       </h1>
       <p className="studio-fade relative mt-8 max-w-[480px] text-[15px] leading-[1.6] text-white/70">
-        Landing pages, AI chat, agent runs and dashboards for AI startups,
-        designed in your brand and shipped as code you own, from the people who
-        make Detent.
+        Bring the idea or the half-built app. In two to six weeks you have a
+        landing page that sells it and product screens people trust, shipped as
+        code in your repo by the people who make Detent.
       </p>
       <div className="studio-fade relative mt-10 flex items-center gap-5">
         <a
@@ -291,7 +292,7 @@ function Work() {
           return (
             <article
               key={r.href}
-              className={`grid items-stretch gap-3 rounded-[28px] bg-[color-mix(in_oklch,var(--ink)_3.5%,var(--leaf))] p-3 shadow-[inset_0_0_0_1px_var(--line)] ${flip ? "lg:grid-cols-[minmax(0,9fr)_minmax(0,5fr)]" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,9fr)]"}`}
+              className={`grid items-stretch gap-3 rounded-[12px] bg-[color-mix(in_oklch,var(--ink)_3.5%,var(--leaf))] p-3 shadow-[inset_0_0_0_1px_var(--line)] ${flip ? "lg:grid-cols-[minmax(0,9fr)_minmax(0,5fr)]" : "lg:grid-cols-[minmax(0,5fr)_minmax(0,9fr)]"}`}
             >
               <div
                 className={`flex flex-col justify-center px-5 py-8 sm:px-8 ${flip ? "lg:order-2" : ""}`}
@@ -311,7 +312,7 @@ function Work() {
                 </Link>
               </div>
               <div
-                className={`relative aspect-[16/11] overflow-hidden rounded-[20px] ${flip ? "lg:order-1" : ""}`}
+                className={`relative aspect-[16/11] overflow-hidden rounded-[12px] ${flip ? "lg:order-1" : ""}`}
                 style={{ background: PAINT[i % PAINT.length] }}
               >
                 <div
@@ -334,7 +335,7 @@ function Work() {
           href={BOOK}
           target="_blank"
           rel="noopener noreferrer"
-          className={BTN_BLUE}
+          {...BTN_BLUE}
         >
           Book a call for yours
         </a>
@@ -426,7 +427,7 @@ function Ecosystem() {
                 <div
                   key={i}
                   aria-hidden={i >= row.length}
-                  className="flex h-[60px] w-[176px] shrink-0 items-center justify-between rounded-[18px] sm:h-[76px] sm:w-[220px] sm:rounded-[22px] bg-[color-mix(in_oklch,var(--ink)_4%,var(--leaf))] pl-5 pr-4 shadow-[inset_0_0_0_1px_var(--line),inset_0_1px_0_rgb(255_255_255/.6),0_2px_6px_-2px_rgb(0_0_0/.08)]"
+                  className="flex h-[60px] w-[176px] shrink-0 items-center justify-between rounded-[12px] sm:h-[76px] sm:w-[220px] sm:rounded-[12px] bg-[color-mix(in_oklch,var(--ink)_4%,var(--leaf))] pl-5 pr-4 shadow-[inset_0_0_0_1px_var(--line),inset_0_1px_0_rgb(255_255_255/.6),0_2px_6px_-2px_rgb(0_0_0/.08)]"
                 >
                   <span className="text-[14px] tracking-[-0.01em] text-ink-2 sm:text-[15.5px]">
                     {name}
@@ -504,7 +505,7 @@ function Chip({
 function Services() {
   /* The bento at the level of the references: quiet cards with a hairline edge, a muted drawing that fades into the
      card, and the title with two grey lines at the bottom left. */
-  const card = 'svc-edge group relative flex flex-col overflow-hidden rounded-[20px]'
+  const card = 'svc-edge group relative flex flex-col overflow-hidden rounded-[12px]'
   const foot = (t: string, d: string) => (
     <div className="relative px-6 pb-6 pt-2">
       <p className="text-[16px] tracking-[-0.01em] text-ink">{t}</p>
@@ -543,10 +544,10 @@ function Services() {
         </div>
       </div>
       <div className={`${WRAP} !max-w-[1180px] mt-4 grid gap-4 md:grid-cols-3`}>
-        <div className="svc-iris relative overflow-hidden rounded-[20px] p-7">
+        <div className="svc-iris relative overflow-hidden rounded-[12px] p-7">
           <p className="relative text-[18px] tracking-[-0.02em] text-[#111]">Not sure what to build first?</p>
           <p className="relative mt-2 max-w-[320px] text-[14px] leading-[1.55] text-[#111]/65">Book a 30-minute call. Send your current site and we bring notes on what would move it most.</p>
-          <a href={BOOK} target="_blank" rel="noopener noreferrer" className="ring-focus group/b relative mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-[#111] px-5 text-[14px] text-white transition-transform duration-150 active:scale-[0.97]">
+          <a href={BOOK} target="_blank" rel="noopener noreferrer" {...buttonLook({ variant: 'primary', size: 'lg', trail: true, extra: 'group/b relative mt-6' })}>
             Book a call
             <ArrowRight size={13} className="transition-transform duration-200 group-hover/b:translate-x-0.5" />
           </a>
@@ -593,7 +594,7 @@ const D = (ms: number) => ({ ['--d' as string]: `${ms}ms` }) as React.CSSPropert
    Colour only where it means something: green done, violet waiting, amber planned. */
 const WIN = 'rounded-[12px] bg-[var(--leaf)] shadow-[0_0_0_1px_var(--line),0_18px_40px_-26px_rgb(0_0_0/.28)]'
 const FLOAT = 'rounded-[12px] bg-[var(--leaf)] shadow-[0_0_0_1px_var(--line),0_28px_50px_-22px_rgb(0_0_0/.32)]'
-const BTN = 'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[7px] px-2.5 text-[11.5px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)]'
+const BTN = 'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[6px] px-2.5 text-[11.5px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)]'
 const C_GREEN = '#22a06b'
 const C_VIOLET = '#8b8cf7'
 const C_AMBER = '#f2b632'
@@ -682,10 +683,10 @@ function ApproveArt() {
         </div>
         <div className="mt-3 grid">
           <span className="svc-m col-start-1 row-start-1 flex gap-1.5 group-hover:opacity-0">
-            <span className="inline-flex h-7 flex-1 items-center justify-center rounded-[7px] bg-[var(--ink)] text-[11.5px] text-[var(--leaf)]">Approve</span>
+            <span className="inline-flex h-7 flex-1 items-center justify-center rounded-[6px] bg-[var(--ink)] text-[11.5px] text-[var(--leaf)]">Approve</span>
             <span className={`${BTN} flex-1 justify-center`}>Deny</span>
           </span>
-          <span className="svc-pop col-start-1 row-start-1 inline-flex h-7 scale-95 items-center justify-center gap-1.5 rounded-[7px] text-[11.5px] opacity-0 group-hover:scale-100 group-hover:opacity-100" style={{ background: '#e7f6ee', color: C_GREEN }}>
+          <span className="svc-pop col-start-1 row-start-1 inline-flex h-7 scale-95 items-center justify-center gap-1.5 rounded-[6px] text-[11.5px] opacity-0 group-hover:scale-100 group-hover:opacity-100" style={{ background: '#e7f6ee', color: C_GREEN }}>
             <Ico n="check" s={11} /> Refund sent
           </span>
         </div>
@@ -757,7 +758,7 @@ function OnboardArt() {
           <p className="mt-4 text-[10.5px] text-ink-3">Set up, 3 of 4</p>
           <div className="mt-2.5 space-y-1">
             {steps.map(([t, s]) => (
-              <div key={t} className={`flex items-center gap-2 rounded-[7px] px-2 py-1.5 text-[11.5px] ${s === 'now' ? 'bg-[var(--faint)] text-ink' : s === 'done' ? 'text-ink-2' : 'text-ink-3'}`}>
+              <div key={t} className={`flex items-center gap-2 rounded-[6px] px-2 py-1.5 text-[11.5px] ${s === 'now' ? 'bg-[var(--faint)] text-ink' : s === 'done' ? 'text-ink-2' : 'text-ink-3'}`}>
                 {s === 'done' ? (
                   <span className="grid size-4 shrink-0 place-items-center rounded-full text-white" style={{ background: C_GREEN }}><Ico n="check" s={9} /></span>
                 ) : s === 'now' ? (
@@ -777,7 +778,7 @@ function OnboardArt() {
           <p className="text-[10.5px] text-ink-3">Step 3 of 4</p>
           <p className="mt-1 text-[18px] tracking-[-0.025em] text-ink">Set your refund rules</p>
           <p className="mt-1 max-w-[280px] text-[11.5px] leading-[1.5] text-ink-3">The agent follows these on every ticket. You can change them any time.</p>
-          <div className="mt-4 overflow-hidden rounded-[9px] shadow-[inset_0_0_0_1px_var(--line)] lg:max-w-[300px]">
+          <div className="mt-4 overflow-hidden rounded-[8px] shadow-[inset_0_0_0_1px_var(--line)] lg:max-w-[300px]">
             <div className="flex items-center gap-3 border-b border-[var(--line)] px-3.5 py-2.5 text-[12px]">
               <span className="text-ink-2">Approve on its own under</span>
               <span className="rounded-[6px] px-2 py-0.5 text-ink shadow-[inset_0_0_0_1px_var(--line-strong)]">$50</span>
@@ -793,7 +794,7 @@ function OnboardArt() {
             </div>
           </div>
           <div className="mt-4 flex gap-2">
-            <span className="inline-flex h-7 items-center rounded-[7px] bg-[var(--ink)] px-3 text-[11.5px] text-[var(--leaf)]">Continue</span>
+            <span className="inline-flex h-7 items-center rounded-[6px] bg-[var(--ink)] px-3 text-[11.5px] text-[var(--leaf)]">Continue</span>
             <span className={BTN}>Back</span>
           </div>
         </div>
@@ -828,11 +829,11 @@ function CiteArt() {
         <div className="flex items-center gap-2 border-b border-[var(--line)] px-4 py-2.5 text-[11.5px]">
           <span className="grid size-5 place-items-center rounded-full bg-[var(--ink)]"><span className="[--ink:var(--leaf)]"><Mark size={8} still /></span></span>
           <span className="text-ink">Ask Northwind</span>
-          <span className="ml-auto rounded-[5px] px-1.5 py-[1px] text-[10.5px] text-ink-3 shadow-[inset_0_0_0_1px_var(--line)]">Sonnet</span>
+          <span className="ml-auto rounded-[4px] px-1.5 py-[1px] text-[10.5px] text-ink-3 shadow-[inset_0_0_0_1px_var(--line)]">Sonnet</span>
         </div>
         <div className="px-4 py-3.5 text-[12px]">
           <div className="flex justify-end"><span className="rounded-[12px] rounded-br-[4px] bg-[var(--faint)] px-3 py-1.5 text-ink">Which refunds went out last week?</span></div>
-          <div className="mt-3 flex w-fit items-center gap-1.5 rounded-[7px] px-2 py-1 text-[11px] text-ink-3 shadow-[inset_0_0_0_1px_var(--line)]">
+          <div className="mt-3 flex w-fit items-center gap-1.5 rounded-[6px] px-2 py-1 text-[11px] text-ink-3 shadow-[inset_0_0_0_1px_var(--line)]">
             <Ico n="search" s={11} /> Searched Stripe <span className="text-ink">14 results</span>
           </div>
           <p className="mt-2.5 leading-[1.55] text-ink">Fourteen refunds, <span className="text-ink">$2,310</span> in all. Most were double charges from Tuesday’s checkout bug.</p>
@@ -989,8 +990,8 @@ function Paint({ t }: { t: Tone }) {
 /* The frosted bezel round every screen, then the white screen itself */
 function Glass({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-[15px] bg-white/[.22] p-[5px] shadow-[inset_0_0_0_1px_rgb(255_255_255/.38),0_24px_50px_-24px_rgb(0_0_0/.7)] backdrop-blur-md ${className}`}>
-      <div className="overflow-hidden rounded-[11px] bg-[var(--leaf)]">{children}</div>
+    <div className={`rounded-[12px] bg-white/[.22] p-[5px] shadow-[inset_0_0_0_1px_rgb(255_255_255/.38),0_24px_50px_-24px_rgb(0_0_0/.7)] backdrop-blur-md ${className}`}>
+      <div className="overflow-hidden rounded-[8px] bg-[var(--leaf)]">{children}</div>
     </div>
   )
 }
@@ -1160,7 +1161,7 @@ function CompShip({ t }: { t: Tone }) {
             <span className="hidden sm:inline">Your repo</span>
           </span>
           {mids.map((m, i) => (
-            <span key={m} className="absolute left-1/2 flex h-[24px] min-w-[26%] -translate-x-1/2 justify-center -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-[var(--leaf)] px-2 text-[11px] text-ink-2 shadow-[0_0_0_1px_var(--line),0_1px_2px_rgb(0_0_0/.06)]" style={{ top: `${18 + i * 32}%` }}>
+            <span key={m} className="absolute left-1/2 flex h-[24px] min-w-[26%] -translate-x-1/2 justify-center -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-[6px] bg-[var(--leaf)] px-2 text-[11px] text-ink-2 shadow-[0_0_0_1px_var(--line),0_1px_2px_rgb(0_0_0/.06)]" style={{ top: `${18 + i * 32}%` }}>
               <span className="grid size-3.5 shrink-0 place-items-center rounded-full text-white" style={{ background: t.a }}><Check size={8} /></span>
               {m}
             </span>
@@ -1422,7 +1423,7 @@ function Book() {
         Send your current site, I’ll bring notes. {LIMIT}, so pick a time while
         there is one.
       </p>
-      <div className="mx-auto mt-14 max-w-[1080px] overflow-hidden rounded-[16px] bg-[var(--surface)] text-left shadow-[0_0_0_1px_var(--line),0_40px_100px_-40px_rgb(0_0_0/.35)]">
+      <div className="mx-auto mt-14 max-w-[1080px] overflow-hidden rounded-[12px] bg-[var(--surface)] text-left shadow-[0_0_0_1px_var(--line),0_40px_100px_-40px_rgb(0_0_0/.35)]">
         <div className="relative flex h-10 items-center gap-1.5 border-b border-[var(--line)] px-4">
           {[0, 1, 2].map((i) => (
             <span key={i} className="size-2.5 rounded-full bg-[var(--line-strong)]" />
@@ -1571,7 +1572,7 @@ function KindWords() {
   const josh = voice('josh')
   const tyler = voice('tyler')
   const adeline = voice('adeline')
-  const card = 'svc-edge relative overflow-hidden rounded-[20px]'
+  const card = 'svc-edge relative overflow-hidden rounded-[12px]'
   const row = (ids: readonly (typeof SHORT)[number][], rev?: boolean) => (
     <div className="flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
       <div className={`kw-row flex w-max gap-2.5 py-1.5 pr-2.5 ${rev ? 'kw-rev' : ''}`}>
@@ -1652,7 +1653,7 @@ export function Studio() {
         }
       </style>
       <div className="px-2.5 sm:px-5">
-        <div className="mx-auto max-w-[1440px] overflow-hidden rounded-[26px] bg-black sm:rounded-[36px]">
+        <div className="mx-auto max-w-[1440px] overflow-hidden rounded-[12px] bg-black sm:rounded-[12px]">
           <Hero />
         </div>
       </div>

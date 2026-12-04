@@ -33,7 +33,7 @@ const IRIS = {
 const IDEAS = ['a pricing page', 'an agent dashboard', 'a support inbox', 'a landing page']
 const ease = [0.2, 0, 0, 1] as const
 const FOCUS = 'outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-1'
-const SHEET = 'rounded-[20px] bg-[var(--i-sheet)] shadow-[inset_0_1px_0_rgb(255_255_255/.04),0_0_0_0.5px_var(--i-edge),0_1px_2px_var(--i-drop)]'
+const SHEET = 'rounded-[12px] bg-[var(--i-sheet)] shadow-[inset_0_1px_0_rgb(255_255_255/.04),0_0_0_0.5px_var(--i-edge),0_1px_2px_var(--i-drop)]'
 const PAUSE = 550
 const READ = 450
 
@@ -44,7 +44,7 @@ const list = (names: string[]) => (names.length < 2 ? names.join('') : `${names.
 
 function Tag({ pro }: { pro: boolean }) {
   return (
-    <span className={`inline-flex h-[18px] items-center rounded-[5px] px-1.5 text-[11px] font-medium ${pro ? 'bg-[var(--i-ink)] text-[var(--i-ink-on)]' : 'bg-[var(--i-tray)] text-[var(--i-t2)]'}`}>
+    <span className={`inline-flex h-[18px] items-center rounded-[4px] px-1.5 text-[11px] font-medium ${pro ? 'bg-[var(--i-ink)] text-[var(--i-ink-on)]' : 'bg-[var(--i-tray)] text-[var(--i-t2)]'}`}>
       {pro ? 'Pro' : 'Free'}
     </span>
   )
@@ -56,7 +56,7 @@ function SeeBuilt({ plan }: { plan: Recipe }) {
     <Link
       href={`/pro?built=${example.plan}#built`}
       data-cta="build-see-built"
-      className={`group/see mx-1.5 mb-1.5 flex items-center gap-3 rounded-[14px] px-3 py-2 transition-colors duration-150 hover:bg-[var(--i-hover)] ${FOCUS}`}
+      className={`group/see mx-1.5 mb-1.5 flex items-center gap-3 rounded-[12px] px-3 py-2 transition-colors duration-150 hover:bg-[var(--i-hover)] ${FOCUS}`}
     >
       <span className="relative h-9 w-14 shrink-0 overflow-hidden rounded-[6px] bg-[var(--i-sheet)] shadow-[0_0_0_0.5px_var(--i-edge)]">
         <img src={example.shot.light} alt="" width={56} height={36} loading="lazy" decoding="async" className="size-full object-cover object-top dark:hidden" />
@@ -208,7 +208,7 @@ export function WhatBuilding() {
 
   return (
     <div className="w-full max-w-[560px] text-left">
-      <div style={IRIS} className="rounded-[26px] bg-[var(--i-tray)] p-1.5 shadow-[0_0_0_0.5px_var(--i-edge),0_28px_64px_-28px_var(--i-drop)]">
+      <div style={IRIS} className="rounded-[12px] bg-[var(--i-tray)] p-1.5 shadow-[0_0_0_0.5px_var(--i-edge),0_28px_64px_-28px_var(--i-drop)]">
         <div className="flex h-9 items-center justify-between gap-3 px-3 text-[13px]">
           <span className="flex shrink-0 items-center gap-2 whitespace-nowrap font-medium text-[var(--i-t1)]">
             <Prompt size={14} aria-hidden />
@@ -293,7 +293,7 @@ export function WhatBuilding() {
                 >
                   {shown.map((p) => (
                     <li key={p.id}>
-                      <Link href={`/${p.kind}/${p.id}`} className={`group/pick flex items-center gap-3 rounded-[14px] px-3 py-2.5 transition-colors duration-150 hover:bg-[var(--i-hover)] ${FOCUS}`}>
+                      <Link href={`/${p.kind}/${p.id}`} className={`group/pick flex items-center gap-3 rounded-[12px] px-3 py-2.5 transition-colors duration-150 hover:bg-[var(--i-hover)] ${FOCUS}`}>
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center gap-2 text-[13.5px] font-medium text-[var(--i-t1)]">
                             {p.name}

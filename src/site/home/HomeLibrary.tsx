@@ -7,6 +7,7 @@ import { LivePlate } from '@/site/LivePlate'
 import { useIntent } from '@/site/intent'
 import { GRAIN } from './lights'
 import type { LibItem } from './library'
+import { buttonLook } from '@/ui/look'
 
 const ROWS: [string, string][] = [
   ['region', 'popup'],
@@ -31,7 +32,7 @@ export function HomeLibrary({ lib }: { lib: LibItem[] }) {
   return (
     <section id="library" className="scroll-mt-20 px-2.5 sm:px-5">
       <style>{CSS}</style>
-      <div className="relative overflow-hidden rounded-[26px] sm:rounded-[36px]" style={{ background: 'var(--paper)', boxShadow: 'var(--leaf-edge)' }}>
+      <div className="relative overflow-hidden rounded-[12px] sm:rounded-[12px]" style={{ background: 'var(--paper)', boxShadow: 'var(--leaf-edge)' }}>
         <div className="relative mx-auto max-w-[1440px] px-1 pb-6 pt-20 sm:px-8 sm:pb-8 sm:pt-28">
           <div className="flex flex-col items-center px-2 text-center">
             <h2 className="text-[clamp(38px,4.2vw,62px)] font-normal leading-[1.02] tracking-[-0.055em] text-ink">
@@ -72,7 +73,7 @@ function Plate({ e, n, wide }: { e: LibItem; n: number; wide: boolean }) {
       well={well(n)}
       className={`h-[520px] transition-shadow duration-200 [transition-timing-function:cubic-bezier(0.2,0,0,1)] hover:shadow-[var(--card-lift)] sm:h-[600px] ${wide ? 'lg:col-span-7' : 'lg:col-span-5'}`}
       caption={
-        <Link href={`/components/${e.id}`} prefetch={false} {...intent(`/components/${e.id}`)} aria-label={e.name} className="ring-focus group/cap flex shrink-0 items-end gap-4 rounded-[20px] px-3 pb-2 pt-4">
+        <Link href={`/components/${e.id}`} prefetch={false} {...intent(`/components/${e.id}`)} aria-label={e.name} className="ring-focus group/cap flex shrink-0 items-end gap-4 rounded-[12px] px-3 pb-2 pt-4">
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-1.5 text-[13px] text-ink-3">
               {family}
@@ -95,7 +96,7 @@ function Plate({ e, n, wide }: { e: LibItem; n: number; wide: boolean }) {
 function SeeAll() {
   return (
     <div className="mt-10 flex justify-center">
-      <Link href={FIRST_COMPONENT} className="ring-focus group/all flex h-12 shrink-0 items-center gap-2 rounded-full bg-ink pl-6 pr-5 text-[15px] font-medium text-surface transition-[opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] hover:opacity-90 active:scale-[0.97]">
+      <Link href={FIRST_COMPONENT} {...buttonLook({ variant: 'primary', size: 'lg', trail: true, extra: 'group/all shrink-0' })}>
         Browse components
         <ArrowRight size={15} className="transition-transform duration-150 group-hover/all:translate-x-0.5" />
       </Link>

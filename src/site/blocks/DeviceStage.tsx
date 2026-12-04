@@ -9,6 +9,7 @@ import { ModesLine, Tool } from '../exhibit/Exhibit'
 import { BTN } from '../shell/side'
 import { Window } from './Studio'
 import type { Chrome } from './Studio'
+import { Tooltip } from '@/ui/Hint'
 
 export type Device = 'desktop' | 'phone'
 
@@ -36,7 +37,7 @@ export function DeviceStage({ title, chrome, mode, setMode, pro, theme, onReplay
   const [device, setDevice] = useState<Device>('desktop')
   const d = device === 'desktop' ? null : DEVICES[device]
   return (
-    <div data-desk className="relative mt-5 flex flex-col rounded-[20px] bg-[var(--mount)] transition-[height] duration-300 max-sm:-mx-3" style={{ height: d ? d.h + d.bezel * 2 + 44 + 72 : 'clamp(680px, calc(100dvh - 140px), 1000px)' }}>
+    <div data-desk className="relative mt-5 flex flex-col rounded-[12px] bg-[var(--mount)] transition-[height] duration-300 max-sm:-mx-3" style={{ height: d ? d.h + d.bezel * 2 + 44 + 72 : 'clamp(680px, calc(100dvh - 140px), 1000px)' }}>
       <div className="flex h-[44px] shrink-0 items-center justify-between px-[5px] pt-[5px]">
         <ModesLine mode={mode} setMode={setMode} pro={pro} />
         <span className="flex items-center gap-1.5">
@@ -53,7 +54,7 @@ export function DeviceStage({ title, chrome, mode, setMode, pro, theme, onReplay
           {tools}
         </span>
       </div>
-      <section data-theme={theme} aria-label={`${title}, live`} className="relative m-[5px] mt-0 min-h-0 flex-1 overflow-hidden rounded-[15px] bg-bg text-ink shadow-[0_0_0_.5px_var(--line)]">
+      <section data-theme={theme} aria-label={`${title}, live`} className="relative m-[5px] mt-0 min-h-0 flex-1 overflow-hidden rounded-[12px] bg-bg text-ink shadow-[0_0_0_.5px_var(--line)]">
         <Screen device={device} title={title} chrome={chrome}>
           <div key={run} className={`h-full transition-opacity duration-300 ${mode === 'code' ? 'pointer-events-none opacity-0' : ''}`}>
             {view}
@@ -74,24 +75,24 @@ export function DeviceStage({ title, chrome, mode, setMode, pro, theme, onReplay
 function Devices({ device, setDevice }: { device: Device; setDevice: (d: Device) => void }) {
   const id = useId()
   return (
-    <span role="radiogroup" aria-label="Device" className={`hidden h-[34px] items-center rounded-[11px] p-[3px] sm:flex ${BTN.track}`}>
+    <span role="radiogroup" aria-label="Device" className={`hidden h-[34px] items-center rounded-[8px] p-[3px] sm:flex ${BTN.track}`}>
       {(Object.keys(NAMES) as Device[]).map((d) => (
+        <Tooltip key={d} content={NAMES[d]} side="bottom" className="h-full">
         <button
-          key={d}
           type="button"
           role="radio"
           aria-checked={device === d}
           aria-label={NAMES[d]}
-          title={NAMES[d]}
           onClick={() => {
             if (d !== device) tap()
             setDevice(d)
           }}
-          className={`ring-focus relative grid h-full w-9 place-items-center rounded-[8px] transition-colors duration-150 ${device === d ? 'text-ink' : 'text-ink-3 hover:text-ink-2'}`}
+          className={`ring-focus relative grid h-full w-9 place-items-center rounded-[6px] transition-colors duration-150 ${device === d ? 'text-ink' : 'text-ink-3 hover:text-ink-2'}`}
         >
-          {device === d && <motion.span layoutId={id} className={`absolute inset-0 rounded-[8px] ${BTN.plate}`} transition={{ type: 'spring', stiffness: 520, damping: 40 }} />}
+          {device === d && <motion.span layoutId={id} className={`absolute inset-0 rounded-[6px] ${BTN.plate}`} transition={{ type: 'spring', stiffness: 520, damping: 40 }} />}
           <span className="relative">{ICONS[d]}</span>
         </button>
+        </Tooltip>
       ))}
     </span>
   )

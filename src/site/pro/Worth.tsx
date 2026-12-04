@@ -56,7 +56,7 @@ export function Worth() {
   }
 
   return (
-    <div className="grid gap-10 rounded-[28px] bg-surface p-6 shadow-[var(--card-edge)] sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+    <div className="grid gap-10 rounded-[12px] bg-surface p-6 shadow-[var(--card-edge)] sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
       <div className="flex flex-col">
         <p className="text-[13.5px] text-ink-3">A day of your time is worth</p>
         <p className="mt-2 flex items-baseline gap-2">

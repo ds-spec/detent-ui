@@ -83,12 +83,12 @@ function Rows({ rows, lit = false }: { rows: Row[]; lit?: boolean }) {
   )
 }
 
-const BUTTON = 'ring-focus group/go mt-auto flex h-12 w-full items-center justify-center gap-2 rounded-[12px] text-[15px] font-medium transition-[box-shadow,filter,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.98]'
+const BUTTON = 'ring-focus group/go mt-auto flex h-12 w-full items-center justify-center gap-2 rounded-[6px] text-[15px] font-medium transition-[box-shadow,filter,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.98]'
 
 export function Compare() {
   return (
     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-      <div className="flex flex-col rounded-[28px] bg-surface-2 p-6 max-md:order-last sm:p-8 dark:bg-transparent dark:shadow-[inset_0_0_0_1px_var(--line)]">
+      <div className="flex flex-col rounded-[12px] bg-surface-2 p-6 max-md:order-last sm:p-8 dark:bg-transparent dark:shadow-[inset_0_0_0_1px_var(--line)]">
         <p className="text-[20px] tracking-[-0.025em] text-ink-2">Free</p>
         <p className="tnum mt-3 text-[44px] leading-none tracking-[-0.045em] text-ink">$0</p>
         <p className="mt-3 text-[14px] text-ink-3">For trying Detent and adding a few pieces to your app.</p>
@@ -98,7 +98,7 @@ export function Compare() {
           Browse free components
         </Link>
       </div>
-      <div className="relative flex flex-col rounded-[28px] bg-surface p-6 shadow-[var(--elev-raised)] sm:p-8">
+      <div className="relative flex flex-col rounded-[12px] bg-surface p-6 shadow-[var(--elev-raised)] sm:p-8">
         <span aria-hidden className="pointer-events-none absolute inset-x-12 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--accent),transparent)] opacity-70" />
         <p className="text-[20px] tracking-[-0.025em] text-ink">Pro</p>
         <p className="tnum mt-3 flex items-baseline gap-2 text-[44px] leading-none tracking-[-0.045em] text-ink">

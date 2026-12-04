@@ -89,7 +89,7 @@ export default function Docs() {
               Detent installs with the shadcn CLI, so every piece lands in your project as source you own. {free} components are free under MIT; the rest come with Pro.
             </p>
 
-            <section id="agent" aria-labelledby="agent-h" className="mt-12 scroll-mt-28 rounded-[16px] bg-[var(--mount)] p-2 shadow-[0_0_0_1px_var(--line)]">
+            <section id="agent" aria-labelledby="agent-h" className="mt-12 scroll-mt-28 rounded-[12px] bg-[var(--mount)] p-2 shadow-[0_0_0_1px_var(--line)]">
               <div className="flex flex-wrap items-center justify-between gap-3 px-3 pb-3 pt-2">
                 <div>
                   <h2 id="agent-h" className="text-[15px] font-medium text-ink">
@@ -99,7 +99,7 @@ export default function Docs() {
                 </div>
                 <CopyPrompt prompt={PROMPT} />
               </div>
-              <p className="rounded-[11px] bg-surface px-4 py-3.5 font-mono text-[13px] leading-[1.7] text-ink-2 shadow-[0_0_0_1px_var(--line)]">{PROMPT}</p>
+              <p className="rounded-[8px] bg-surface px-4 py-3.5 font-mono text-[13px] leading-[1.7] text-ink-2 shadow-[0_0_0_1px_var(--line)]">{PROMPT}</p>
             </section>
 
             <div className="mt-6 grid gap-2 sm:grid-cols-3">
@@ -165,7 +165,7 @@ export default function Docs() {
             </Section>
 
             <Section id="help" title="If something goes wrong">
-              <div className="overflow-hidden rounded-[14px] shadow-[0_0_0_1px_var(--line)]">
+              <div className="overflow-hidden rounded-[12px] shadow-[0_0_0_1px_var(--line)]">
                 <Fix q="pnpm stops with ERR_PNPM_IGNORED_BUILDS">That’s pnpm holding back Next.js’s own build scripts in a new project, not Detent. Run pnpm approve-builds, then install again.</Fix>
                 <Fix q="A Pro install answers 401 or 403">Check that the key is in .env.local as DETENT_PRO_KEY, that the registry block is in components.json, and that the key is still listed on your account page.</Fix>
                 <Fix q="It says there’s no Pro purchase on this email">Sign in with the address on your receipt. Bought with another one? Write to us and we’ll move it.</Fix>
@@ -246,7 +246,7 @@ function Step({ n, id, title, line, last = false, children }: { n: number; id?: 
 
 function Way({ href, title, line }: { href: string; title: string; line: string }) {
   return (
-    <Link href={href} className="ring-focus group/way flex flex-col rounded-[14px] bg-surface p-4 shadow-[0_0_0_1px_var(--line)] transition-shadow duration-200 hover:shadow-[0_0_0_1px_var(--line-strong),0_8px_24px_-14px_rgb(0_0_0/0.2)]">
+    <Link href={href} className="ring-focus group/way flex flex-col rounded-[12px] bg-surface p-4 shadow-[0_0_0_1px_var(--line)] transition-shadow duration-200 hover:shadow-[0_0_0_1px_var(--line-strong),0_8px_24px_-14px_rgb(0_0_0/0.2)]">
       <span className="flex items-center justify-between gap-2 text-[15px] font-medium text-ink">
         {title}
         <ArrowUpRight size={13} className="text-ink-3 transition-transform duration-150 group-hover/way:-translate-y-px group-hover/way:translate-x-px" />

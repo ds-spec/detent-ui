@@ -111,10 +111,10 @@ export function PromoStrip() {
           </span>
         </p>
         <span
-          className="relative flex h-[26px] shrink-0 items-center gap-[0.4em] rounded-[7px] bg-white/[0.07] px-2.5 tabular-nums"
+          className="relative flex h-[26px] shrink-0 items-center gap-[0.4em] rounded-[6px] bg-white/[0.07] px-2.5 tabular-nums"
           style={{ mask: TICKET, WebkitMask: TICKET }}
         >
-          <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[7px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)]" />
+          <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[6px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)]" />
           <s className="text-[12px] text-white/45 decoration-white/45">
             <span className="sr-only">was </span>${PLANS[0].price}
           </s>
@@ -225,7 +225,7 @@ export function MobileBuy() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 80, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 420, damping: 38 }}
-          className={`fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-[60] flex h-14 items-center gap-3 rounded-[18px] bg-[#0b0b0d] pl-4 pr-2 text-white shadow-[0_12px_32px_-8px_rgb(0_0_0/0.45)] ${piece ? 'md:left-0 md:right-0 md:mx-auto md:w-[460px]' : 'md:hidden'}`}
+          className={`fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-[60] flex h-14 items-center gap-3 rounded-[12px] bg-[#0b0b0d] pl-4 pr-2 text-white shadow-[0_12px_32px_-8px_rgb(0_0_0/0.45)] ${piece ? 'md:left-0 md:right-0 md:mx-auto md:w-[460px]' : 'md:hidden'}`}
         >
           <span className="min-w-0 flex-1">
             <span className="block text-[13px] font-medium leading-4">Detent Pro</span>

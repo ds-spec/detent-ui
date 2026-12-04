@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { CopyPrompt } from '@/app/docs/CopyPrompt'
 import { proSetupPrompt } from '@/catalog/prompts'
 import { ArrowRight } from '@/lab/icons'
+import { buttonLook } from '@/ui/look'
 
 /* Agent first: one prompt connects Pro, then you ask for what you're building. The CLI stays for people who type it. */
 const STEPS: { title: string; line: ReactNode }[] = [
@@ -24,7 +25,7 @@ export function Install() {
     <div>
       <ol className="grid gap-3 md:grid-cols-3">
         {STEPS.map((s, i) => (
-          <li key={s.title} className="rounded-[24px] bg-surface p-6 shadow-[var(--card-edge)] sm:p-7">
+          <li key={s.title} className="rounded-[12px] bg-surface p-6 shadow-[var(--card-edge)] sm:p-7">
             <span className="tnum text-[13px] text-ink-3">{i + 1}</span>
             <p className="mt-3 text-[17px] tracking-[-0.015em] text-ink">{s.title}</p>
             <p className="mt-1.5 text-[14px] leading-[1.6] text-ink-3">{s.line}</p>
@@ -33,7 +34,7 @@ export function Install() {
       </ol>
       <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
         <CopyPrompt prompt={proSetupPrompt()} />
-        <Link href="/docs#pro" className="ring-focus group/go inline-flex h-10 items-center gap-2 rounded-full px-1 text-[14px] font-medium text-ink-2 transition-[color,transform] duration-150 hover:text-ink active:scale-[0.97]">
+        <Link href="/docs#pro" {...buttonLook({ variant: 'ghost', size: 'lg', trail: true, extra: 'group/go' })}>
           Full setup, step by step
           <ArrowRight size={13} className="transition-transform duration-150 group-hover/go:translate-x-0.5" />
         </Link>

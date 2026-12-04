@@ -5,6 +5,7 @@ import { TEMPLATE_COUNT } from '@/catalog/templates'
 import { ArrowRight } from '@/lab/icons'
 import { WideStage } from '@/site/pro/Buy'
 import { Pieces } from './Pieces'
+import { buttonLook } from '@/ui/look'
 
 const LABEL = 'text-[13px] text-ink-3'
 const HEAD = 'mt-1 text-[20px] tracking-[-0.025em] text-ink'
@@ -23,7 +24,7 @@ const WHY: [string, string][] = [
 export function Showcase() {
   return (
     <div className="mt-8">
-      <ul className="mb-14 grid grid-cols-1 gap-px overflow-hidden rounded-[20px] bg-[var(--line)] shadow-[var(--card-edge)] sm:grid-cols-2 lg:grid-cols-5">
+      <ul className="mb-14 grid grid-cols-1 gap-px overflow-hidden rounded-[12px] bg-[var(--line)] shadow-[var(--card-edge)] sm:grid-cols-2 lg:grid-cols-5">
         {WHY.map(([t, d]) => (
           <li key={t} className="bg-surface px-5 py-4">
             <p className="text-[14.5px] text-ink">{t}</p>
@@ -50,23 +51,23 @@ export function Showcase() {
       </div>
 
       <div className="mt-16 grid gap-3 md:grid-cols-2">
-        <div className="flex flex-col rounded-[24px] bg-surface p-2 shadow-[var(--card-edge)]">
+        <div className="flex flex-col rounded-[12px] bg-surface p-2 shadow-[var(--card-edge)]">
           <div className="px-4 pb-5 pt-4">
             <p className={LABEL}>Install</p>
             <p className="mt-1 text-[17px] tracking-[-0.015em] text-ink">With the shadcn CLI, or your coding agent</p>
             <p className="mt-1.5 text-[14px] leading-[1.6] text-ink-3">Connect your key once. After that, every piece installs like a shadcn button, and takes your theme: your primary becomes its accent.</p>
           </div>
-          <pre className="mt-auto overflow-x-auto rounded-[16px] bg-surface-2 px-4 py-4 font-mono text-[12.5px] leading-[20px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)]" translate="no">
+          <pre className="mt-auto overflow-x-auto rounded-[12px] bg-surface-2 px-4 py-4 font-mono text-[12.5px] leading-[20px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)]" translate="no">
             npx shadcn add @detent-pro/askchart
           </pre>
         </div>
-        <div className="flex flex-col rounded-[24px] bg-surface p-2 shadow-[var(--card-edge)]">
+        <div className="flex flex-col rounded-[12px] bg-surface p-2 shadow-[var(--card-edge)]">
           <div className="px-4 pb-5 pt-4">
             <p className={LABEL}>Own it</p>
             <p className="mt-1 text-[17px] tracking-[-0.015em] text-ink">Source files that live in your project</p>
             <p className="mt-1.5 text-[14px] leading-[1.6] text-ink-3">Everything lands next to your own components. Rename it, restyle it, delete the parts you don’t need.</p>
           </div>
-          <pre className="mt-auto overflow-x-auto rounded-[16px] bg-surface-2 px-4 py-4 font-mono text-[12.5px] leading-[20px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)]" translate="no">
+          <pre className="mt-auto overflow-x-auto rounded-[12px] bg-surface-2 px-4 py-4 font-mono text-[12.5px] leading-[20px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)]" translate="no">
             {TREE.join('\n')}
           </pre>
         </div>
@@ -79,7 +80,7 @@ export function Showcase() {
 export function ProCta() {
   const [pro] = PLANS
   return (
-      <div className="relative mt-10 overflow-hidden rounded-[28px] bg-surface px-6 py-8 shadow-[var(--elev-raised)] sm:px-10 sm:py-10">
+      <div className="relative mt-10 overflow-hidden rounded-[12px] bg-surface px-6 py-8 shadow-[var(--elev-raised)] sm:px-10 sm:py-10">
         <span aria-hidden className="pointer-events-none absolute inset-x-16 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--accent),transparent)] opacity-70" />
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
@@ -97,7 +98,7 @@ export function ProCta() {
               <span className="text-[34px] leading-none tracking-[-0.045em] text-ink">${pro.price}</span>
               <span className="text-[14px] text-ink-3">once</span>
             </p>
-            <Link href="/pro" data-cta="seo-premium" className="ring-focus group/go flex h-11 items-center gap-2 rounded-full bg-ink pl-5 pr-4 text-[15px] font-medium text-surface transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.97]">
+            <Link href="/pro" data-cta="seo-premium" {...buttonLook({ variant: 'primary', size: 'lg', trail: true, extra: 'group/go' })}>
               Explore Detent Pro
               <ArrowRight size={15} className="transition-transform duration-150 group-hover/go:translate-x-0.5" />
             </Link>

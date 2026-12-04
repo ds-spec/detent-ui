@@ -8,6 +8,7 @@ import { ArrowRight, Check } from '@/lab/icons'
 import { RollingText } from '@/lab/ui/RollingText'
 import { useOwned } from '../Owned'
 import { priceWith, useLeft, usePromo, useRegion } from '../Promo'
+import { BTN as FILL } from '@/site/shell/side'
 
 const FREE = ENTRIES.length - PRO_COMPONENTS.length
 
@@ -48,7 +49,7 @@ function Rows({ rows, lit = false }: { rows: string[]; lit?: boolean }) {
   )
 }
 
-const BTN = 'ring-focus mt-auto flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15px] font-medium transition-[opacity,transform,background-color] duration-150 active:scale-[0.98]'
+const BTN = 'ring-focus mt-auto flex h-12 w-full items-center justify-center gap-2 rounded-[6px] text-[15px] font-medium transition-[box-shadow,transform,background-color] duration-150 active:scale-[0.98]'
 
 export function PricingCards({ cta = 'cards' }: { cta?: string }) {
   const plan = PLANS[0]
@@ -60,7 +61,7 @@ export function PricingCards({ cta = 'cards' }: { cta?: string }) {
   const sale = promo?.name ?? null
   return (
     <div className="mx-auto grid w-full max-w-[920px] gap-3 text-left md:grid-cols-2">
-      <div className="flex flex-col rounded-[28px] bg-surface p-7 shadow-[var(--card-edge)] max-md:order-last sm:p-8">
+      <div className="flex flex-col rounded-[12px] bg-surface p-7 shadow-[var(--card-edge)] max-md:order-last sm:p-8">
         <p className="text-[20px] tracking-[-0.025em] text-ink">Free</p>
         <p className="mt-6 flex items-baseline gap-2">
           <span className="tnum text-[52px] leading-none tracking-[-0.05em] text-ink">$0</span>
@@ -75,12 +76,12 @@ export function PricingCards({ cta = 'cards' }: { cta?: string }) {
         <div className="mb-9">
           <Rows rows={FREE_ROWS} />
         </div>
-        <Link href="/components" className={`${BTN} bg-surface-2 text-ink hover:bg-[color-mix(in_oklch,var(--ink)_8%,transparent)]`}>
+        <Link href="/components" className={`${BTN} ${FILL.plate}`}>
           Browse free components
         </Link>
       </div>
 
-      <div className="relative flex flex-col overflow-hidden rounded-[28px] bg-surface p-7 shadow-[0_0_0_1.5px_var(--accent),0_24px_60px_-28px_color-mix(in_oklch,var(--accent)_55%,transparent)] sm:p-8">
+      <div className="relative flex flex-col overflow-hidden rounded-[12px] bg-surface p-7 shadow-[0_0_0_1.5px_var(--accent),0_24px_60px_-28px_color-mix(in_oklch,var(--accent)_55%,transparent)] sm:p-8">
         <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[radial-gradient(60%_100%_at_50%_0%,color-mix(in_oklch,var(--accent)_12%,transparent),transparent)]" />
         <div className="relative flex items-center justify-between gap-3">
           <p className="text-[20px] tracking-[-0.025em] text-ink">Pro</p>
@@ -116,11 +117,11 @@ export function PricingCards({ cta = 'cards' }: { cta?: string }) {
           <Rows rows={proRows()} lit />
         </div>
         {owned ? (
-          <Link href="/account" className={`${BTN} bg-surface-2 text-ink`}>
+          <Link href="/account" className={`${BTN} ${FILL.plate}`}>
             You have Pro · open your account
           </Link>
         ) : (
-          <a href={plan.href} data-cta={cta} className={`${BTN} group/buy relative bg-ink text-surface hover:opacity-90`}>
+          <a href={plan.href} data-cta={cta} className={`${BTN} group/buy relative ${FILL.accent}`}>
             Get Pro · ${price} once
             <ArrowRight size={15} className="transition-transform duration-150 group-hover/buy:translate-x-0.5" />
           </a>

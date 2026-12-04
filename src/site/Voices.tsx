@@ -397,14 +397,14 @@ export function Voices({ peek, hideAt = 'footer', dodge, auto = false }: { peek?
               >
                 <motion.div
                   aria-hidden
-                  className={`absolute inset-0 origin-bottom-left rounded-[22px] bg-[var(--v-tray)] ${FLOAT}`}
+                  className={`absolute inset-0 origin-bottom-left rounded-[12px] bg-[var(--v-tray)] ${FLOAT}`}
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1, transition: GROW }}
                   exit={{ opacity: 0, scale: 0.96, transition: OUT }}
                 />
                 <div className="relative">
                   <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0, transition: { ...GROW, delay: 0.04 } }} exit={{ opacity: 0, y: 4, transition: OUT }}>
-                    <div className="relative m-1.5 h-[clamp(150px,calc(100dvh-230px),198px)] overflow-hidden rounded-[16px] bg-[var(--v-sheet)] shadow-[inset_0_1px_0_var(--v-sheet-hi),0_0_0_0.5px_var(--v-sheet-edge),0_1px_2px_var(--v-sheet-drop),0_8px_18px_-10px_var(--v-sheet-drop)]">
+                    <div className="relative m-1.5 h-[clamp(150px,calc(100dvh-230px),198px)] overflow-hidden rounded-[12px] bg-[var(--v-sheet)] shadow-[inset_0_1px_0_var(--v-sheet-hi),0_0_0_0.5px_var(--v-sheet-edge),0_1px_2px_var(--v-sheet-drop),0_8px_18px_-10px_var(--v-sheet-drop)]">
                       <div ref={area} aria-hidden className="pointer-events-none invisible absolute inset-x-[18px] bottom-[52px] top-[18px]">
                         <p ref={probe} className="whitespace-pre-line text-pretty" />
                       </div>
@@ -556,7 +556,7 @@ export function Voices({ peek, hideAt = 'footer', dodge, auto = false }: { peek?
             {!open && !bubble && tip && (
               <span
                 aria-hidden
-                className="pointer-events-none absolute left-[calc(100%+10px)] top-1/2 flex -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-ink py-[5px] pl-2 pr-[5px] text-[12px] leading-4 text-surface opacity-0 transition-opacity duration-150 [@media(hover:hover)]:group-hover/dock:opacity-100 [@media(hover:hover)]:group-hover/dock:delay-300"
+                className="pointer-events-none absolute left-[calc(100%+10px)] top-1/2 flex -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-[6px] bg-ink py-[5px] pl-2 pr-[5px] text-[12px] leading-4 text-surface opacity-0 transition-opacity duration-150 [@media(hover:hover)]:group-hover/dock:opacity-100 [@media(hover:hover)]:group-hover/dock:delay-300"
               >
                 What people said
                 <span className="rounded-[4px] bg-[color-mix(in_oklch,var(--surface)_16%,transparent)] px-[5px] text-[11px] tabular-nums">{N}</span>

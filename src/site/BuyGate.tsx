@@ -119,7 +119,7 @@ export function BuyGate() {
             transition={{ type: 'spring', bounce: 0, duration: 0.42 }}
             className="relative w-full max-w-[440px] drop-shadow-[0_40px_60px_rgb(0_0_0/0.28)]"
           >
-            <div className="relative rounded-t-[26px] bg-surface-2 px-6 pb-7 pt-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] sm:px-7 sm:pt-7" style={{ WebkitMask: NOTCH, mask: NOTCH, maskPosition: 'left top, right top', WebkitMaskPosition: 'left top, right top', maskSize: '51% 200%', WebkitMaskSize: '51% 200%' }}>
+            <div className="relative rounded-t-[12px] bg-surface-2 px-6 pb-7 pt-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] sm:px-7 sm:pt-7" style={{ WebkitMask: NOTCH, mask: NOTCH, maskPosition: 'left top, right top', WebkitMaskPosition: 'left top, right top', maskSize: '51% 200%', WebkitMaskSize: '51% 200%' }}>
               <span aria-hidden className="mx-auto -mt-2 mb-4 block h-1 w-9 rounded-full bg-[var(--line-strong)] sm:hidden" />
               <button type="button" aria-label="Close" onClick={() => setHref(null)} className="ring-focus absolute right-4 top-4 grid size-8 place-items-center rounded-full text-ink-3 transition-colors duration-150 hover:bg-[var(--line)] hover:text-ink pointer-coarse:size-10 max-sm:top-5">
                 <Close size={14} />
@@ -155,7 +155,7 @@ export function BuyGate() {
               </ul>
             </div>
 
-            <div className="relative bg-surface px-6 pb-[max(24px,env(safe-area-inset-bottom))] pt-6 sm:rounded-b-[26px] sm:px-7 sm:pb-7" style={{ WebkitMask: NOTCH, mask: NOTCH, maskPosition: 'left bottom, right bottom', WebkitMaskPosition: 'left bottom, right bottom', maskSize: '51% 200%', WebkitMaskSize: '51% 200%' }}>
+            <div className="relative bg-surface px-6 pb-[max(24px,env(safe-area-inset-bottom))] pt-6 sm:rounded-b-[12px] sm:px-7 sm:pb-7" style={{ WebkitMask: NOTCH, mask: NOTCH, maskPosition: 'left bottom, right bottom', WebkitMaskPosition: 'left bottom, right bottom', maskSize: '51% 200%', WebkitMaskSize: '51% 200%' }}>
               <span aria-hidden className="absolute inset-x-[22px] top-0 h-px bg-[repeating-linear-gradient(90deg,var(--line-strong)_0_6px,transparent_6px_11px)]" />
               <h2 id={title} className="text-[17px] font-medium leading-6 tracking-[-0.02em] text-ink">
                 Where should Pro go?
@@ -165,7 +165,7 @@ export function BuyGate() {
               <label htmlFor={`${title}-email`} className="sr-only">
                 Email
               </label>
-              <div className={`group/field relative mt-4 rounded-[13px] bg-surface transition-[box-shadow] duration-150 ${wrong ? 'shadow-field-error' : 'shadow-[inset_0_0_0_1px_var(--line-strong)] focus-within:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--accent)_70%,transparent),0_0_0_4px_color-mix(in_oklch,var(--accent)_14%,transparent)]'}`}>
+              <div className={`group/field relative mt-4 rounded-[6px] bg-surface transition-[box-shadow] duration-150 ${wrong ? 'shadow-field-error' : 'shadow-[inset_0_1px_1px_rgb(0_0_0/0.03),0_0_0_0.5px_rgb(0_0_0/0.16)] dark:shadow-[inset_0_1px_1px_rgb(0_0_0/0.25),0_0_0_0.5px_rgb(255_255_255/0.14)] focus-within:shadow-[0_0_0_1px_var(--accent),0_0_0_4px_color-mix(in_oklch,var(--accent)_16%,transparent)]'}`}>
                 <Mail size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3 transition-colors duration-150 group-focus-within/field:text-ink-2" />
                 <input
                   ref={field}
@@ -184,7 +184,7 @@ export function BuyGate() {
                   placeholder="you@company.com"
                   aria-invalid={wrong}
                   aria-describedby={`${title}-hint`}
-                  className="block h-12 w-full rounded-[13px] bg-transparent pl-10 pr-10 text-[16px] text-ink outline-none placeholder:text-ink-3 sm:text-[15px]"
+                  className="block h-12 w-full rounded-[12px] bg-transparent pl-10 pr-10 text-[16px] text-ink outline-none placeholder:text-ink-3 sm:text-[15px]"
                 />
                 <span aria-hidden className={`absolute right-3.5 top-1/2 grid size-[18px] -translate-y-1/2 place-items-center rounded-full bg-[#22a35a] text-white transition-[opacity,transform] duration-200 ${ok && !fix ? 'scale-100 opacity-100' : 'scale-50 opacity-0'}`}>
                   <Check size={10} strokeWidth={2.8} />
@@ -216,7 +216,7 @@ export function BuyGate() {
               <button
                 type="submit"
                 disabled={sending}
-                className="ring-focus group/go mt-3 flex h-12 w-full items-center justify-between rounded-[13px] bg-ink pl-5 pr-4 text-[15px] font-medium text-surface shadow-[0_1px_0_rgb(255_255_255/0.12)_inset,0_8px_20px_-10px_rgb(0_0_0/0.5)] transition-[opacity,transform] duration-150 hover:opacity-[0.92] active:scale-[0.985] disabled:opacity-70"
+                className="ring-focus group/go mt-3 flex h-12 w-full items-center justify-between rounded-[12px] bg-ink pl-5 pr-4 text-[15px] font-medium text-surface shadow-[0_1px_0_rgb(255_255_255/0.12)_inset,0_8px_20px_-10px_rgb(0_0_0/0.5)] transition-[opacity,transform] duration-150 hover:opacity-[0.92] active:scale-[0.985] disabled:opacity-70"
               >
                 <span>{sending ? 'Opening secure checkout…' : 'Continue to payment'}</span>
                 <span className="flex items-center gap-2 tabular-nums">

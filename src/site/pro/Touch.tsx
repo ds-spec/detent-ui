@@ -5,6 +5,7 @@ import { ArrowUpRight } from '@/lab/icons'
 import { LivePlate } from '../LivePlate'
 import { wellOf } from '../wells'
 import type { Tone } from '../home/lights'
+import { buttonLook } from '@/ui/look'
 
 const PIECES: { id: string; name: string; line: string; tone: Tone; bleed?: boolean; className: string }[] = [
   { id: 'region', name: 'Region wheel', line: 'Flick the drum and the Earth turns with it, in today’s real sunlight.', tone: 'blue', bleed: true, className: 'h-[580px] sm:h-[640px] lg:col-span-12 lg:h-[700px]' },
@@ -28,7 +29,7 @@ export function Touch() {
               <p className="min-w-0 flex-1 text-[17px] leading-6 tracking-[-0.015em] text-ink">
                 {p.name}
               </p>
-              <Link href={`/components/${p.id}`} className="ring-focus group/open flex h-9 shrink-0 items-center gap-1 rounded-full px-3.5 text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.97]">
+              <Link href={`/components/${p.id}`} {...buttonLook({ variant: 'secondary', size: 'md', trail: true, extra: 'group/open shrink-0' })}>
                 Open
                 <ArrowUpRight size={12} className="transition-transform duration-150 group-hover/open:-translate-y-px group-hover/open:translate-x-px" />
               </Link>

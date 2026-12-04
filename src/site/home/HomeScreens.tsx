@@ -11,6 +11,7 @@ import { BLOCK_VIEWS } from '@pro'
 import { Backdrop, Window } from '@/site/blocks/Studio'
 import { Fit } from '@/site/Fit'
 import { useNear } from '@/site/near'
+import { buttonLook } from '@/ui/look'
 
 const PICKS: { id: string; name: string; tone: Tone; line: string }[] = [
   { id: 'task-to-merge', name: 'Task to merge', tone: 'violet', line: 'An agent takes a task from plan to merged pull request. Deploying waits for a person.' },
@@ -52,7 +53,7 @@ export function HomeScreens() {
 
   return (
     <section id="screens" aria-labelledby="screens-title" className="scroll-mt-20 px-2.5 sm:px-5">
-      <div className="rounded-[26px] sm:rounded-[36px]" style={{ background: 'var(--paper)', boxShadow: 'var(--leaf-edge)' }}>
+      <div className="rounded-[12px] sm:rounded-[12px]" style={{ background: 'var(--paper)', boxShadow: 'var(--leaf-edge)' }}>
         <div className="mx-auto max-w-[1440px] px-3 pb-8 pt-20 sm:px-8 sm:pb-10 sm:pt-28">
           <div className="flex flex-col items-center px-2 text-center">
             <h2 id="screens-title" className="text-[clamp(38px,4.2vw,62px)] font-normal leading-[1.02] tracking-[-0.055em] text-ink">
@@ -66,7 +67,7 @@ export function HomeScreens() {
           </div>
 
           <div ref={box} className="mt-12 sm:mt-16">
-            <div className="relative isolate aspect-[4/5] overflow-hidden rounded-[24px] sm:aspect-square sm:rounded-[30px] lg:aspect-auto lg:h-[clamp(560px,calc(100svh-96px),780px)]">
+            <div className="relative isolate aspect-[4/5] overflow-hidden rounded-[12px] sm:aspect-square sm:rounded-[12px] lg:aspect-auto lg:h-[clamp(560px,calc(100svh-96px),780px)]">
               <AnimatePresence initial={false}>
                 <motion.div key={pick.tone + at} aria-hidden className="absolute inset-0 -z-10" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6, ease: EASE }}>
                   <Backdrop tone={pick.tone} />
@@ -110,10 +111,10 @@ export function HomeScreens() {
                 </AnimatePresence>
               </div>
               <div className="flex shrink-0 items-center gap-2">
-                <Link href={`/blocks/${pick.id}`} className="ring-focus group/open flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[14px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line-strong)] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.97]">
+                <Link href={`/blocks/${pick.id}`} {...buttonLook({ variant: 'secondary', size: 'lg', trail: true, extra: 'group/open whitespace-nowrap' })}>
                   Open<span className="hidden min-[400px]:inline"> {pick.name.toLowerCase()}</span>
                 </Link>
-                <Link href="/blocks" className="ring-focus group/go flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-4 text-[14px] font-medium text-surface transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.97]">
+                <Link href="/blocks" {...buttonLook({ variant: 'primary', size: 'lg', trail: true, extra: 'group/go whitespace-nowrap' })}>
                   All {BLOCKS.length} blocks
                   <ArrowRight size={13} className="transition-transform duration-200 group-hover/go:translate-x-0.5" />
                 </Link>

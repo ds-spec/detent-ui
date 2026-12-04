@@ -12,6 +12,7 @@ import type { RailGroup } from '@/site/exhibit/Rail'
 import { AI_SDK } from '@/catalog/site'
 import { page } from '@/site/seo'
 import { LinkShell } from '@/site/shell/Shell'
+import { buttonLook } from '@/ui/look'
 
 export const metadata: Metadata = page({
   title: 'Works with the AI SDK',
@@ -81,10 +82,10 @@ export default async function AiSdk() {
           <div className="rise" style={{ animationDelay: '240ms' }}>
             <p className="text-lead text-ink-3">Reasoning, tool calls, approvals and sources each land in the component built for them, timed as they stream. The window below runs on a real AI SDK route: ask it something, or approve the refund.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/pro#pricing" className="ring-focus flex h-11 items-center rounded-full bg-ink px-6 text-callout font-medium text-surface transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.97]">
+              <Link href="/pro#pricing" {...buttonLook({ variant: 'primary', size: 'lg' })}>
                 {pro.cta} · <PriceNow value={pro.price} />
               </Link>
-              <Link href="#code" className="ring-focus flex h-11 items-center rounded-full bg-surface-2 px-6 text-callout font-medium text-ink transition-colors duration-150 hover:bg-card">
+              <Link href="#code" {...buttonLook({ variant: 'secondary', size: 'lg' })}>
                 See the code
               </Link>
             </div>
@@ -108,7 +109,7 @@ export default async function AiSdk() {
               <div key={m.becomes} className="grid gap-2 py-5 shadow-[inset_0_1px_0_var(--line)] sm:grid-cols-[240px_minmax(0,1fr)] sm:gap-8">
                 <dt className="flex flex-wrap content-start gap-1.5">
                   {m.parts.map((p) => (
-                    <code key={p} className="rounded-[7px] bg-surface-2 px-2 py-0.5 font-mono text-caption leading-5 text-ink-2">
+                    <code key={p} className="rounded-[6px] bg-surface-2 px-2 py-0.5 font-mono text-caption leading-5 text-ink-2">
                       {p}
                     </code>
                   ))}
@@ -133,16 +134,16 @@ export default async function AiSdk() {
           <Files files={shown} />
         </section>
 
-        <section className="mt-28 flex flex-col items-start gap-6 rounded-[28px] bg-surface-2 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+        <section className="mt-28 flex flex-col items-start gap-6 rounded-[12px] bg-surface-2 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
           <div>
             <p className="text-title text-ink">Agent chat is in {pro.name}.</p>
             <p className="mt-1 max-w-[520px] text-callout text-ink-3">With the adapter, the answer, the run waterfall and the approval card it’s made from, and every other block.</p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
-            <Link href="/blocks/agent-chat" className="ring-focus flex h-11 items-center rounded-full bg-surface px-6 text-callout font-medium text-ink shadow-border transition-[background-color,transform] duration-150 hover:bg-card active:scale-[0.97]">
+            <Link href="/blocks/agent-chat" {...buttonLook({ variant: 'secondary', size: 'lg' })}>
               Open the block
             </Link>
-            <Link href="/pro#pricing" className="ring-focus flex h-11 items-center rounded-full bg-ink px-6 text-callout font-medium text-surface transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.97]">
+            <Link href="/pro#pricing" {...buttonLook({ variant: 'primary', size: 'lg' })}>
               {pro.cta} · <PriceNow value={pro.price} />
             </Link>
           </div>

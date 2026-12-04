@@ -97,7 +97,7 @@ function Shots({ shots, tone, wide = false }: { shots: Shot[]; tone: 'amber' | '
 
   return (
     <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1, transition: { duration: 0.28, ease: UI } }} onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)}>
-      <div className={`relative isolate overflow-hidden ${wide ? 'aspect-[4/5] rounded-[24px] sm:aspect-auto sm:h-[clamp(380px,62vh,660px)] sm:rounded-[36px]' : 'aspect-[4/5] rounded-[22px] sm:aspect-[16/10] sm:rounded-[28px] lg:aspect-auto lg:h-[clamp(300px,58vh,620px)]'}`}>
+      <div className={`relative isolate overflow-hidden ${wide ? 'aspect-[4/5] rounded-[12px] sm:aspect-auto sm:h-[clamp(380px,62vh,660px)] sm:rounded-[12px]' : 'aspect-[4/5] rounded-[12px] sm:aspect-[16/10] sm:rounded-[12px] lg:aspect-auto lg:h-[clamp(300px,58vh,620px)]'}`}>
         <Backdrop tone={tone} />
         <AnimatePresence initial={false} mode="popLayout">
           <motion.div
@@ -133,7 +133,7 @@ function Shots({ shots, tone, wide = false }: { shots: Shot[]; tone: 'amber' | '
             </button>
           ))}
         </span>
-        <Link href={s.href} className={side ? `ring-focus group/open flex h-8 shrink-0 items-center gap-1 rounded-[9px] px-3 text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.97]` : "ring-focus group/open flex h-8 shrink-0 items-center gap-1 rounded-full px-3 text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.97]"}>
+        <Link href={s.href} className={side ? `ring-focus group/open flex h-8 shrink-0 items-center gap-1 rounded-[8px] px-3 text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.97]` : "ring-focus group/open flex h-8 shrink-0 items-center gap-1 rounded-full px-3 text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.97]"}>
           Open
           <ArrowUpRight size={12} className="transition-transform duration-150 group-hover/open:-translate-y-px group-hover/open:translate-x-px" />
         </Link>
@@ -171,7 +171,7 @@ function Question({ title, quiet, row = false, note, children }: { title: string
 function Tile({ name, on, disabled = false, short = false, onPick, title, price, line, note }: { name: string; on: boolean; disabled?: boolean; short?: boolean; onPick: () => void; title: string; price: string; line?: string; note?: string }) {
   return (
     <label
-      className={`relative flex rounded-[18px] px-5 py-3.5 ${short ? 'flex-col gap-0.5 max-sm:px-4 sm:flex-row sm:items-start sm:gap-4' : 'items-start gap-4'} transition-[box-shadow,opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)] ${
+      className={`relative flex rounded-[12px] px-5 py-3.5 ${short ? 'flex-col gap-0.5 max-sm:px-4 sm:flex-row sm:items-start sm:gap-4' : 'items-start gap-4'} transition-[box-shadow,opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)] ${
         disabled ? 'cursor-not-allowed opacity-50 shadow-[inset_0_0_0_1px_var(--line)]' : on ? 'cursor-pointer shadow-[inset_0_0_0_2px_var(--ink)]' : 'cursor-pointer shadow-[inset_0_0_0_1px_var(--line-strong)] hover:shadow-[inset_0_0_0_1px_var(--ink-3)] active:scale-[0.99]'
       }`}
     >
@@ -197,7 +197,7 @@ function Summary() {
   const { plan, buyable } = useChoice()
   const promo = usePromo()
   return (
-    <div className="rounded-[22px] bg-surface-2 p-5 sm:p-6">
+    <div className="rounded-[12px] bg-surface-2 p-5 sm:p-6">
       <div className="flex items-end justify-between gap-4">
         <div className="min-w-0">
           <p className="text-[13px] text-ink-3">Your licence</p>
@@ -214,7 +214,7 @@ function Summary() {
           <span className="text-[14px] text-ink-3">once</span>
         </p>
       </div>
-      {buyable && <a href={plan.href} className={side ? `ring-focus group/buy mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-[12px] ${BTN.accent} text-[15px] font-medium transition-[opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.98]` : "ring-focus group/buy mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-surface transition-[opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] hover:opacity-90 active:scale-[0.98]"}>
+      {buyable && <a href={plan.href} className={side ? `ring-focus group/buy mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-[6px] ${BTN.accent} text-[15px] font-medium transition-[opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.98]` : "ring-focus group/buy mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-surface transition-[opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] hover:opacity-90 active:scale-[0.98]"}>
         {plan.cta}
         <ArrowRight size={15} className="transition-transform duration-150 group-hover/buy:translate-x-0.5" />
       </a>}
@@ -244,7 +244,7 @@ export function BigBuy() {
       onPointerLeave={() => setHot(false)}
       onFocus={() => setHot(true)}
       onBlur={() => setHot(false)}
-      className={side ? `ring-focus group/big flex h-20 w-full max-w-[720px] items-center gap-4 rounded-[18px] ${BTN.accent} pl-7 pr-2.5 transition-transform duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.985] sm:h-24 sm:pl-10 sm:pr-3` : "ring-focus group/big flex h-20 w-full max-w-[720px] items-center gap-4 rounded-full bg-ink pl-7 pr-2.5 text-surface transition-transform duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.985] sm:h-24 sm:pl-10 sm:pr-3"}
+      className={side ? `ring-focus group/big flex h-20 w-full max-w-[720px] items-center gap-4 rounded-[12px] ${BTN.accent} pl-7 pr-2.5 transition-transform duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.985] sm:h-24 sm:pl-10 sm:pr-3` : "ring-focus group/big flex h-20 w-full max-w-[720px] items-center gap-4 rounded-full bg-ink pl-7 pr-2.5 text-surface transition-transform duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.985] sm:h-24 sm:pl-10 sm:pr-3"}
     >
       <span className="min-w-0 flex-1 truncate text-left text-[clamp(20px,2.6vw,30px)] tracking-[-0.03em]">{plan.cta}</span>
       <span className="tnum flex shrink-0 items-baseline gap-2 text-[clamp(20px,2.6vw,30px)] tracking-[-0.03em]">
@@ -300,7 +300,7 @@ export function BuyBar({ terms }: { terms?: ReactNode } = {}) {
   const what = `${PRO_COMPONENTS.length} Pro components, ${PRO_BLOCK_COUNT} screens and ${TEMPLATE_COUNT}`
   return (
     <div className="flex w-full flex-col items-center">
-      <div className={side ? `flex w-full max-w-[600px] flex-col gap-3 rounded-[26px] bg-surface p-2 shadow-[var(--card-edge)] sm:flex-row sm:items-center sm:rounded-[18px] sm:gap-2` : "flex w-full max-w-[600px] flex-col gap-3 rounded-[26px] bg-surface p-2 shadow-[var(--card-edge)] sm:flex-row sm:items-center sm:rounded-full sm:gap-2"}>
+      <div className={side ? `flex w-full max-w-[600px] flex-col gap-3 rounded-[12px] bg-surface p-2 shadow-[var(--card-edge)] sm:flex-row sm:items-center sm:rounded-[12px] sm:gap-2` : "flex w-full max-w-[600px] flex-col gap-3 rounded-[12px] bg-surface p-2 shadow-[var(--card-edge)] sm:flex-row sm:items-center sm:rounded-full sm:gap-2"}>
         <div className="px-4 pt-1 sm:pt-0">
           <p className="text-[15px] tracking-[-0.01em] text-ink">Detent Pro</p>
           <SaleClock />
@@ -313,7 +313,7 @@ export function BuyBar({ terms }: { terms?: ReactNode } = {}) {
             </span>
             <span className="text-[13px] text-ink-3">once</span>
           </p>
-          {buyable && <a href={plan.href} data-cta="pro-top" className={side ? `ring-focus group/buy flex h-11 shrink-0 items-center gap-2 rounded-[11px] ${BTN.accent} pl-5 pr-4 text-[15px] font-medium transition-[opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.97]` : "ring-focus group/buy flex h-11 shrink-0 items-center gap-2 rounded-full bg-ink pl-5 pr-4 text-[15px] font-medium text-surface transition-[opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] hover:opacity-90 active:scale-[0.97]"}>
+          {buyable && <a href={plan.href} data-cta="pro-top" className={side ? `ring-focus group/buy flex h-11 shrink-0 items-center gap-2 rounded-[6px] ${BTN.accent} pl-5 pr-4 text-[15px] font-medium transition-[opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.97]` : "ring-focus group/buy flex h-11 shrink-0 items-center gap-2 rounded-full bg-ink pl-5 pr-4 text-[15px] font-medium text-surface transition-[opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] hover:opacity-90 active:scale-[0.97]"}>
             {plan.cta}
             <ArrowRight size={15} className="transition-transform duration-150 group-hover/buy:translate-x-0.5" />
           </a>}
