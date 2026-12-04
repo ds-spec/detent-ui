@@ -37,6 +37,7 @@
 - Built for **React 19**, **Tailwind CSS v4** and **Next.js** (App Router), animated with [Motion](https://motion.dev)
 - Styled by your shadcn theme, light and dark
 - Readable by coding agents: `llms.txt` and a markdown copy of every page
+- Need whole screens, not only parts? [**Detent Pro**](https://detentui.com/pro) adds 21 components, 14 full-screen blocks and 2 templates, for one payment
 
 <table>
   <tr>
@@ -52,6 +53,20 @@
     <td><a href="https://detentui.com/components/models"><img src="public/media/og/shots/components/models.jpg" alt="Model and effort: AI model picker with reasoning effort and cost" /></a></td>
   </tr>
 </table>
+
+## Moving off AI Elements?
+
+Vercel's AI Elements is moving to shadcn/ui, and 23 of its files were not rebuilt. The code you copied keeps working. Where you want a finished piece instead, these Detent components do the same job:
+
+| AI Elements file | Detent piece | |
+| --- | --- | --- |
+| `prompt-input.tsx` | [Prompt box](https://detentui.com/components/prompt) | Free |
+| `model-selector.tsx` | [Model & effort](https://detentui.com/components/models) | Free |
+| `audio-player.tsx`, `transcription.tsx` | [Voice note](https://detentui.com/components/voicenote) | Free |
+| `confirmation.tsx` | [Agent chat](https://detentui.com/blocks/agent-chat), with tool approvals | Pro |
+| `artifact.tsx`, `canvas.tsx` | [Agent canvas](https://detentui.com/components/agent-canvas) | Pro |
+
+What moved where and what to use for the rest: [AI Elements is being deprecated](https://detentui.com/guides/ai-elements-deprecated), and [six alternatives compared](https://detentui.com/guides/ai-elements-alternatives).
 
 ## Quick start
 
