@@ -27,6 +27,7 @@ export function page({ title, description, path, absolute = false, noindex = fal
       canonical: path,
       types: {
         'text/markdown': mdUrl,
+        'application/rss+xml': `${SITE}/guides/rss.xml`,
       },
     },
     other: {

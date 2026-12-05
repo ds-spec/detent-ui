@@ -20,7 +20,7 @@ const LEDE =
   'Vercel’s AI Elements is being replaced by AI Elements in shadcn/ui. If you are choosing what to use instead, these are the six libraries worth a look for AI chat UI in React, with what each covers, what it costs, and who it suits.'
 
 /* What shows under the title in search: kept under 155 characters so Google doesn't cut it. */
-const DESC = 'shadcn/ui, assistant-ui, prompt-kit, CopilotKit, ElevenLabs UI and Detent compared: price, licence, AI SDK support and what each covers.'
+const DESC = G.description
 
 export const metadata: Metadata = page({ title: TITLE, absolute: true, description: DESC, path: PATH })
 

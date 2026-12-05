@@ -29,6 +29,8 @@ export const metadata: Metadata = {
     canonical: '/',
     types: {
       'text/markdown': `${SITE}/index.md`,
+      // feed readers (daily.dev, Feedly) find the guides from any page
+      'application/rss+xml': `${SITE}/guides/rss.xml`,
     },
   },
   other: {

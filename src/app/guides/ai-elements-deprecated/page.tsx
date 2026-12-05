@@ -21,7 +21,7 @@ const LEDE =
   'Vercel’s AI Elements is deprecated at the end of November 2026 and moves to shadcn/ui. Code you already copied keeps working, so you don’t have to migrate. What changes is where new patterns come from, and which elements were not rebuilt.'
 
 /* What shows under the title in search: kept under 155 characters so Google doesn't cut it. */
-const DESC = 'AI Elements moves to shadcn/ui. Your copied code keeps working. What moved, which 23 files were not rebuilt, and what to use instead.'
+const DESC = G.description
 
 export const metadata: Metadata = page({ title: TITLE, absolute: true, description: DESC, path: PATH })
 

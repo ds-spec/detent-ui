@@ -22,7 +22,7 @@ const TITLE = G.title
 const LEDE = 'An agent that can refund an order, send an email or delete a record should ask first. With the AI SDK that takes three small changes: mark the tool on the server, show the request in the chat, and send the answer back.'
 
 /* What shows under the title in search: kept under 155 characters so Google doesn't cut it. */
-const DESC = 'Make an AI agent ask before it refunds, sends or deletes. Tool approvals with the AI SDK in React: three small changes, with a live demo.'
+const DESC = G.description
 
 export const metadata: Metadata = page({ title: TITLE, absolute: true, description: DESC, path: PATH })
 
