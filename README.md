@@ -1,13 +1,13 @@
 <p align="center">
   <a href="https://detentui.com">
-    <img src="public/media/og/components.png" alt="Detent UI: animated React components for AI apps and interactive charts" width="100%" />
+    <img src="public/media/og/readme-hero.jpg" alt="Detent UI: React components, blocks and templates for AI apps" width="100%" />
   </a>
 </p>
 
 <h1 align="center">Detent UI</h1>
 
 <p align="center">
-  <strong>Animated React components for AI apps, agent interfaces and interactive charts.</strong><br />
+  <strong>React components, blocks and templates for AI apps, agent interfaces and interactive charts.</strong><br />
   Install with the shadcn CLI. The source is yours to change.
 </p>
 
@@ -51,6 +51,21 @@
   <tr>
     <td><a href="https://detentui.com/components/trend"><img src="public/media/og/shots/components/trend.jpg" alt="Outlook chart: forecast chart with a confidence band" /></a></td>
     <td><a href="https://detentui.com/components/models"><img src="public/media/og/shots/components/models.jpg" alt="Model and effort: AI model picker with reasoning effort and cost" /></a></td>
+  </tr>
+</table>
+
+## Templates: try them live
+
+Two whole products you can click through right now, before you install anything. Both come with [Detent Pro](https://detentui.com/pro).
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://detentui.com/templates/detent/live"><img src="public/media/og/shots/templates/detent.jpg" alt="Detent template: AI agent workspace in React with a live plan, code diff and approvals" /></a></td>
+    <td width="50%"><a href="https://detentui.com/templates/dusk/live"><img src="public/media/og/shots/templates/dusk.jpg" alt="Dusk template: landing page for an AI agent built with React and Tailwind" /></a></td>
+  </tr>
+  <tr>
+    <td><strong>Detent</strong>, the app for an AI agent. Users chat with it, watch every step it takes and approve before it acts.<br /><a href="https://detentui.com/templates/detent/live"><strong>Open the live demo →</strong></a></td>
+    <td><strong>Dusk</strong>, the landing page for an AI agent. The product works in every section: hero, how it works, customers, pricing.<br /><a href="https://detentui.com/templates/dusk/live"><strong>Open the live demo →</strong></a></td>
   </tr>
 </table>
 
