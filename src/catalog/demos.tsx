@@ -25,6 +25,7 @@ const FREE: Record<string, ComponentType> = {
   tooltip: lazy('tooltip', () => import('@/lab/demos/overlays').then((m) => m.TooltipDemo)),
   dropdown: lazy('dropdown', () => import('@/lab/demos/overlays').then((m) => m.DropdownDemo)),
   'context-menu': lazy('context-menu', () => import('@/lab/demos/overlays').then((m) => m.ContextDemo)),
+  'prompt-tray': lazy('prompt-tray', () => import('@/lab/demos/prompt-tray').then((m) => m.PromptTrayDemo)),
   voicenote: lazy('voicenote', () => import('@/lab/demos/voicenote').then((m) => m.VoiceNoteDemo)),
   hovercard: lazy('hovercard', () => import('@/lab/demos/overlays').then((m) => m.HoverCardDemo)),
   scaffold: lazy('scaffold', () => import('@/lab/demos/agent').then((m) => m.ScaffoldDemo)),

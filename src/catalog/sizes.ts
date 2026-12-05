@@ -83,6 +83,7 @@ export const SIZE: Record<string, [number, number]> = {
   confirm: [580, 400],
   dialog: [600, 440],
   signature: [520, 365],
+  'prompt-tray': [680, 300],
   voicenote: [430, 274],
   'context-menu': [520, 360],
   dropdown: [520, 360],

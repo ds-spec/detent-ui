@@ -69,6 +69,7 @@ export const FILES: Record<string, string[]> = {
   tooltip: ['components/overlays/Tooltip.tsx', 'lib/layer.tsx'],
   dropdown: ['components/overlays/DropdownMenu.tsx', 'components/overlays/Menu.tsx', 'lib/layer.tsx'],
   'context-menu': ['components/overlays/ContextMenu.tsx', 'components/overlays/Menu.tsx', 'lib/layer.tsx'],
+  'prompt-tray': ['components/prompt-tray/PromptTray.tsx', 'components/prompt-tray/marks.tsx'],
   voicenote: ['components/voicenote/VoiceNote.tsx', 'ui/RollingText.tsx'],
   hovercard: ['components/overlays/HoverCard.tsx', 'lib/layer.tsx'],
   buttons: ['ui/Button.tsx', 'components/buttons/CopyButton.tsx', 'components/buttons/ToggleButton.tsx', 'components/buttons/SplitButton.tsx', 'components/buttons/ProgressButton.tsx', 'components/buttons/HoldButton.tsx'],

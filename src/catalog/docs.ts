@@ -140,6 +140,10 @@ export const DOCS: Record<string, Doc> = {
     lede: ['See how long your cash lasts, and ask what if.', 'Type a what-if and the forecast bends away from the plan. Switch to Range and the line becomes forty likely futures, and the runway becomes a range.'],
     examples: [],
   },
+  'prompt-tray': {
+    lede: ['A composer for an AI agent, with files sitting on a tray above the words.', 'Attachments are pills on the tray, long pastes fold into one, and the + menu holds modes, files and switches. While it works, a quiet dot glyph says the model is thinking, with a timer only under extended thinking.'],
+    examples: [],
+  },
   voicenote: {
     lede: ['A voice note player where the transcript keeps up with the voice.', 'The waveform’s dots ink in as it plays, the speed steps through 1×, 1.5× and 2×, and each word turns from grey to ink as it’s said.'],
     examples: [],

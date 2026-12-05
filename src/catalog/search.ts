@@ -25,6 +25,7 @@ export const SEARCH: Record<string, string> = {
   rings: 'React Goal Progress Bars with Percentages',
   metric: 'AI Metric Card with Insights for React',
   forecast: 'React Cash Runway Forecast Chart',
+  'prompt-tray': 'React AI Prompt Composer with File Attachments and Modes',
   voicenote: 'React Voice Note Player with Transcript',
   halo: 'React Glow Gradient Effect: Halo bands',
   find: 'React Find in Page with Highlight',

@@ -1401,6 +1401,28 @@ const ALL: Entry[] = [
     ],
   },
   {
+    id: 'prompt-tray',
+    name: 'Prompt tray',
+    short: 'A composer with files on a tray',
+    category: 'agents',
+    feel: ['type', 'drag'],
+    line: 'A composer for an AI agent. Files sit on a tray above the words as pills, the + menu holds modes, files and switches, and while it works a quiet dot glyph says the model is thinking.',
+    tags: ['New', 'Keyboard'],
+    details: [
+      'Files sit on the tray above the sheet as one-line pills with an × that is always there. Drop, paste or pick them; pass onAttach and a pill shows its upload until your promise settles.',
+      'A paste longer than 30 lines folds into a “Pasted text” pill instead of filling the box. The box grows to ten lines, then scrolls with soft edges.',
+      'Type / or press + for modes (Plan, Debug, Multitask, Ask), Files, and the Web search and Extended thinking switches. A mode shows as a coloured chip; a switch as a quiet blue glyph.',
+      'The voice key records from the real microphone and attaches the note. Send turns into Stop while it works, and Esc brings your draft back.',
+    ],
+    keys: [
+      ['↵', 'Send'],
+      ['/', 'Modes and files'],
+      ['⌘ /', 'Change model'],
+      ['⌘ U', 'Attach files'],
+      ['Esc', 'Stop'],
+    ],
+  },
+  {
     id: 'voicenote',
     name: 'Voice note',
     short: 'A voice reply you can read along with',
