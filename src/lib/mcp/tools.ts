@@ -111,6 +111,8 @@ export type ToolResult = { text: string; isError?: boolean }
 type Args = Record<string, unknown>
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
+// What the agent sent, echoed back short.
+const shown = (q: string) => (q.length > 80 ? `${q.slice(0, 80)}…` : q)
 
 async function find(args: Args): Promise<ToolResult> {
   const query = str(args.query)
@@ -118,6 +120,8 @@ async function find(args: Args): Promise<ToolResult> {
   const limit = Math.min(Math.max(Number(args.limit) || 6, 1), 8)
   const pool = kind ? PIECES.filter((p) => p.kind === kind) : PIECES
   const terms = tokens(query)
+  // A query of only filler words ("the", "x") names nothing: say so rather than answer with the whole catalog.
+  if (query && !terms.length) return { text: `Nothing in Detent matches "${shown(query)}". Describe what the piece does, like "model picker" or "usage chart", or call \`find\` with no query to see every piece.` }
 
   if (!terms.length) {
     const groups = (['component', 'block', 'template'] as const).filter((k) => !kind || k === kind)
@@ -132,12 +136,12 @@ async function find(args: Args): Promise<ToolResult> {
   // Weak matches (a third of the best score or less) are noise next to a strong one.
   const floor = (ranked[0]?.s ?? 0) / 3
   const top = ranked.filter((r) => r.s > floor).slice(0, limit).map((r) => r.p)
-  if (!top.length) return { text: `Nothing in Detent matches "${query}". Call \`find\` with no query to see every piece, or build it with the project's own components.` }
+  if (!top.length) return { text: `Nothing in Detent matches "${shown(query)}". Call \`find\` with no query to see every piece, or build it with the project's own components.` }
 
   const pro = top.some((p) => p.pro)
   return {
     text: [
-      `Detent pieces for "${query}", best match first:`,
+      `Detent pieces for "${shown(query)}", best match first:`,
       '',
       ...top.map(lineOf),
       '',
@@ -162,7 +166,8 @@ async function get(args: Args): Promise<ToolResult> {
 }
 
 async function install(args: Args): Promise<ToolResult> {
-  const ids = (Array.isArray(args.ids) ? args.ids : []).map(str).map((s) => s.replace(/^@detent(-pro)?\//, '')).filter(Boolean).slice(0, 20)
+  const given = Array.isArray(args.ids) ? args.ids : typeof args.ids === 'string' ? args.ids.split(/[\s,]+/) : []
+  const ids = [...new Set(given.map(str).map((s) => s.replace(/^@detent(-pro)?\//, '')).filter(Boolean))].slice(0, 20)
   if (!ids.length) return { text: 'Pass `ids`: the Detent pieces to install, from `find`.', isError: true }
   const found = ids.map((id) => ({ id, p: byId(id) }))
   const missing = found.filter((f) => !f.p).map((f) => f.id)
@@ -206,7 +211,7 @@ async function plan(args: Args, ctx: Ctx): Promise<ToolResult> {
   const k = await keyState(ctx.key, ctx.ip)
   const problem = keyProblem(k)
   if (problem) {
-    const menu = list.length ? `\n\nPlans in Detent Pro:\n${list.map((p) => `- ${p.name}: ${p.says}`).join('\n')}` : ''
+    const menu = list.length ? `\n\nPlans in Detent Pro:\n${list.map((p) => `- ${p.name} (\`${p.id}\`): ${p.says}`).join('\n')}` : ''
     return { text: `Page plans are part of Detent Pro: a whole screen worked out, with the pieces, layout, states and copy to use.${menu}\n\n${problem}`, isError: k.state !== 'missing' }
   }
   if (!id) {

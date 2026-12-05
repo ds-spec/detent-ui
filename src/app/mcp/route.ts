@@ -39,7 +39,7 @@ async function handle(msg: Message, req: Request): Promise<Reply | null> {
     case 'tools/call': {
       const name = String(msg.params?.name ?? '')
       const args = (msg.params?.arguments ?? {}) as Record<string, unknown>
-      const key = req.headers.get('authorization')?.replace(/^Bearer\s+/i, '').trim() || null
+      const key = req.headers.get('authorization')?.trim().replace(/^Bearer\b/i, '').trim() || null
       const ip = req.headers.get('cf-connecting-ip') ?? req.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'local'
       try {
         const result = await callTool(name, args, { key, ip })
