@@ -63,10 +63,26 @@ const REGISTRY = `{
   }
 }`
 
+const MCP_URL = `${SITE}/mcp`
+
+const MCP_ADD = `claude mcp add --transport http detent ${MCP_URL}`
+
+const MCP_CURSOR = `{
+  "mcpServers": {
+    "detent": { "url": "${MCP_URL}" }
+  }
+}`
+
+const MCP_PRO = `claude mcp add --transport http detent ${MCP_URL} \\
+  --header "Authorization: Bearer dtnt_your-key"`
+
+const ASK = 'Find a Detent component for picking an AI model and add it to the settings page.'
+
 const TOC = [
   ['agent', 'With your coding agent'],
   ['install', 'Install a component'],
   ['pro', 'Install Pro'],
+  ['mcp', 'Use the MCP server'],
   ['help', 'If something goes wrong'],
   ['next', 'Where to next'],
 ] as const
@@ -164,12 +180,30 @@ export default function Docs() {
               </Steps>
             </Section>
 
+            <Section id="mcp" title="Use the MCP server" line="Connect Detent’s MCP server and your agent finds the right piece, reads how it works and installs it. It’s free, and there’s nothing to run.">
+              <Steps>
+                <Step n={1} title="Add it to your editor" line="In Claude Code, run this. In Cursor, add it to .cursor/mcp.json; anywhere else, add the same URL as an HTTP server.">
+                  <div className="flex flex-col gap-3">
+                    <CopyCommand fill command={MCP_ADD} />
+                    <Snippet file=".cursor/mcp.json" code={MCP_CURSOR} />
+                  </div>
+                </Step>
+                <Step n={2} title="Connect Pro" line="Pass your key as a header and Pro pieces and page plans open. Keep it in .env.local as well, where shadcn add reads it. Skip this without Pro.">
+                  <Snippet file="Terminal" code={MCP_PRO} />
+                </Step>
+                <Step n={3} title="Ask for what you need" line="Your agent searches Detent, reads how the piece works and installs it." last>
+                  <p className="rounded-[8px] bg-surface px-4 py-3.5 font-mono text-[13px] leading-[1.7] text-ink-2 shadow-[0_0_0_1px_var(--line)]">{ASK}</p>
+                </Step>
+              </Steps>
+            </Section>
+
             <Section id="help" title="If something goes wrong">
               <div className="overflow-hidden rounded-[12px] shadow-[0_0_0_1px_var(--line)]">
                 <Fix q="pnpm stops with ERR_PNPM_IGNORED_BUILDS">That’s pnpm holding back Next.js’s own build scripts in a new project, not Detent. Run pnpm approve-builds, then install again.</Fix>
                 <Fix q="A Pro install answers 401 or 403">Check that the key is in .env.local as DETENT_PRO_KEY, that the registry block is in components.json, and that the key is still listed on your account page.</Fix>
                 <Fix q="It says there’s no Pro purchase on this email">Sign in with the address on your receipt. Bought with another one? Write to us and we’ll move it.</Fix>
                 <Fix q="Colours or type look unstyled">The theme stylesheet isn’t being loaded. The first install imports it into your global CSS; if you moved that file, import it again.</Fix>
+                <Fix q="The MCP server says my Pro key is missing">Add it to the connection as an Authorization: Bearer header, then reconnect the server. Ask your agent to run check_key: it says whether the key works and what to fix.</Fix>
                 <Fix q="My coding agent installs the wrong thing">
                   Point it at {HOST}/llms.txt first. It lists every component with the exact command that installs it, so the agent doesn’t have to guess.
                 </Fix>

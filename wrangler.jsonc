@@ -20,6 +20,9 @@
     "run_worker_first": [
       "/*",
       "!/_next/static/*",
+      "!/media/*",
+      "!/icon-192.png",
+      "!/icon-512.png",
       "!/*/_next/static/*",
       "!/opengraph-image",
       "!/*/opengraph-image"

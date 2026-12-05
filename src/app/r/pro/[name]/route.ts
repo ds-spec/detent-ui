@@ -1,5 +1,5 @@
 import { checkLicence } from '@/catalog/licence'
-import { hasProItems, proItemByName } from '@/catalog/pro-items'
+import { hasProItems, proIndex, proItemByName } from '@/catalog/pro-items'
 import { SITE } from '@/catalog/pro'
 import { PRO_ENV, PRO_REGISTRY } from '@/catalog/agent'
 import { recordInstall } from '@/lib/account/keys'
@@ -25,6 +25,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ name: st
     return answer(503, 'Couldn’t check the Detent Pro key just now. Wait a minute and run the same install again.', 'KEY_CHECK_UNAVAILABLE')
   }
   if (!check.ok) return answer(403, `${check.reason} Make or copy a working key at ${SITE}/account, put it in ${PRO_ENV} in .env.local, and run the install again. Still stuck: hello@detentui.com`, 'PRO_KEY_REJECTED')
+  if (name === 'registry') return Response.json(proIndex(), { headers: { 'cache-control': 'private, no-store' } })
   const plan = planItem(name)
   if (plan) return Response.json(plan, { headers: { 'cache-control': 'private, no-store' } })
   const item = proItemByName(name)

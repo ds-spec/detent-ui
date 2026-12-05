@@ -2,7 +2,7 @@
 
 Every decision the owner has made about Detent, in one place. Newest word wins: when a later decision replaces an earlier one, the earlier one is marked **replaced**. Open questions are listed at the end.
 
-Last updated: 2026-12-04.
+Last updated: 2026-12-05.
 
 ---
 
@@ -18,6 +18,13 @@ Last updated: 2026-12-04.
 | Dec 3 | **Detent sells AI product systems, not components.** A system is a shared data model, screens, states and parts. The ten: agent execution, human approval, tool visibility, multi-agent collaboration, conversation/context, permissions, activity logs, usage/billing, knowledge, evals/observability. |
 | Dec 3 | **Dev-centric.** Systems are typed, event-driven and backed by adapters. They are not end-user demo apps. System 02 is Knowledge, System 03 is Agent Collaboration. |
 | Dec 3 | **Full stack with a thin backend.** Every block ships UI, a hook, the typed model, one working AI SDK route and a simple default backend (in-memory, pgvector as a recipe), all behind an adapter. Packaged like aisdkagents.com, but competing on depth and craft, not block count. |
+| Dec 5 | **The open-source starter is the agent layer, not a workspace.** It ships everything around a founder's agents: who's working, what needs a yes, what they did, handoffs, runs and cost, as typed, adapter-backed systems a founder drops into their own AI product. The main demo world is **an AI support product's admin**: agents answer tickets, refund, escalate and file bugs while operators approve risky actions, so founders see their own kind of product. The founder's-crew world (Lumen: Home, Crew, Inbox) stays as the second example that proves the layer is reusable. Calendar and Docs are dropped. Free on GitHub: core agent visibility. Pro on detentui.com: Runs, Rules, Usage, Activity with undo, Review, Live run. *(Replaces the Tandem workspace brief, approved earlier the same day.)* |
+| Dec 5 | **A design-QA tool leads, and Detent supports it.** A separate product with its own brand (not Detent): it checks the UX and UI of AI-built apps (free open-source CLI and skill, paid GitHub app that reviews every PR against a DESIGN.md). It is the lead product and the source of MRR. Detent supports it: where a report finds a UI problem Detent solves, it points there, labelled as the same team's product, always beside the plain fix, so the reviewer stays trusted. That's how Detent grows. Track referrals from the QA tool to Detent. Playbook: Nevo David (Postiz); research in the doc "What SaaS to Build Next". |
+| Dec 5 | **The design-QA tool is named Crito** ("crit", the design critique, + "o"). `crito.dev` and `crito.sh` were unregistered, and the GitHub name and npm package `crito` were free, so the CLI can be `npx crito check`. The starting budget is the domain only. *(Uxo was considered and dropped: UXO also means unexploded ordnance, and the npm name is taken.)* |
+| Dec 5 | **Crito ships the Postiz way: a paid hosted version from day one.** Round one is the free open-source skill file and CLI plus a paid, hosted PR reviewer with a card-required trial capped to a few reviews. Hosting starts on free tiers; AI review cost is paid per use, first from the owner's $100 Anthropic credits, then from revenue. Code lives in `~/Developer/crito`, its own repo. Build order (Nevo): skill file, then CLI, then README, website (pricing + signup), then the hosted reviewer. *(A GitHub Action in the customer's CI behind a license key was considered and dropped: it is self-hosting with a paywall, the opposite of Nevo's "make the cloud worth more than self-hosting".)* |
+| Dec 5 | **The free repo must feel complete on its own.** Three free screens reads as a teaser, not a product, so the open-source starter ships more than core visibility. The Pro screens (Activity with undo, Live run, Review) are built into the demo under a "Pro" sidebar group so they can be seen and judged. *(Replaces "Free on GitHub: core agent visibility" in the row above.)* |
+| Dec 5 | **Detent has its own MCP server** at `detentui.com/mcp`, on the site's Worker: remote, stateless, no AI calls on our side. v1 tools: find, get, install, plan (Pro), check_key. Free for everyone; Pro pieces show with a one-line pitch, and a key on the connection opens plans. Code still installs through the shadcn CLI. Next: review, then add_system with the starter. Usage plan and limits in `MCP.md`. *(Replaces "use shadcn's MCP now, build ours with the starter", suggested earlier the same day.)* |
+| Dec 5 | **Cloudflare Workers Paid, $5 a month.** The Free plan's 100k requests a day was 63% used, and going over takes the whole site down until 00:00 UTC. Paid has no daily cap: 10M requests a month included, then $0.30 per million. A $10 spending limit blocks runaway usage, with email alerts at $1 and $5. Images and icons are served as static assets so they don't count. |
 
 ## 2. Who it's for
 
@@ -101,6 +108,8 @@ Last updated: 2026-12-04.
 ---
 
 ## Still open
+
+- **Free / Pro split of the starter** (proposed Dec 5, not yet approved): free = Home, Tickets, Crew, Runs, Rules, Usage plus the engine (world file, adapters, AI SDK approvals, keyless demo); Pro = Activity with undo, Live run, Review, more worlds, production adapters (Postgres, auth).
 
 On `/foundation` (see `src/site/foundation/data.ts`):
 - **Type scale:** which steps stay out of 87 sizes in use. Do the half sizes (12.5, 13.5…) go? How many display sizes? One scale or separate site and product scales? Apple-style or Geist-style names?
