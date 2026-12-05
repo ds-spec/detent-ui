@@ -44,6 +44,7 @@ import {
 import {
   H2 as H2_BASE,
   Leaf,
+  PILL as HOME_PILL,
   PILL_SOFT,
   SECTION,
   WRAP,
@@ -66,6 +67,7 @@ const HH = H2_BASE.replace("tracking-[-0.05em]", "tracking-[-0.032em]");
 
 /* Booking goes straight to the calendar: no form before it */
 const BOOK = "https://cal.com/deep-builds";
+const CALL = `${BOOK}/30min`;
 const LIMIT = "Two builds a month";
 /* The main action: the Button primitive's primary look, large. */
 const BTN_BLUE = buttonLook({ variant: "primary", size: "lg", trail: true });
@@ -180,10 +182,10 @@ function Hero() {
       </p>
       <div className="studio-fade relative mt-10 flex items-center gap-5">
         <a
-          href={BOOK}
+          href={CALL}
           target="_blank"
           rel="noopener noreferrer"
-          className="ring-focus group inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-[14px] text-black transition-transform duration-150 active:scale-[0.97]"
+          className={`${HOME_PILL} group bg-white text-black hover:bg-white/90`}
         >
           Book a 30-min call
           <ArrowRight
@@ -199,7 +201,7 @@ function Hero() {
         </a>
       </div>
       <p className="studio-fade relative mt-5 text-[12.5px] text-white/50">
-        {LIMIT} · Fixed price · 50% to start
+        <a href="#studio-pricing" className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-white">From $2,099</a> · Fixed price · 50% to start
       </p>
       <div className="studio-fade absolute inset-x-5 bottom-8 flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-2.5">
         <div className="flex -space-x-2">
@@ -332,7 +334,7 @@ function Work() {
       </div>
       <div className="mt-10 flex justify-center px-5">
         <a
-          href={BOOK}
+          href={CALL}
           target="_blank"
           rel="noopener noreferrer"
           {...BTN_BLUE}
@@ -456,7 +458,7 @@ function Ecosystem() {
             }}
           />
           <a
-            href={BOOK}
+            href={CALL}
             target="_blank"
             rel="noopener noreferrer"
             data-theme="dark"
@@ -547,7 +549,7 @@ function Services() {
         <div className="svc-iris relative overflow-hidden rounded-[12px] p-7">
           <p className="relative text-[18px] tracking-[-0.02em] text-[#111]">Not sure what to build first?</p>
           <p className="relative mt-2 max-w-[320px] text-[14px] leading-[1.55] text-[#111]/65">Book a 30-minute call. Send your current site and we bring notes on what would move it most.</p>
-          <a href={BOOK} target="_blank" rel="noopener noreferrer" {...buttonLook({ variant: 'primary', size: 'lg', trail: true, extra: 'group/b relative mt-6' })}>
+          <a href={CALL} target="_blank" rel="noopener noreferrer" {...buttonLook({ variant: 'primary', size: 'lg', trail: true, extra: 'group/b relative mt-6' })}>
             Book a call
             <ArrowRight size={13} className="transition-transform duration-200 group-hover/b:translate-x-0.5" />
           </a>
@@ -1194,7 +1196,7 @@ const WORK_STEPS: { when: string; title: string; link: string; facts: string[]; 
   { when: 'Launch', title: 'Ship it live, and keep every line of code', link: 'Book a call', facts: ['Live on your domain', 'Checked on every screen', 'A handoff call for your team'], tone: 'sand', comp: CompShip },
 ]
 function HowWeWork() {
-  const href = (l: string) => (l === 'See pricing' ? '#studio-pricing' : l === 'See the work' ? '#work' : BOOK)
+  const href = (l: string) => (l === 'See pricing' ? '#studio-pricing' : l === 'See the work' ? '#work' : CALL)
   return (
     <section className="py-20 text-ink sm:py-28">
       <style>{'.hw-light { --faint: color-mix(in oklch, var(--ink) 8%, transparent); --studio-hi: rgb(255 255 255 / .7) }'}</style>
@@ -1207,7 +1209,7 @@ function HowWeWork() {
           {WORK_STEPS.map((s) => {
             const Comp = s.comp
             const t = TONES[s.tone]
-            const ext = href(s.link) === BOOK
+            const ext = href(s.link) === CALL
             return (
               <div key={s.title} className="group grid items-center gap-10 py-14 first:pt-0 last:pb-0 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:gap-16">
                 <div>
@@ -1259,7 +1261,7 @@ function Float() {
       <div className="flex items-center gap-1 whitespace-nowrap rounded-full bg-[color-mix(in_oklch,var(--ink)_88%,transparent)] p-1 pl-4 text-[14px] text-surface shadow-[0_10px_30px_-10px_rgb(0_0_0/.4)] backdrop-blur">
         <span className="pr-2">Detent Studio</span>
         <a
-          href={BOOK}
+          href={CALL}
           target="_blank"
           rel="noopener noreferrer"
           className="ring-focus inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--surface)] px-4 text-ink transition-transform duration-150 active:scale-[0.97]"
@@ -1363,12 +1365,12 @@ function Pricing() {
               </ul>
               <div className="mt-auto pt-10">
                 <a
-                  href={BOOK}
+                  href={CALL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={
                     p.lit
-                      ? "ring-focus inline-flex h-[42px] items-center gap-1.5 rounded-full bg-white px-5 text-[14px] text-black transition-transform duration-150 active:scale-[0.97]"
+                      ? `${HOME_PILL} bg-white text-black hover:bg-white/90`
                       : PILL_SOFT
                   }
                 >
