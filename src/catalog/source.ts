@@ -221,8 +221,6 @@ export const FILES: Record<string, string[]> = {
 
 export type SourceFile = { name: string; lines: number; code: string; html: string; teaser?: boolean }
 
-export const TEASER = 18
-
 export const locked = (id: string) => process.env.DETENT_UNLOCK !== '1' && (isProComponent(id) || id.startsWith('template-') || !!FILES[id]?.[0]?.startsWith('../pro/'))
 
 export async function source(id: string): Promise<SourceFile[]> {
