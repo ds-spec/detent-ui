@@ -2,6 +2,7 @@ import 'server-only'
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { SITE } from '@/catalog/site'
 import { db } from './db'
+import { PROMO, promoLive } from '@/catalog/promo'
 
 const HOUR = 3_600_000
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -12,7 +13,7 @@ export const cleanEmail = (v: unknown) => {
   return email.length <= 254 && EMAIL.test(email) ? email : null
 }
 
-export const cleanSource = (v: unknown) => (typeof v === 'string' && /^(home|pro|component:[a-z0-9-]{1,48})$/.test(v) ? v : 'other')
+export const cleanSource = (v: unknown) => (typeof v === 'string' && /^(home|pro|wish|component:[a-z0-9-]{1,48})$/.test(v) ? v : 'other')
 
 const secret = () => {
   const s = process.env.BETTER_AUTH_SECRET
@@ -79,21 +80,32 @@ export async function resubscribe(email: string) {
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-export function welcomeSubscriber(email: string) {
+export function welcomeSubscriber(email: string, source = 'other') {
   const out = unsubscribeLink(email)
   const library = `${SITE}/components`
+  const pro = `${SITE}/pro`
   const subject = 'You’re in'
+  const sale = promoLive(PROMO) ? PROMO : null
+  const opener =
+    source === 'wish'
+      ? 'Thanks for telling us what to build next. That list decides what ships, and when your piece is live you’ll hear about it here first.'
+      : 'Thanks for signing up. When a new piece ships, you’ll hear about it here first.'
+  const proLine = sale
+    ? `If you need whole screens now, not one piece at a time: Pro has the agent dashboard, approvals, runs and full templates. ${sale.name ?? 'Sale'}: $${sale.price} instead of $99, one payment, until ${sale.until}.`
+    : 'If you need whole screens now, not one piece at a time: Pro has the agent dashboard, approvals, runs and full templates. $99, one payment.'
+  const ask = 'One question: what are you building? Just reply with a line. I read every one, and it shapes what we make next.'
   const text = [
     'Hey,',
     '',
-    'Thanks for signing up. Every Friday you’ll get one new free component from Detent: what it does, a short clip, and the one command to install it.',
+    opener,
     '',
-    'Black Friday is close too. On Nov 24 you’ll hear about the deal before anyone else.',
-    '',
-    'While you wait, the free ones are all live on the site:',
+    'Until then, the free pieces are all live on the site, one command to install each:',
     `Browse components: ${library}`,
     '',
-    'Reply to this email any time. I read every one.',
+    proLine,
+    `See Pro: ${pro}`,
+    '',
+    ask,
     '',
     '— Deep from Detent',
     '',
@@ -106,15 +118,15 @@ export function welcomeSubscriber(email: string) {
 
   const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${esc(subject)}</title></head>
 <body style="margin:0;padding:0;background:#ffffff;-webkit-font-smoothing:antialiased">
-<div style="display:none;max-height:0;overflow:hidden">One new component, every Friday.</div>
+<div style="display:none;max-height:0;overflow:hidden">${source === 'wish' ? 'Your wish is on the list.' : 'New pieces, first.'}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff"><tr><td align="center" style="padding:44px 20px 36px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px"><tr><td style="font-family:${font}">
 <p style="${p}">Hey,</p>
-<p style="${p}">Thanks for signing up. Every Friday you’ll get one new free component from Detent: what it does, a short clip, and the one command to install it.</p>
-<p style="${p}">Black Friday is close too. On <strong style="font-weight:600">Nov 24</strong> you’ll hear about the deal before anyone else.</p>
-<p style="${p}">While you wait, the free ones are all live on the site:</p>
+<p style="${p}">${esc(opener)}</p>
+<p style="${p}">Until then, the free pieces are all live on the site, one command to install each:</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:2px 0 20px"><tr><td style="border-radius:9px;background:#1c1b19"><a href="${library}" style="display:inline-block;padding:11px 18px;font-family:${font};font-size:14px;font-weight:500;color:#ffffff;text-decoration:none;border-radius:9px">Browse components →</a></td></tr></table>
-<p style="margin:0 0 16px;font-size:15px;line-height:24px;color:#77756f">Reply to this email any time. I read every one.</p>
+<p style="${p}">${esc(proLine)} <a href="${pro}" style="color:#1c1b19;text-decoration:underline">See Pro</a>.</p>
+<p style="${p}">${esc(ask)}</p>
 <p style="margin:0;font-size:15px;line-height:24px;color:#1c1b19">— Deep from Detent</p>
 <div style="height:1px;background:#eeede9;margin:36px 0 14px"></div>
 <p style="margin:0;font-size:12px;line-height:18px;color:#9a9893">You signed up at <a href="${SITE}" style="color:#9a9893;text-decoration:none">detentui.com</a>. <a href="${esc(out)}" style="color:#9a9893;text-decoration:underline">Unsubscribe in one click.</a></p>
