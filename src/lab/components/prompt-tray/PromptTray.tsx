@@ -956,7 +956,8 @@ export function PromptTray({
 /* ─── styles · scoped to .pt-root; light and dark follow the page's color-scheme ─── */
 const CSS = `
 .pt-root{
-  --pt-accent:var(--accent,light-dark(#3d6dff,#5b8cff));
+  /* Detent blue, pinned: shadcn projects use --accent for a grey surface, not a colour to point with */
+  --pt-accent:light-dark(#3d6dff,#5b8cff);
   --pt-tray:light-dark(#f5f5f5,#111111); --pt-tray-edge:light-dark(rgb(0 0 0/.05),rgb(255 255 255/.06));
   --pt-sheet:light-dark(#ffffff,#191919); --pt-raised:light-dark(#ffffff,#222222);
   --pt-edge:light-dark(rgb(0 0 0/.08),rgb(0 0 0/.6)); --pt-edge-2:light-dark(rgb(0 0 0/.16),rgb(255 255 255/.16)); --pt-rule:light-dark(rgb(0 0 0/.06),rgb(255 255 255/.07));
@@ -974,6 +975,8 @@ const CSS = `
   font-size:13px; line-height:1.45; font-weight:400; font-feature-settings:"calt","case","ss03","cv11"; -webkit-font-smoothing:antialiased; color:var(--pt-ink-1);
 }
 .pt-root:not(.pt-pop){position:relative;width:100%;container-type:inline-size}
+/* light and dark follow the page's color-scheme; shadcn's .dark class counts too */
+:where(.dark) .pt-root{color-scheme:dark}
 :where(.pt-root) *{box-sizing:border-box}
 /* resets carry no weight (:where), so every component rule below wins over them */
 :where(.pt-root) :where(button,input,textarea){font:inherit;color:inherit;background:none;border:0;margin:0;padding:0;outline:none}
