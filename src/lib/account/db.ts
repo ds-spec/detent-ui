@@ -26,6 +26,7 @@ const SCHEMA = [
   `create table if not exists pulse_ask (email text primary key, at integer not null)`,
   `create table if not exists subscriber (email text primary key, source text, created_at integer not null, unsubscribed_at integer, country text)`,
   `create table if not exists broadcast_sent (slug text not null, email text not null, at integer not null, primary key (slug, email))`,
+  `create table if not exists gift (code text primary key, email text not null unique, piece text not null, installs integer not null default 0, created_at integer not null)`,
 ]
 
 let ready: Promise<Client> | undefined

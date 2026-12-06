@@ -22,6 +22,7 @@ const UI = [0.2, 0, 0, 1] as const
 const SEEN = 'detent:wish'
 const TIME = 'detent:wish-time'
 const WAIT = 45
+const GIFT = 'Run waterfall'
 
 const KINDS: { id: string; name: string }[] = [
   { id: 'components', name: 'Components' },
@@ -74,6 +75,7 @@ function Ask({ quiet }: { quiet: boolean }) {
   const gone = useRef(done())
   const [email, setEmail] = useState('')
   const [joined, setJoined] = useState<'idle' | 'in' | 'wrong'>('idle')
+  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())
 
   /* Count only the seconds the tab is visible, and keep counting across pages of the same visit */
   useEffect(() => {
@@ -189,7 +191,7 @@ function Ask({ quiet }: { quiet: boolean }) {
             </button>
           )}
 
-          <div className="relative h-[338px]">
+          <div className="relative h-[356px]">
             <AnimatePresence initial={false} mode="wait">
               {step === 'sent' ? (
                 <motion.div key="sent" {...fade} role="status" className="flex h-full flex-col items-center justify-center px-4 text-center">
@@ -199,7 +201,7 @@ function Ask({ quiet }: { quiet: boolean }) {
                   <p id="wish-title" className="mt-3 text-[15px] font-medium leading-5 tracking-[-0.01em] text-ink">
                     Thanks, that helps.
                   </p>
-                  <p className="mt-1 text-[13px] leading-[18px] text-ink-3">{joined === 'in' ? 'We’ll email you when new pieces launch.' : 'Your wish is on the list.'}</p>
+                  <p className="mt-1 text-[13px] leading-[18px] text-ink-3">{joined === 'in' ? `${GIFT} is on its way to your inbox.` : 'Your wish is on the list.'}</p>
                 </motion.div>
               ) : (
                 <motion.div key={step} {...fade} className="flex h-full flex-col">
@@ -271,13 +273,35 @@ function Ask({ quiet }: { quiet: boolean }) {
                         )}
                       </div>
                       <div className="mt-2.5 border-t border-[var(--line)] pt-2.5">
-                        <label htmlFor="wish-email-inline" className="block text-[13px] font-medium leading-[18px] text-ink">
-                          Get it first
-                        </label>
-                        <p id="wish-email-note" className={`mt-0.5 text-[12px] leading-4 ${joined === 'wrong' ? 'text-[color-mix(in_oklch,var(--danger)_80%,var(--ink))]' : 'text-ink-3'}`}>
-                          {joined === 'wrong' ? 'Check that email.' : 'New pieces in your inbox before anyone else.'}
-                        </p>
-                        <div className={`mt-2 flex h-9 items-center rounded-[8px] bg-surface px-2.5 transition-[box-shadow] duration-150 ${joined === 'wrong' ? 'shadow-field-error' : 'shadow-[inset_0_0_0_1px_var(--line-strong)] focus-within:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--accent)_70%,transparent),0_0_0_3px_color-mix(in_oklch,var(--accent)_14%,transparent)]'}`}>
+                        <div className="flex items-center gap-2.5 rounded-[8px] bg-surface p-1.5 pr-2.5 shadow-[inset_0_0_0_1px_var(--line)]">
+                          <span aria-hidden className="relative h-10 w-14 shrink-0 overflow-hidden rounded-[6px] bg-[color-mix(in_oklch,var(--ink)_4%,transparent)]">
+                            {[
+                              [6, 22],
+                              [14, 14],
+                              [20, 24],
+                              [34, 12],
+                            ].map(([x, w], i) => (
+                              <motion.span
+                                key={i}
+                                initial={reduce ? false : { scaleX: 0 }}
+                                animate={{ scaleX: 1 }}
+                                transition={{ delay: reduce ? 0 : 0.15 + i * 0.09, duration: reduce ? 0 : 0.35, ease: UI }}
+                                style={{ left: x, width: w, top: 7 + i * 7 }}
+                                className={`absolute h-[4px] origin-left rounded-[2px] ${i === 2 ? 'bg-accent' : 'bg-[color-mix(in_oklch,var(--ink)_28%,transparent)]'}`}
+                              />
+                            ))}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="flex items-center gap-1.5 text-[13px] font-medium leading-[18px] text-ink">
+                              {GIFT}
+                              <span className="rounded-[4px] px-1 text-[10px] font-medium leading-[15px] text-ink-3 shadow-[inset_0_0_0_1px_var(--line)]">Pro</span>
+                            </p>
+                            <p id="wish-email-note" className={`mt-0.5 text-[12px] leading-4 ${joined === 'wrong' ? 'text-[color-mix(in_oklch,var(--danger)_80%,var(--ink))]' : 'text-ink-3'}`}>
+                              {joined === 'wrong' ? 'Check that email.' : 'Free. We’ll email it to you.'}
+                            </p>
+                          </div>
+                        </div>
+                        <div className={`mt-2 flex h-9 items-center gap-1 rounded-[8px] bg-surface pl-2.5 pr-1 transition-[box-shadow] duration-150 ${joined === 'wrong' ? 'shadow-field-error' : 'shadow-[inset_0_0_0_1px_var(--line-strong)] focus-within:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--accent)_70%,transparent),0_0_0_3px_color-mix(in_oklch,var(--accent)_14%,transparent)]'}`}>
                           <input
                             id="wish-email-inline"
                             type="email"
@@ -292,10 +316,19 @@ function Ask({ quiet }: { quiet: boolean }) {
                             }}
                             onKeyDown={(e) => e.key === 'Enter' && send()}
                             placeholder="you@company.com"
+                            aria-label="Email for your free Pro piece"
                             aria-invalid={joined === 'wrong'}
                             aria-describedby="wish-email-note"
                             className="min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-ink-3 sm:text-[13px]"
                           />
+                          <button
+                            type="button"
+                            disabled={!valid}
+                            onClick={send}
+                            className="ring-focus h-7 shrink-0 rounded-[6px] bg-[color-mix(in_oklch,var(--ink)_7%,transparent)] px-2.5 text-[12px] font-medium text-ink transition-[background-color,color] duration-150 hover:bg-[color-mix(in_oklch,var(--ink)_11%,transparent)] disabled:bg-transparent disabled:text-ink-3"
+                          >
+                            Get it
+                          </button>
                         </div>
                       </div>
                     </div>
