@@ -3,8 +3,15 @@
   "name": "io.github.ds-spec/detent",
   "title": "Detent",
   "description": "Find, read and install Detent React components and AI product screens from your coding agent.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://detentui.com",
+  "icons": [
+    {
+      "src": "https://detentui.com/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/ds-spec/detent-ui",
     "source": "github"
