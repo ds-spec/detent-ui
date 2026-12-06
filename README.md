@@ -18,6 +18,7 @@
   <img src="https://img.shields.io/badge/Tailwind_CSS-v4-black" alt="Tailwind CSS v4" />
   <img src="https://img.shields.io/badge/TypeScript-black" alt="TypeScript" />
   <a href="https://github.com/ds-spec/detent-ui/stargazers"><img src="https://img.shields.io/github/stars/ds-spec/detent-ui?style=flat&color=black" alt="GitHub stars" /></a>
+  <a href="https://mcptry.com/servers/io.github.ds-spec/detent"><img src="https://mcptry.com/badge/io.github.ds-spec/detent" alt="mcptry" /></a>
 </p>
 
 <p align="center">
