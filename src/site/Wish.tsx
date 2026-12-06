@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import type { FormEvent } from 'react'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Check, Close, Plus } from '@/lab/icons'
@@ -73,24 +72,8 @@ function Ask({ quiet }: { quiet: boolean }) {
   const [noteOpen, setNoteOpen] = useState(false)
   const [note, setNote] = useState('')
   const gone = useRef(done())
-  const wishId = useRef<string | null>(null)
   const [email, setEmail] = useState('')
-  const [joined, setJoined] = useState<'idle' | 'sending' | 'in' | 'wrong'>('idle')
-
-  const join = (e: FormEvent) => {
-    e.preventDefault()
-    const value = email.trim()
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return setJoined('wrong')
-    setJoined('sending')
-    void fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: value, source: 'wish' }) })
-      .then((r) => {
-        if (!r.ok) throw new Error()
-        setJoined('in')
-        if (wishId.current) void fetch('/api/request', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: wishId.current, email: value }) }).catch(() => {})
-        window.setTimeout(() => setShown(false), 2600)
-      })
-      .catch(() => setJoined('wrong'))
-  }
+  const [joined, setJoined] = useState<'idle' | 'in' | 'wrong'>('idle')
 
   /* Count only the seconds the tab is visible, and keep counting across pages of the same visit */
   useEffect(() => {
@@ -134,18 +117,12 @@ function Ask({ quiet }: { quiet: boolean }) {
     const text = [`Wish: ${kindNames.join(', ')}`, topicNames.length ? `for ${topicNames.join(', ')}` : '', note.trim()].filter(Boolean).join(' · ').slice(0, 200)
     const picks = ['wish', ...kinds, ...topics].slice(0, 6).join(',')
     void fetch('/api/request', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, picks, ...(given ? { email: given } : {}) }) })
-      .then((r) => r.json())
-      .then((d: { id?: string }) => {
-        if (d.id) wishId.current = d.id
-      })
       .catch(() => {})
     gone.current = true
     remember('sent')
+    if (given) setJoined('in')
     setStep('sent')
-    if (given) {
-      setJoined('in')
-      window.setTimeout(() => setShown(false), 3200)
-    }
+    window.setTimeout(() => setShown(false), 3200)
   }
 
   /* The card never changes size: both steps and the thank-you share one fixed body height, and only the content fades */
@@ -212,59 +189,17 @@ function Ask({ quiet }: { quiet: boolean }) {
             </button>
           )}
 
-          <div className="relative h-[310px]">
+          <div className="relative h-[338px]">
             <AnimatePresence initial={false} mode="wait">
               {step === 'sent' ? (
-                <motion.div key="sent" {...fade} role="status" className="flex h-full flex-col px-1.5 pt-1">
-                  <div className="flex items-center gap-2.5">
-                    <motion.span initial={reduce ? false : { scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: 'spring', bounce: 0.4, duration: 0.5 }} className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-white">
-                      <Check size={13} strokeWidth={2.8} />
-                    </motion.span>
-                    <p id="wish-title" className="text-[14px] font-medium leading-5 text-ink">
-                      Thanks, that helps.
-                    </p>
-                  </div>
-                  {joined === 'in' ? (
-                    <div className="flex flex-1 flex-col items-center justify-center text-center">
-                      <p className="text-[15px] text-ink">You’re in.</p>
-                      <p className="mt-1 text-[13px] text-ink-3">We’ll email you when it ships.</p>
-                    </div>
-                  ) : (
-                    <form onSubmit={join} noValidate className="mt-4 flex flex-1 flex-col">
-                      <p className="text-[15px] leading-[21px] tracking-[-0.01em] text-ink">Get the new pieces first.</p>
-                      <p className="mt-1 text-[13px] leading-[18px] text-ink-3">New components and launch deals by email, before anyone else. Unsubscribe in one click.</p>
-                      <label htmlFor="wish-email" className="sr-only">
-                        Email
-                      </label>
-                      <div className={`mt-3 flex h-11 items-center gap-1 rounded-[12px] bg-surface pl-3 pr-1 transition-[box-shadow] duration-150 ${joined === 'wrong' ? 'shadow-field-error' : 'shadow-[inset_0_0_0_1px_var(--line-strong)] focus-within:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--accent)_70%,transparent),0_0_0_3px_color-mix(in_oklch,var(--accent)_14%,transparent)]'}`}>
-                        <input
-                          id="wish-email"
-                          type="email"
-                          inputMode="email"
-                          autoComplete="email"
-                          autoCapitalize="none"
-                          spellCheck={false}
-                          value={email}
-                          onChange={(e) => {
-                            setEmail(e.target.value)
-                            if (joined === 'wrong') setJoined('idle')
-                          }}
-                          placeholder="you@company.com"
-                          aria-invalid={joined === 'wrong'}
-                          className="min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-ink-3 sm:text-[14px]"
-                        />
-                        <button type="submit" disabled={joined === 'sending'} className="ring-focus h-9 shrink-0 rounded-[8px] bg-ink px-3.5 text-[13px] font-medium text-surface transition-[opacity,transform] duration-150 active:scale-[0.97] disabled:opacity-60">
-                          {joined === 'sending' ? 'Joining…' : 'Join'}
-                        </button>
-                      </div>
-                      <div className="mt-auto flex items-center justify-between">
-                        <p className={`text-[12px] ${joined === 'wrong' ? 'text-[color-mix(in_oklch,var(--danger)_80%,var(--ink))]' : 'text-transparent'}`}>{joined === 'wrong' ? 'Check that email.' : '.'}</p>
-                        <button type="button" onClick={() => setShown(false)} className="ring-focus h-8 rounded-full px-2.5 text-[13px] text-ink-3 transition-colors hover:text-ink">
-                          No thanks
-                        </button>
-                      </div>
-                    </form>
-                  )}
+                <motion.div key="sent" {...fade} role="status" className="flex h-full flex-col items-center justify-center px-4 text-center">
+                  <motion.span initial={reduce ? false : { scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: 'spring', bounce: 0.4, duration: 0.5 }} className="flex size-9 items-center justify-center rounded-full bg-accent text-white">
+                    <Check size={15} strokeWidth={2.8} />
+                  </motion.span>
+                  <p id="wish-title" className="mt-3 text-[15px] font-medium leading-5 tracking-[-0.01em] text-ink">
+                    Thanks, that helps.
+                  </p>
+                  <p className="mt-1 text-[13px] leading-[18px] text-ink-3">{joined === 'in' ? 'We’ll email you when new pieces launch.' : 'Your wish is on the list.'}</p>
                 </motion.div>
               ) : (
                 <motion.div key={step} {...fade} className="flex h-full flex-col">
@@ -335,32 +270,34 @@ function Ask({ quiet }: { quiet: boolean }) {
                           </button>
                         )}
                       </div>
-                      <label htmlFor="wish-email-inline" className="sr-only">
-                        Email me when it ships
-                      </label>
-                      <div className={`mt-2 flex h-9 items-center rounded-[8px] bg-surface px-2.5 transition-[box-shadow] duration-150 ${joined === 'wrong' ? 'shadow-field-error' : 'shadow-[inset_0_0_0_1px_var(--line)] focus-within:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--accent)_70%,transparent),0_0_0_3px_color-mix(in_oklch,var(--accent)_14%,transparent)]'}`}>
-                        <input
-                          id="wish-email-inline"
-                          type="email"
-                          inputMode="email"
-                          autoComplete="email"
-                          autoCapitalize="none"
-                          spellCheck={false}
-                          value={email}
-                          onChange={(e) => {
-                            setEmail(e.target.value)
-                            if (joined === 'wrong') setJoined('idle')
-                          }}
-                          onKeyDown={(e) => e.key === 'Enter' && send()}
-                          placeholder="Email me when it ships"
-                          aria-invalid={joined === 'wrong'}
-                          aria-describedby="wish-email-note"
-                          className="min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-ink-3 sm:text-[13px]"
-                        />
+                      <div className="mt-2.5 border-t border-[var(--line)] pt-2.5">
+                        <label htmlFor="wish-email-inline" className="block text-[13px] font-medium leading-[18px] text-ink">
+                          Get it first
+                        </label>
+                        <p id="wish-email-note" className={`mt-0.5 text-[12px] leading-4 ${joined === 'wrong' ? 'text-[color-mix(in_oklch,var(--danger)_80%,var(--ink))]' : 'text-ink-3'}`}>
+                          {joined === 'wrong' ? 'Check that email.' : 'New pieces in your inbox before anyone else.'}
+                        </p>
+                        <div className={`mt-2 flex h-9 items-center rounded-[8px] bg-surface px-2.5 transition-[box-shadow] duration-150 ${joined === 'wrong' ? 'shadow-field-error' : 'shadow-[inset_0_0_0_1px_var(--line-strong)] focus-within:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--accent)_70%,transparent),0_0_0_3px_color-mix(in_oklch,var(--accent)_14%,transparent)]'}`}>
+                          <input
+                            id="wish-email-inline"
+                            type="email"
+                            inputMode="email"
+                            autoComplete="email"
+                            autoCapitalize="none"
+                            spellCheck={false}
+                            value={email}
+                            onChange={(e) => {
+                              setEmail(e.target.value)
+                              if (joined === 'wrong') setJoined('idle')
+                            }}
+                            onKeyDown={(e) => e.key === 'Enter' && send()}
+                            placeholder="you@company.com"
+                            aria-invalid={joined === 'wrong'}
+                            aria-describedby="wish-email-note"
+                            className="min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none placeholder:text-ink-3 sm:text-[13px]"
+                          />
+                        </div>
                       </div>
-                      <p id="wish-email-note" className={`mt-1.5 text-[12px] leading-4 ${joined === 'wrong' ? 'text-[color-mix(in_oklch,var(--danger)_80%,var(--ink))]' : 'text-ink-3'}`}>
-                        {joined === 'wrong' ? 'Check that email.' : 'Plus new drops and deals. Unsubscribe anytime.'}
-                      </p>
                     </div>
                   )}
 
