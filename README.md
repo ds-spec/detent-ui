@@ -172,6 +172,14 @@ Whole page sections, built from the components and wired up.
 
 Detent is set up so Cursor, Claude Code, Codex, Copilot and other agents install the right piece with the right props instead of guessing.
 
+- **MCP server:** a remote MCP server at `https://detentui.com/mcp` (Streamable HTTP, no key needed). Your agent can `find` pieces for what you're building, `get` one's props, placement and example, and `install` it with the exact shadcn command. Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ds-spec/detent) as `io.github.ds-spec/detent`. The source is in [`src/app/mcp`](src/app/mcp/route.ts) and [`src/lib/mcp`](src/lib/mcp/tools.ts).
+
+  ```bash
+  claude mcp add --transport http detent https://detentui.com/mcp
+  ```
+
+  In Cursor or any other client, add `{ "mcpServers": { "detent": { "url": "https://detentui.com/mcp" } } }` to your `mcp.json`.
+
 - **llms.txt:** point your agent at [`detentui.com/llms.txt`](https://detentui.com/llms.txt). It lists every component with the command that installs it. Add `.md` to any page address for a markdown version.
 - **Context7:** indexed at [context7.com/ds-spec/detent-ui](https://context7.com/ds-spec/detent-ui) for agents that use it for docs.
 
