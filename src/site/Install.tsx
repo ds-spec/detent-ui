@@ -137,7 +137,6 @@ export function CopyPrompt({ id, prompt, locked = false }: { id: string; prompt:
           <a href="/pro" data-cta="copy-prompt-more" {...buttonLook({ variant: 'secondary' })}>
             What’s in Pro
           </a>
-          {/* the email step (BuyGate) opens over the page on this click, so this card steps aside for it */}
           <a href={plan.href} data-cta="copy-prompt-card" data-autofocus onClick={() => setAsking(false)} {...buttonLook({ variant: 'primary' })}>
             Get Pro · <PriceNow value={plan.price} /> once
           </a>
