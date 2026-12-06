@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ds-spec/detent",
+  "title": "Detent",
+  "description": "Find, read and install Detent React components and AI product screens from your coding agent.",
+  "version": "1.0.0",
+  "websiteUrl": "https://detentui.com",
+  "repository": {
+    "url": "https://github.com/ds-spec/detent-ui",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://detentui.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. Bearer dtnt_… Detent Pro key, made on detentui.com/account. Only the plan tool needs it.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
