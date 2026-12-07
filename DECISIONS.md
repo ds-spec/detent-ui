@@ -83,6 +83,7 @@ Last updated: 2026-12-05.
 | Nov 3 | **Pro access uses Detent's own `dtnt_` API keys**, made on /account. Not Dodo licence keys. |
 | Nov 3 | **Team plan with seats: eventually, not now.** Build it on the same tables (Better Auth organization plugin). |
 | Nov | **Pro is $99.** India pays $99 like everyone else; no India price. Black Friday was $69 until Dec 1. `/pricing` redirects to `/pro`. |
+| Dec 7 | **India pays $99 with GST inside.** Visitors in India (`cf-ipcountry`) go to the India product (`INDIA_PRODUCT`), which is tax inclusive in Dodo: $99 total, ~$83.90 to us before fees. Everyone else keeps $99 + local tax. India was 0 of 8 at Dodo when GST was added at the last step. Check after 14 days. |
 
 ## 6. Studio (work with us)
 

@@ -84,11 +84,15 @@ export const CHECKOUT = {
   all: comeBack(process.env.NEXT_PUBLIC_CHECKOUT_ALL ?? '#checkout'),
 }
 
+/* Same $99 as everyone, but this product is tax inclusive in Dodo, so a buyer in India sees $99 total
+   instead of $99 + 18% GST added at the last step (India was 0 of 8 at Dodo before, Dec 7). */
+const INDIA_CHECKOUT = comeBack(`https://checkout.dodopayments.com/buy/${INDIA_PRODUCT}?quantity=1`)
+
 /** `meta` lands on the Dodo payment as metadata (Dodo reads every `metadata_*` query param). */
 /* A guest gives their email before checkout (BuyGate), so it's locked here like a signed-in buyer's: the
    payment lands on the address they'll sign in with. */
 export function checkoutFor(plan: keyof typeof CHECKOUT, account: { id: string; email: string } | null, meta: Record<string, string> = {}, guestEmail?: string) {
-  const link = CHECKOUT[plan]
+  const link = plan === 'pro' && meta.country === 'IN' ? INDIA_CHECKOUT : CHECKOUT[plan]
   if (!/^https?:\/\//.test(link)) return null
   const url = new URL(link)
   for (const [key, value] of Object.entries(meta)) url.searchParams.set(`metadata_${key}`, value)
