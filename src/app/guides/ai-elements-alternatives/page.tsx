@@ -340,7 +340,11 @@ export default function GuideAiElementsAlternatives() {
               </p>
               <p className={P}>
                 <Lead>Mixing is fine.</Lead> The copy-in libraries all install with the shadcn CLI and share your theme, so a shadcn/ui chat with a Detent diff review and an ElevenLabs orb is a normal
-                setup.
+                setup. If the diff is the part you are choosing, the{' '}
+                <Link href="/guides/react-diff-viewer" className={A}>
+                  React diff viewer comparison
+                </Link>{' '}
+                puts seven libraries side by side.
               </p>
             </Section>
 

@@ -1,0 +1,72 @@
+import type { ReactNode } from 'react'
+export type F = { old: string; new: string; patch: string; hunks: string[] }
+export type Lib = (f: F) => Promise<() => ReactNode>
+
+/* Each entry loads its library first (not timed), then returns a render function (timed, including any diff work it does). */
+export const LIBS: Record<string, Lib> = {
+  original: async (f) => {
+    const m: any = await import('react-diff-viewer')
+    const V = m.default?.default ?? m.default
+    return () => <V oldValue={f.old} newValue={f.new} splitView />
+  },
+  continued: async (f) => {
+    const { default: V } = await import('react-diff-viewer-continued')
+    return () => <V oldValue={f.old} newValue={f.new} splitView />
+  },
+  'react-diff-view': async (f) => {
+    const { parseDiff, Diff, Hunk } = await import('react-diff-view')
+    await import('react-diff-view/style/index.css')
+    return () => {
+      const [file] = parseDiff(f.patch)
+      return (
+        <Diff viewType="split" diffType={file.type} hunks={file.hunks}>
+          {(hunks) => hunks.map((h) => <Hunk key={h.content} hunk={h} />)}
+        </Diff>
+      )
+    }
+  },
+  'git-diff-view': async (f) => {
+    const { DiffView, DiffModeEnum } = await import('@git-diff-view/react')
+    const { generateDiffFile } = await import('@git-diff-view/file')
+    await import('@git-diff-view/react/styles/diff-view-pure.css')
+    return () => {
+      const file = generateDiffFile('lib.dom.d.ts', f.old, 'lib.dom.d.ts', f.new, 'typescript', 'typescript')
+      file.initTheme('light')
+      file.init()
+      file.buildSplitDiffLines()
+      return <DiffView diffFile={file} diffViewMode={DiffModeEnum.Split} diffViewHighlight />
+    }
+  },
+  pierre: async (f) => {
+    const { FileDiff } = await import('@pierre/diffs/react')
+    const { parseDiffFromFile } = await import('@pierre/diffs')
+    return () => {
+      const fileDiff = parseDiffFromFile({ name: 'lib.dom.d.ts', contents: f.old }, { name: 'lib.dom.d.ts', contents: f.new })
+      return <FileDiff fileDiff={fileDiff} options={{ diffStyle: 'split' }} />
+    }
+  },
+  monaco: async (f) => {
+    const monaco = await import('monaco-editor')
+    ;(self as any).MonacoEnvironment = { getWorker: (_: string, label: string) =>
+      label === 'typescript' || label === 'javascript'
+        ? new Worker(new URL('../node_modules/monaco-editor/esm/vs/language/typescript/ts.worker.js', import.meta.url), { type: 'module' })
+        : new Worker(new URL('../node_modules/monaco-editor/esm/vs/editor/editor.worker.js', import.meta.url), { type: 'module' }) }
+    const { DiffEditor, loader } = await import('@monaco-editor/react')
+    loader.config({ monaco })
+    await loader.init()
+    return () => <DiffEditor height="880px" language="typescript" original={f.old} modified={f.new} />
+  },
+  codemirror: async (f) => {
+    const { default: Merge } = await import('react-codemirror-merge')
+    const { javascript } = await import('@codemirror/lang-javascript')
+    const { EditorView } = await import('@codemirror/view')
+    const { EditorState } = await import('@codemirror/state')
+    const ext = [javascript({ typescript: true })]
+    return () => (
+      <Merge orientation="a-b">
+        <Merge.Original value={f.old} extensions={ext} />
+        <Merge.Modified value={f.new} extensions={[...ext, EditorView.editable.of(false), EditorState.readOnly.of(true)]} />
+      </Merge>
+    )
+  },
+}

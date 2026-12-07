@@ -13,10 +13,27 @@ export type Guide = {
   topic: string
   minutes: number
   /** which drawn product moment the card shows (see app/guides/Art.tsx) */
-  art: 'approvals' | 'comparison' | 'migrate' | 'alternatives'
+  art: 'approvals' | 'comparison' | 'migrate' | 'alternatives' | 'diffs'
+  /** component pages that link here, with the question the guide answers for them */
+  pieces?: string[]
+  ask?: string
 }
 
 export const GUIDES: Guide[] = [
+  {
+    path: '/guides/react-diff-viewer',
+    title: 'React Diff Viewer: 7 Libraries Compared for React 19 (2026)',
+    short: 'React diff viewers',
+    line: 'Seven ways to show a diff in React, which still install on React 19, and how to review a change an AI wrote.',
+    description: 'react-diff-viewer is unmaintained. Seven React diff viewers compared: input format, React 19 support, licence, and which to use for AI code review.',
+    date: 'Dec 7, 2026',
+    iso: '2026-12-07',
+    topic: 'Comparisons',
+    minutes: 8,
+    art: 'diffs',
+    pieces: ['diff'],
+    ask: 'Comparing it with other diff viewers?',
+  },
   {
     path: '/guides/ai-elements-alternatives',
     title: 'AI Elements Alternatives (2026): 6 AI Chat UI Libraries Compared',

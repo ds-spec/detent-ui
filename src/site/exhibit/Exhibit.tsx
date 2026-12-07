@@ -27,6 +27,7 @@ import { useSite } from '../Providers'
 import { BenchProvider } from '../bench/state'
 import { ProTag } from '../blocks/ProTag'
 import { Beside } from './Beside'
+import { GuideFor } from './GuideFor'
 import { Examples, Lede } from './Docs'
 import { MoreLike } from '../library/Library'
 import { Rail } from './Rail'
@@ -341,6 +342,8 @@ function Shown({ at, children }: { at: string; children: ReactNode }) {
           </dl>
         </section>
       )}
+
+      <GuideFor id={e.id} />
 
       {BESIDE[e.id] && <Beside key={`beside-${e.id}`} id={BESIDE[e.id]} />}
 

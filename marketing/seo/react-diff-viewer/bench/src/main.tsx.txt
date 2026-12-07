@@ -1,0 +1,57 @@
+import { createRoot } from 'react-dom/client'
+import { LIBS } from './libs'
+
+const q = new URLSearchParams(location.search)
+const lib = q.get('lib')!, n = q.get('n') ?? '500'
+const out: any = { lib, n, errors: [] as string[] }
+addEventListener('error', (e) => out.errors.push(String(e.message)))
+addEventListener('unhandledrejection', (e) => out.errors.push(String(e.reason)))
+
+/* Every element, including inside open shadow roots (Pierre renders into one). */
+function walk(root: Document | ShadowRoot, seen: (r: ShadowRoot) => void): { els: number; text: string } {
+  let els = 0, text = ''
+  root.querySelectorAll('*').forEach((el) => {
+    els++
+    if (el.shadowRoot) { seen(el.shadowRoot); const r = walk(el.shadowRoot, seen); els += r.els; text += r.text }
+  })
+  text += (root instanceof Document ? root.body.textContent : root.textContent) ?? ''
+  return { els, text }
+}
+
+async function run() {
+  const f = await (await fetch(`/f${n}.json`)).json()
+  const make = await LIBS[lib](f)
+  await new Promise((r) => setTimeout(r, 300))
+  const longs: { start: number; dur: number }[] = []
+  // long animation frames include style, layout and paint, not just script
+  new PerformanceObserver((l) => l.getEntries().forEach((e) => longs.push({ start: e.startTime, dur: e.duration }))).observe({ type: 'long-animation-frame', buffered: true })
+  let last = 0
+  const mo = () => new MutationObserver(() => (last = performance.now()))
+  const watched = new Set<ShadowRoot>()
+  const watch = (r: ShadowRoot) => { if (!watched.has(r)) { watched.add(r); mo().observe(r, { subtree: true, childList: true, characterData: true, attributes: true }) } }
+  mo().observe(document.getElementById('root')!, { subtree: true, childList: true, characterData: true, attributes: true })
+  const attach = Element.prototype.attachShadow
+  Element.prototype.attachShadow = function (init) { const r = attach.call(this, init); watch(r); return r }
+  const t0 = performance.now()
+  last = t0
+  createRoot(document.getElementById('root')!).render(make())
+  // settled: no DOM change for 1.5 s (checked every 100 ms, also picking up shadow roots as they appear)
+  while (true) {
+    await new Promise((r) => setTimeout(r, 100))
+    if (performance.now() - last > 1500) break
+    if (performance.now() - t0 > 60000) { out.errors.push('timeout'); break }
+  }
+  const { els, text } = walk(document, watch)
+  const after = longs.filter((l) => l.start + l.dur >= t0)
+  Object.assign(out, {
+    readyMs: Math.round(Math.max(last, ...after.map((l) => l.start + l.dur)) - t0),
+    lastMutationMs: Math.round(last - t0),
+    longestBlockMs: Math.round(Math.max(0, ...after.map((l) => l.dur))),
+    blockedTotalMs: Math.round(after.reduce((s, l) => s + l.dur, 0)),
+    elements: els,
+    shown: text.replace(/\u00a0/g, ' ').includes('| null;'),
+  })
+  ;(window as any).__result = out
+  document.title = 'done'
+}
+run().catch((e) => { out.errors.push(String(e)); (window as any).__result = out; document.title = 'done' })

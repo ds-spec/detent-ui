@@ -173,9 +173,57 @@ export function AlternativesArt() {
   )
 }
 
-export const ART: Record<'approvals' | 'comparison' | 'migrate' | 'alternatives', (p: { tall?: boolean }) => React.JSX.Element> = {
+/* The React diff viewers, by what they take and whether they install on React 19 (npm, checked Dec 7, 2026).
+   The one that doesn't is the one people search for, so its row carries the amber of something that needs you. */
+export const DIFFS: { name: string; input: string; ok: boolean; extra?: boolean }[] = [
+  { name: 'react-diff-viewer', input: 'Strings', ok: false },
+  { name: 'react-diff-viewer-continued', input: 'Strings', ok: true },
+  { name: 'react-diff-view', input: 'Git patch', ok: true },
+  { name: '@git-diff-view/react', input: 'Files or patch', ok: true },
+  { name: '@pierre/diffs', input: 'Files or patch', ok: true },
+  { name: 'Monaco DiffEditor', input: 'Strings', ok: true, extra: true },
+  { name: 'CodeMirror merge', input: 'Strings', ok: true, extra: true },
+]
+
+export function DiffsPanel({ className = 'rounded-[8px]', all = false }: { className?: string; all?: boolean }) {
+  return (
+    <div className={`overflow-hidden bg-surface shadow-[0_0_0_1px_var(--line)] ${className}`}>
+      <p className="grid grid-cols-[1fr_auto_64px] gap-4 px-4 py-2.5 text-[12px] text-ink-3 shadow-[0_1px_0_var(--line)]">
+        <span>React diff viewers</span>
+        <span>Input</span>
+        <span className="justify-self-end">React 19</span>
+      </p>
+      <ul>
+        {DIFFS.filter((d) => all || !d.extra).map((d) => (
+          <li key={d.name} className={`grid grid-cols-[1fr_auto_64px] items-center gap-4 px-4 py-2.5 text-[13px] shadow-[0_1px_0_var(--line)] last:shadow-none ${d.ok ? '' : 'bg-[color-mix(in_oklab,#d97706_6%,var(--surface))]'}`}>
+            <span className="truncate font-mono text-[12.5px] text-ink-2">{d.name}</span>
+            <span className="text-[12px] text-ink-3">{d.input}</span>
+            {d.ok ? (
+              <span className="justify-self-end text-[12px] text-ink-3">Yes</span>
+            ) : (
+              <span className="flex items-center gap-1.5 justify-self-end text-[12px] text-[#b45309]">
+                <span className="size-1.5 rounded-full bg-[#d97706]" /> No
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export function DiffsArt({ tall = false }: { tall?: boolean }) {
+  return (
+    <div aria-hidden className={`pointer-events-none relative -mr-6 mb-8 [mask-image:linear-gradient(90deg,transparent,#000_30%)] sm:absolute sm:right-0 sm:top-7 sm:mb-0 sm:mr-0 ${tall ? 'sm:w-[58%] sm:max-w-[480px]' : 'sm:w-[56%] sm:max-w-[440px]'}`}>
+      <DiffsPanel className="rounded-l-[8px]" all={tall} />
+    </div>
+  )
+}
+
+export const ART: Record<'approvals' | 'comparison' | 'migrate' | 'alternatives' | 'diffs', (p: { tall?: boolean }) => React.JSX.Element> = {
   approvals: ApprovalsArt,
   comparison: ComparisonArt,
   migrate: MigrateArt,
   alternatives: AlternativesArt,
+  diffs: DiffsArt,
 }
