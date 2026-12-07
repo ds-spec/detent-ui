@@ -104,9 +104,9 @@ export function Gap() {
         })}
       </div>
 
-      <div className="flex min-w-0 flex-col rounded-[12px] bg-surface p-2 shadow-[var(--card-edge)]">
-        <div className="relative isolate h-[516px] overflow-hidden rounded-[12px] sm:h-[540px]" style={{ background: on ? wellOf(c.tone) : 'var(--surface-2)' }}>
-          <div aria-hidden className="absolute inset-0 rounded-[12px] shadow-[inset_0_0_0_1px_var(--line)]" />
+      <div className="flex min-w-0 flex-col rounded-[12px] bg-surface p-1 shadow-[var(--card-edge)]">
+        <div className="relative isolate h-[516px] overflow-hidden rounded-[8px] sm:h-[540px]" style={{ background: on ? wellOf(c.tone) : 'var(--surface-2)' }}>
+          <div aria-hidden className="absolute inset-0 rounded-[8px] shadow-[inset_0_0_0_1px_var(--line)]" />
           <AnimatePresence initial={false} mode="popLayout">
             <motion.div
               key={`${c.id}-${on}`}
@@ -162,7 +162,7 @@ export function Gap() {
           </div>
         </div>
 
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-5 px-4 pb-3 pt-5 sm:px-5 md:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-5 px-5 pb-4 pt-5 sm:px-6 md:grid-cols-[minmax(0,1fr)_auto]">
           <p className="text-[14px] leading-[1.6] text-ink-3 lg:hidden">{c.pain}</p>
           <ul className="flex flex-col gap-1.5 md:row-span-2">
             {c.handled.map((h) => (

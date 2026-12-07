@@ -38,7 +38,7 @@ export function DeviceStage({ title, chrome, mode, setMode, pro, theme, onReplay
   const d = device === 'desktop' ? null : DEVICES[device]
   return (
     <div data-desk className="relative mt-5 flex flex-col rounded-[12px] bg-[var(--mount)] transition-[height] duration-300 max-sm:-mx-3" style={{ height: d ? d.h + d.bezel * 2 + 44 + 72 : 'clamp(680px, calc(100dvh - 140px), 1000px)' }}>
-      <div className="flex h-[44px] shrink-0 items-center justify-between px-[5px] pt-[5px]">
+      <div className="flex h-[42px] shrink-0 items-center justify-between px-1 pt-1">
         <ModesLine mode={mode} setMode={setMode} pro={pro} />
         <span className="flex items-center gap-1.5">
           <Devices device={device} setDevice={setDevice} />
@@ -54,7 +54,7 @@ export function DeviceStage({ title, chrome, mode, setMode, pro, theme, onReplay
           {tools}
         </span>
       </div>
-      <section data-theme={theme} aria-label={`${title}, live`} className="relative m-[5px] mt-0 min-h-0 flex-1 overflow-hidden rounded-[12px] bg-bg text-ink shadow-[0_0_0_.5px_var(--line)]">
+      <section data-theme={theme} aria-label={`${title}, live`} className="relative m-1 mt-0 min-h-0 flex-1 overflow-hidden rounded-[8px] bg-bg text-ink shadow-[0_0_0_.5px_var(--line)]">
         <Screen device={device} title={title} chrome={chrome}>
           <div key={run} className={`h-full transition-opacity duration-300 ${mode === 'code' ? 'pointer-events-none opacity-0' : ''}`}>
             {view}
@@ -75,7 +75,7 @@ export function DeviceStage({ title, chrome, mode, setMode, pro, theme, onReplay
 function Devices({ device, setDevice }: { device: Device; setDevice: (d: Device) => void }) {
   const id = useId()
   return (
-    <span role="radiogroup" aria-label="Device" className={`hidden h-[34px] items-center rounded-[8px] p-[3px] sm:flex ${BTN.track}`}>
+    <span role="radiogroup" aria-label="Device" className={`hidden h-[34px] items-center rounded-[8px] p-[2px] sm:flex ${BTN.track}`}>
       {(Object.keys(NAMES) as Device[]).map((d) => (
         <Tooltip key={d} content={NAMES[d]} side="bottom" className="h-full">
         <button

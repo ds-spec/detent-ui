@@ -241,7 +241,7 @@ export function Tile({ it, wide = false }: { it: Item; wide?: boolean }) {
     return () => clearTimeout(t)
   }, [])
   return (
-    <div className="group relative block rounded-[12px] bg-[var(--mount)] p-2 shadow-[0_0_0_1px_var(--line)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_var(--line-strong),0_12px_30px_-16px_rgb(0_0_0/0.18)]">
+    <div className="group relative block rounded-[12px] bg-[var(--mount)] p-1 shadow-[0_0_0_1px_var(--line)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_var(--line-strong),0_12px_30px_-16px_rgb(0_0_0/0.18)]">
       <div className={`relative isolate ${wide ? 'aspect-[4/3] sm:aspect-[16/9]' : 'aspect-[4/3]'} overflow-clip rounded-[8px] shadow-[0_0_0_1px_var(--line)]`} style={{ background: wellOf(it.tone) }}>
         <div aria-hidden inert className={`pointer-events-none absolute inset-0 transition-[opacity,transform] duration-500 [transition-timing-function:cubic-bezier(0.2,0.9,0.25,1)] group-hover:scale-[1.02] ${ready ? 'opacity-100' : 'opacity-0'}`}>
           <InPlay.Provider value>{it.piece(() => setReady(true))}</InPlay.Provider>
@@ -255,7 +255,7 @@ export function Tile({ it, wide = false }: { it: Item; wide?: boolean }) {
           </span>
         )}
       </div>
-      <div className="flex items-center gap-3 px-1.5 pb-0.5 pt-2.5">
+      <div className="flex items-center gap-3 px-2.5 pb-1.5 pt-2.5">
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[14px] text-ink">{it.name}</span>
           <span className="block truncate text-[13px] text-ink-3">{it.line}</span>
@@ -386,8 +386,8 @@ export function Own() {
         </div>
       </div>
 
-      <div className="rounded-[12px] bg-[var(--mount)] p-2 shadow-[0_0_0_1px_var(--line)]">
-        <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-2.5 pt-1">
+      <div className="rounded-[12px] bg-[var(--mount)] p-1 shadow-[0_0_0_1px_var(--line)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3 pb-2.5 pt-2">
           <div className="flex items-center gap-1.5" role="radiogroup" aria-label="Primary colour">
             {THEMES.map((t) => (
               <button
@@ -420,7 +420,7 @@ export function Own() {
         </div>
         <div
           data-theme={dark ? 'dark' : 'light'}
-          className="relative isolate aspect-[16/10] overflow-clip rounded-[12px] shadow-[0_0_0_1px_var(--line)] transition-[background-color] duration-300"
+          className="relative isolate aspect-[16/10] overflow-clip rounded-[8px] shadow-[0_0_0_1px_var(--line)] transition-[background-color] duration-300"
           style={{ background: 'var(--surface)', colorScheme: dark ? 'dark' : 'light', '--accent': theme.accent, '--color-accent': theme.accent } as CSSProperties}
         >
           {Piece ? (

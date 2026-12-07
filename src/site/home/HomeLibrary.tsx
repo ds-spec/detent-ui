@@ -73,7 +73,7 @@ function Plate({ e, n, wide }: { e: LibItem; n: number; wide: boolean }) {
       well={well(n)}
       className={`h-[520px] transition-shadow duration-200 [transition-timing-function:cubic-bezier(0.2,0,0,1)] hover:shadow-[var(--card-lift)] sm:h-[600px] ${wide ? 'lg:col-span-7' : 'lg:col-span-5'}`}
       caption={
-        <Link href={`/components/${e.id}`} prefetch={false} {...intent(`/components/${e.id}`)} aria-label={e.name} className="ring-focus group/cap flex shrink-0 items-end gap-4 rounded-[12px] px-3 pb-2 pt-4">
+        <Link href={`/components/${e.id}`} prefetch={false} {...intent(`/components/${e.id}`)} aria-label={e.name} className="ring-focus group/cap flex shrink-0 items-end gap-4 rounded-[8px] px-4 pb-3 pt-4">
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-1.5 text-[13px] text-ink-3">
               {family}

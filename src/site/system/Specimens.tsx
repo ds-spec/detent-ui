@@ -178,11 +178,11 @@ export function Motion() {
 export function Shape() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
-      <Tile name="Concentric radii" line="An inner radius is the outer one minus the padding between: 28 − 8 = 20, 20 − 4 = 16, 16 − 4 = 12.">
-        <div className="rounded-[12px] bg-surface p-2 shadow-float">
-          <div className="rounded-[12px] bg-surface-2 p-1">
-            <div className="rounded-[12px] bg-plate p-1 shadow-raised">
-              <div className="flex h-12 w-40 items-center justify-center rounded-[12px] bg-ink text-callout font-medium text-surface">12</div>
+      <Tile name="Concentric radii" line="An inner radius is the outer one minus the padding between: 12 − 4 = 8, 8 − 2 = 6, 6 − 2 = 4.">
+        <div className="rounded-[12px] bg-surface p-1 shadow-float">
+          <div className="rounded-[8px] bg-surface-2 p-0.5">
+            <div className="rounded-[6px] bg-plate p-0.5 shadow-raised">
+              <div className="flex h-12 w-40 items-center justify-center rounded-[4px] bg-ink text-callout font-medium text-surface">4</div>
             </div>
           </div>
         </div>

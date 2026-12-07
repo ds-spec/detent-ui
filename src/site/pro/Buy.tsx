@@ -244,14 +244,14 @@ export function BigBuy() {
       onPointerLeave={() => setHot(false)}
       onFocus={() => setHot(true)}
       onBlur={() => setHot(false)}
-      className={side ? `ring-focus group/big flex h-20 w-full max-w-[720px] items-center gap-4 rounded-[12px] ${BTN.accent} pl-7 pr-2.5 transition-transform duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.985] sm:h-24 sm:pl-10 sm:pr-3` : "ring-focus group/big flex h-20 w-full max-w-[720px] items-center gap-4 rounded-full bg-ink pl-7 pr-2.5 text-surface transition-transform duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.985] sm:h-24 sm:pl-10 sm:pr-3"}
+      className={side ? `ring-focus group/big flex h-20 w-full max-w-[720px] items-center gap-4 rounded-[12px] ${BTN.accent} pl-7 pr-1 transition-transform duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.985] sm:h-24 sm:pl-10 sm:pr-1` : "ring-focus group/big flex h-20 w-full max-w-[720px] items-center gap-4 rounded-full bg-ink pl-7 pr-2.5 text-surface transition-transform duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.985] sm:h-24 sm:pl-10 sm:pr-3"}
     >
       <span className="min-w-0 flex-1 truncate text-left text-[clamp(20px,2.6vw,30px)] tracking-[-0.03em]">{plan.cta}</span>
       <span className="tnum flex shrink-0 items-baseline gap-2 text-[clamp(20px,2.6vw,30px)] tracking-[-0.03em]">
         {promo && <s className="text-[0.6em] opacity-60">${plan.price}</s>}
         <RollingText text={`$${priceWith(promo, plan.price)}`} proportional />
       </span>
-      <span className={side ? `grid size-[60px] shrink-0 place-items-center rounded-[12px] bg-surface text-ink transition-transform duration-200 [transition-timing-function:cubic-bezier(0.2,0,0,1)] sm:size-[72px]` : "grid size-[60px] shrink-0 place-items-center rounded-full bg-surface text-ink transition-transform duration-200 [transition-timing-function:cubic-bezier(0.2,0,0,1)] sm:size-[72px]"}>
+      <span className={side ? `grid size-[72px] shrink-0 place-items-center rounded-[8px] bg-surface text-ink transition-transform duration-200 [transition-timing-function:cubic-bezier(0.2,0,0,1)] sm:size-[88px]` : "grid size-[60px] shrink-0 place-items-center rounded-full bg-surface text-ink transition-transform duration-200 [transition-timing-function:cubic-bezier(0.2,0,0,1)] sm:size-[72px]"}>
         <DitherIcon color={hot ? 'var(--accent)' : 'var(--ink)'} size={24}>
           <ArrowRight size={24} />
         </DitherIcon>
@@ -300,7 +300,7 @@ export function BuyBar({ terms }: { terms?: ReactNode } = {}) {
   const what = `${PRO_COMPONENTS.length} Pro components, ${PRO_BLOCK_COUNT} screens and ${TEMPLATE_COUNT}`
   return (
     <div className="flex w-full flex-col items-center">
-      <div className={side ? `flex w-full max-w-[600px] flex-col gap-3 rounded-[12px] bg-surface p-2 shadow-[var(--card-edge)] sm:flex-row sm:items-center sm:rounded-[12px] sm:gap-2` : "flex w-full max-w-[600px] flex-col gap-3 rounded-[12px] bg-surface p-2 shadow-[var(--card-edge)] sm:flex-row sm:items-center sm:rounded-full sm:gap-2"}>
+      <div className={side ? `flex w-full max-w-[600px] flex-col gap-3 rounded-[12px] bg-surface p-1.5 shadow-[var(--card-edge)] sm:flex-row sm:items-center sm:rounded-[12px] sm:gap-2` : "flex w-full max-w-[600px] flex-col gap-3 rounded-[12px] bg-surface p-2 shadow-[var(--card-edge)] sm:flex-row sm:items-center sm:rounded-full sm:gap-2"}>
         <div className="px-4 pt-1 sm:pt-0">
           <p className="text-[15px] tracking-[-0.01em] text-ink">Detent Pro</p>
           <SaleClock />

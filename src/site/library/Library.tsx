@@ -142,14 +142,14 @@ function Tile({ card, shelf }: { card: Card; shelf: Shelf }) {
   const reduce = useReducedMotion()
   return (
     <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-30px' }} transition={{ type: 'spring', stiffness: 260, damping: 32 }}>
-      <Link ref={box} href={card.href} className="ring-focus group/tile block rounded-[12px] bg-[var(--mount)] p-2 shadow-[0_0_0_1px_var(--line)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_var(--line-strong)]">
+      <Link ref={box} href={card.href} className="ring-focus group/tile block rounded-[12px] bg-[var(--mount)] p-1 shadow-[0_0_0_1px_var(--line)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_var(--line-strong)]">
         <div className="relative isolate aspect-[4/3] overflow-clip rounded-[8px] shadow-[0_0_0_1px_var(--line)]" style={{ background: wellOf(card.tone) }}>
           <div aria-hidden inert className="pointer-events-none absolute inset-0 transition-transform duration-500 [transition-timing-function:cubic-bezier(0.2,0.9,0.25,1)] group-hover/tile:scale-[1.025]">
             {near && <InPlay.Provider value={seen && !scrolling}>{shelf === 'components' ? <ComponentPiece id={card.id} /> : <BlockPiece id={card.id} />}</InPlay.Provider>}
           </div>
           {card.pro && <span className="absolute right-2.5 top-2.5 rounded-[6px] bg-ink px-1.5 text-[11px] font-medium leading-[20px] text-surface">Pro</span>}
         </div>
-        <div className="flex items-center gap-3 px-1.5 pb-0.5 pt-2.5">
+        <div className="flex items-center gap-3 px-2.5 pb-1.5 pt-2.5">
           <span className="min-w-0 flex-1 truncate text-[14px] text-ink">{card.name}</span>
           <ArrowUpRight size={13} className="shrink-0 text-ink-3 opacity-0 transition-[opacity,transform] duration-200 group-hover/tile:-translate-y-px group-hover/tile:translate-x-px group-hover/tile:opacity-100" />
         </div>

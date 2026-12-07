@@ -158,7 +158,7 @@ function Hero() {
   return (
     <section
       data-theme="dark"
-      className="relative flex min-h-[calc(100dvh-140px)] flex-col items-center justify-center bg-[#0a0a0a] px-6 py-24 text-center text-white"
+      className="relative flex min-h-[calc(100dvh-140px)] flex-col items-center justify-center bg-[#0a0a0a] px-6 pb-10 pt-24 text-center text-white sm:py-24"
     >
       <HeroShader />
       <div className="relative flex items-center gap-3 text-[15px] tracking-[0.01em] text-white/70">
@@ -203,7 +203,7 @@ function Hero() {
       <p className="studio-fade relative mt-5 text-[12.5px] text-white/50">
         <a href="#studio-pricing" className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-white">From $2,099</a> · Fixed price · 50% to start
       </p>
-      <div className="studio-fade absolute inset-x-5 bottom-8 flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-2.5">
+      <div className="studio-fade relative mt-12 flex flex-col items-center justify-center gap-2 sm:absolute sm:inset-x-5 sm:bottom-8 sm:mt-0 md:flex-row md:gap-2.5">
         <div className="flex -space-x-2">
           {(["josh", "mihir", "ana", "alex", "adeline"] as const).map((id) => (
             <Face

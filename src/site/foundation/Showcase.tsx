@@ -177,7 +177,7 @@ export function Showcase() {
         ))}
       </div>
 
-      <div className="mt-14 grid gap-10 sm:grid-cols-2">
+      <div className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2">
         {foundations.map((g) => (
           <section key={g.name}>
             <h2 className="text-[13px] text-ink-3">{g.name}</h2>

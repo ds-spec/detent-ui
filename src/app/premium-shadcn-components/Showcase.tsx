@@ -50,24 +50,24 @@ export function Showcase() {
         </div>
       </div>
 
-      <div className="mt-16 grid gap-3 md:grid-cols-2">
-        <div className="flex flex-col rounded-[12px] bg-surface p-2 shadow-[var(--card-edge)]">
-          <div className="px-4 pb-5 pt-4">
+      <div className="mt-16 grid grid-cols-1 gap-3 md:grid-cols-2">
+        <div className="flex flex-col rounded-[12px] bg-surface p-1 shadow-[var(--card-edge)]">
+          <div className="px-5 pb-5 pt-5">
             <p className={LABEL}>Install</p>
             <p className="mt-1 text-[17px] tracking-[-0.015em] text-ink">With the shadcn CLI, or your coding agent</p>
             <p className="mt-1.5 text-[14px] leading-[1.6] text-ink-3">Connect your key once. After that, every piece installs like a shadcn button, and takes your theme: your primary becomes its accent.</p>
           </div>
-          <pre className="mt-auto overflow-x-auto rounded-[12px] bg-surface-2 px-4 py-4 font-mono text-[12.5px] leading-[20px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)]" translate="no">
+          <pre className="mt-auto overflow-x-auto rounded-[8px] bg-surface-2 px-4 py-4 font-mono text-[12.5px] leading-[20px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)]" translate="no">
             npx shadcn add @detent-pro/askchart
           </pre>
         </div>
-        <div className="flex flex-col rounded-[12px] bg-surface p-2 shadow-[var(--card-edge)]">
-          <div className="px-4 pb-5 pt-4">
+        <div className="flex flex-col rounded-[12px] bg-surface p-1 shadow-[var(--card-edge)]">
+          <div className="px-5 pb-5 pt-5">
             <p className={LABEL}>Own it</p>
             <p className="mt-1 text-[17px] tracking-[-0.015em] text-ink">Source files that live in your project</p>
             <p className="mt-1.5 text-[14px] leading-[1.6] text-ink-3">Everything lands next to your own components. Rename it, restyle it, delete the parts you don’t need.</p>
           </div>
-          <pre className="mt-auto overflow-x-auto rounded-[12px] bg-surface-2 px-4 py-4 font-mono text-[12.5px] leading-[20px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)]" translate="no">
+          <pre className="mt-auto overflow-x-auto rounded-[8px] bg-surface-2 px-4 py-4 font-mono text-[12.5px] leading-[20px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)]" translate="no">
             {TREE.join('\n')}
           </pre>
         </div>

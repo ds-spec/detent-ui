@@ -132,9 +132,9 @@ export function CopyCommand({ command: given, fill = false, onCopy }: { command:
     timer.current = window.setTimeout(() => setCopied(0), 1600)
   }
   return (
-    <div className={`${fill ? 'flex w-full' : 'inline-flex max-w-full'} h-10 items-center gap-2 pl-0.5 pr-1 font-mono text-footnote ${side ? `rounded-[6px] ${BTN.plate}` : 'rounded-full bg-surface shadow-raised'}`}>
+    <div className={`${fill ? 'flex w-full' : 'inline-flex max-w-full'} h-10 items-center gap-2 pl-0.5 pr-1 font-mono text-footnote ${side ? `rounded-[8px] ${BTN.plate}` : 'rounded-full bg-surface shadow-raised'}`}>
       {managed ? (
-        <Popup label="Package manager" options={firsts} value={first} onChange={(w) => setManager(MANAGERS[firsts.indexOf(w)])} radius={side ? 9 : 18} textClass="font-mono text-footnote" className="shrink-0" />
+        <Popup label="Package manager" options={firsts} value={first} onChange={(w) => setManager(MANAGERS[firsts.indexOf(w)])} radius={side ? 6 : 18} textClass="font-mono text-footnote" className="shrink-0" />
       ) : (
         <span className="pl-3 text-ink-3">$</span>
       )}
@@ -155,7 +155,7 @@ export function CopyCommand({ command: given, fill = false, onCopy }: { command:
         <span className="relative min-w-0 truncate pr-2 text-ink-3">{lead.trimEnd()}</span>
         <span className="relative max-w-full shrink-0 truncate">{name}</span>
       </span>
-      <button type="button" onClick={copy} aria-label={copied ? 'Copied' : 'Copy command'} className={`ring-focus relative ml-auto flex size-8 shrink-0 items-center justify-center text-ink-3 transition-colors duration-150 hover:bg-surface-2 hover:text-ink ${side ? 'rounded-[8px]' : 'rounded-full'}`}>
+      <button type="button" onClick={copy} aria-label={copied ? 'Copied' : 'Copy command'} className={`ring-focus relative ml-auto flex size-8 shrink-0 items-center justify-center text-ink-3 transition-colors duration-150 hover:bg-surface-2 hover:text-ink ${side ? 'rounded-[4px]' : 'rounded-full'}`}>
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span key={copied ? 'ok' : 'copy'} className={`flex ${copied ? 'text-ok' : ''}`} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={{ duration: 0.16 }}>
             {copied ? <Check size={14} strokeWidth={2.6} /> : <Copy size={14} style={{ ['--icon-cutout' as string]: 'var(--surface)' }} />}

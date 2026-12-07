@@ -105,8 +105,8 @@ export default function Docs() {
               Detent installs with the shadcn CLI, so every piece lands in your project as source you own. {free} components are free under MIT; the rest come with Pro.
             </p>
 
-            <section id="agent" aria-labelledby="agent-h" className="mt-12 scroll-mt-28 rounded-[12px] bg-[var(--mount)] p-2 shadow-[0_0_0_1px_var(--line)]">
-              <div className="flex flex-wrap items-center justify-between gap-3 px-3 pb-3 pt-2">
+            <section id="agent" aria-labelledby="agent-h" className="mt-12 scroll-mt-28 rounded-[12px] bg-[var(--mount)] p-1 shadow-[0_0_0_1px_var(--line)]">
+              <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-4 pt-3">
                 <div>
                   <h2 id="agent-h" className="text-[15px] font-medium text-ink">
                     With your coding agent

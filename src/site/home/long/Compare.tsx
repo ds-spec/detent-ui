@@ -240,8 +240,8 @@ export function Compare() {
         </div>
       </div>
 
-      <div className="mt-6 rounded-[12px] bg-[var(--mount)] p-2 shadow-[0_0_0_1px_var(--line)]" onPointerDown={() => setHeld(true)}>
-        <div className="relative isolate aspect-[16/10] overflow-clip rounded-[12px] bg-surface-2 shadow-[0_0_0_1px_var(--line)]">
+      <div className="mt-6 rounded-[12px] bg-[var(--mount)] p-1 shadow-[0_0_0_1px_var(--line)]" onPointerDown={() => setHeld(true)}>
+        <div className="relative isolate aspect-[16/10] overflow-clip rounded-[8px] bg-surface-2 shadow-[0_0_0_1px_var(--line)]">
           <motion.div className="absolute inset-0" initial={false} animate={fade(detent)} transition={{ duration: reduce ? 0 : 0.45, ease: UI }} style={{ pointerEvents: detent ? 'auto' : 'none' }}>
             <div className="pointer-events-none absolute inset-0">
               <InPlay.Provider value>

@@ -26,7 +26,7 @@ export function Pieces() {
             well={wellOf(p.tone)}
             className={p.className}
             caption={
-              <div className="flex shrink-0 items-center gap-4 px-3 pb-2 pt-4">
+              <div className="flex shrink-0 items-center gap-4 px-4 pb-3 pt-4">
                 <p className="min-w-0 flex-1 truncate text-[17px] leading-6 tracking-[-0.015em] text-ink">
                   {e?.name ?? p.id}
                   {e?.short ? <span className="text-ink-3"> · {e.short}</span> : null}

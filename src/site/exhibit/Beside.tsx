@@ -18,7 +18,7 @@ export function Beside({ id }: { id: string }) {
         well={wellOf('violet')}
         className="h-[520px] sm:h-[600px]"
         caption={
-          <div className="flex shrink-0 items-center gap-4 px-3 pb-2 pt-4">
+          <div className="flex shrink-0 items-center gap-4 px-4 pb-3 pt-4">
             <p className="min-w-0 flex-1 text-[15px] leading-5 text-quiet">
               What this usually sits beside.
               <span className="mt-0.5 block text-[17px] leading-6 tracking-[-0.015em] text-ink">

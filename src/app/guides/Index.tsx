@@ -110,10 +110,10 @@ function Pills({ topics, topic, setTopic }: { topics: string[]; topic: string; s
 
 function Find({ find, q, setQ }: { find: RefObject<HTMLInputElement | null>; q: string; setQ: (v: string) => void }) {
   return (
-    <label className={`flex h-9 items-center gap-2 rounded-[8px] bg-surface pl-3.5 pr-1.5 shadow-[0_0_0_1px_var(--line),0_1px_2px_rgb(0_0_0/0.04)] transition-shadow duration-150 focus-within:shadow-[0_0_0_1px_var(--line-strong),0_0_0_4px_color-mix(in_oklab,var(--accent)_12%,transparent)] w-full sm:w-[230px]`}>
+    <label className={`flex h-9 items-center gap-2 rounded-[8px] bg-surface pl-3.5 pr-1.5 shadow-[0_0_0_1px_var(--line),0_1px_2px_rgb(0_0_0/0.04)] transition-shadow duration-150 focus-within:shadow-[0_0_0_1px_var(--line-strong),0_0_0_4px_color-mix(in_oklab,var(--accent)_12%,transparent)] min-w-0 flex-1 sm:w-[230px] sm:flex-none`}>
       <Search size={14} className="shrink-0 text-ink-3" />
       <input ref={find} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search guides" aria-label="Search guides" className="min-w-0 flex-1 bg-transparent text-[14px] text-ink outline-none placeholder:text-ink-3" />
-      <kbd className="grid h-6 min-w-6 place-items-center rounded-[4px] bg-surface-2 px-1.5 font-sans text-[11.5px] text-ink-3">/</kbd>
+      <kbd className="hidden h-6 min-w-6 place-items-center rounded-[4px] bg-surface-2 px-1.5 font-sans text-[11.5px] text-ink-3 sm:grid">/</kbd>
     </label>
   )
 }

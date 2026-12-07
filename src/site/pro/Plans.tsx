@@ -26,8 +26,8 @@ export function Plans({ compact = false }: { compact?: boolean }) {
 function PlanCard({ plan, compact }: { plan: Plan; compact: boolean }) {
   const features = plan.features.filter((f) => !COVERED.includes(f))
   return (
-    <div className="grid gap-2 rounded-[12px] bg-surface p-2 text-ink shadow-[var(--card-edge)] md:grid-cols-[minmax(0,1fr)_340px]">
-      <div className="flex flex-col p-6">
+    <div className="grid gap-1 rounded-[12px] bg-surface p-1 text-ink shadow-[var(--card-edge)] md:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="flex flex-col p-7">
         <p className="text-[17px] tracking-[-0.01em]">Detent {plan.name}</p>
         <p className="mt-1 text-[13.5px] text-ink-3">{plan.line}</p>
         <ul className="mt-7 flex flex-col gap-3 text-[13.5px] text-ink-2">
@@ -47,7 +47,7 @@ function PlanCard({ plan, compact }: { plan: Plan; compact: boolean }) {
           </Link>
         )}
       </div>
-      <div className="flex flex-col rounded-[12px] bg-surface-2 p-6">
+      <div className="flex flex-col rounded-[8px] bg-surface-2 p-6">
         <p className="flex items-baseline gap-2">
           <span className="tnum text-[52px] leading-none tracking-[-0.055em]">
             <Price value={plan.price} />

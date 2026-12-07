@@ -34,9 +34,9 @@ export function Examples({ id, tone }: { id: string; tone: Tone }) {
     <section aria-labelledby="examples" className="mt-12 min-w-0 max-w-full">
       <h2 id="examples" className="text-[18px] font-medium tracking-[-0.015em] text-ink">Examples</h2>
       <p className="mt-1 text-[14px] text-ink-3">The same piece, set up for other jobs.</p>
-      <div className="relative mt-4 min-w-0 rounded-[12px] bg-[var(--mount)] p-[5px] max-sm:-mx-3">
+      <div className="relative mt-4 min-w-0 rounded-[12px] bg-[var(--mount)] p-1 max-sm:-mx-3">
         <div className="flex h-[34px] min-w-0 items-center overflow-x-auto pr-0.5 [scrollbar-width:none]">
-          <span role="tablist" aria-label="Examples" className={`flex h-[34px] shrink-0 items-center rounded-[12px] p-[3px] ${BTN.track}`}>
+          <span role="tablist" aria-label="Examples" className={`flex h-[34px] shrink-0 items-center rounded-[8px] p-[2px] ${BTN.track}`}>
             {d.examples.map((e, i) => (
               <button
                 key={e.key}
@@ -44,7 +44,7 @@ export function Examples({ id, tone }: { id: string; tone: Tone }) {
                 role="tab"
                 aria-selected={i === at}
                 onClick={() => setAt(i)}
-                className={`ring-focus relative flex h-full items-center whitespace-nowrap rounded-[12px] px-3 text-[13px] font-medium transition-[color,transform] duration-150 active:scale-[0.97] ${i === at ? 'text-ink' : 'text-ink-3 hover:text-ink-2'}`}
+                className={`ring-focus relative flex h-full items-center whitespace-nowrap rounded-[6px] px-3 text-[13px] font-medium transition-[color,transform] duration-150 active:scale-[0.97] ${i === at ? 'text-ink' : 'text-ink-3 hover:text-ink-2'}`}
               >
                 {i === at && <motion.span layoutId={plate} className={`absolute inset-0 rounded-[6px] ${BTN.plate}`} transition={{ type: 'spring', stiffness: 520, damping: 40 }} />}
                 <span className="relative">{e.title}</span>
@@ -52,7 +52,7 @@ export function Examples({ id, tone }: { id: string; tone: Tone }) {
             ))}
           </span>
         </div>
-        <div className="mt-[5px] flex min-h-[420px] min-w-0 items-center justify-center overflow-hidden rounded-[12px] px-3 py-8 text-ink shadow-[0_0_0_.5px_var(--line)] sm:min-h-[480px] sm:px-10 sm:py-10" style={{ background: wellOf(tone) }}>
+        <div className="mt-1 flex min-h-[420px] min-w-0 items-center justify-center overflow-hidden rounded-[8px] px-3 py-8 text-ink shadow-[0_0_0_.5px_var(--line)] sm:min-h-[480px] sm:px-10 sm:py-10" style={{ background: wellOf(tone) }}>
           <Near>
             <Live key={x.key} id={id} k={x.key} wide={d.cols === 1} zoom={d.zoom} />
           </Near>
