@@ -41,6 +41,22 @@ export function Home(n: Counts) {
       </Leaf>
       <div className="mt-3">
         <Leaf>
+          <section className={SECTION}>
+            <h2 className={H2}>
+              Your AI can copy the look.
+              <span className="block text-quiet">Not the states.</span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-[560px] px-5 text-center text-[16px] leading-[1.6] text-ink-3">
+              A screenshot shows one moment. A real AI product has dozens: streaming, tool calls, failures, retries, approvals, empty data. Same prompt, two builds: your coding agent alone, and your coding agent with Detent.
+            </p>
+            <div className="mt-10">
+              <Compare />
+            </div>
+          </section>
+        </Leaf>
+      </div>
+      <div className="mt-3">
+        <Leaf>
           <Templates />
         </Leaf>
       </div>
@@ -56,22 +72,6 @@ export function Home(n: Counts) {
       <div className="mt-3">
         <Leaf>
           <Doors />
-        </Leaf>
-      </div>
-      <div className="mt-3">
-        <Leaf>
-          <section className={SECTION}>
-            <h2 className={H2}>
-              Your AI can copy the look.
-              <span className="block text-quiet">Not the states.</span>
-            </h2>
-            <p className="mx-auto mt-5 max-w-[560px] px-5 text-center text-[16px] leading-[1.6] text-ink-3">
-              A screenshot shows one moment. A real AI product has dozens: streaming, tool calls, failures, retries, approvals, empty data. Same prompt, two builds: your agent alone, and your agent with Detent.
-            </p>
-            <div className="mt-10">
-              <Compare />
-            </div>
-          </section>
         </Leaf>
       </div>
       <div className="mt-3">
@@ -122,41 +122,39 @@ function ProBar({ pro }: { pro: number }) {
 }
 
 /* 2. Hero: what's new, the line Detent already owns, two ways in, the counts and the proof. */
-function Hero({ total, free, blocks, templates }: Counts) {
+function Hero({ total, pro }: Counts) {
   return (
     <section className="flex flex-col items-center px-5 pb-16 pt-14 text-center sm:pb-20 sm:pt-20">
       <Link
         href="/components"
         className="rise group inline-flex h-8 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] pl-1 pr-3 text-[13px] text-ink-2 transition-colors duration-150 hover:border-[var(--line-strong)] hover:text-ink"
       >
-        <span className="whitespace-nowrap rounded-full bg-[var(--surface-2)] px-2 py-0.5 text-[12px] text-ink">{free} free</span>
-        <span className="whitespace-nowrap">
-          {total + blocks + templates}<span className="sm:hidden"> in the library</span>
-          <span className="hidden sm:inline"> components, blocks and templates</span>
-        </span>
+        <span className="whitespace-nowrap rounded-full bg-[var(--surface-2)] px-2 py-0.5 text-[12px] text-ink">{total - pro} components free</span>
+        <span className="whitespace-nowrap">no account needed</span>
         <ArrowRight size={12} className="text-ink-3 transition-transform duration-150 group-hover:translate-x-0.5" />
       </Link>
       <h1 className="focus-in mt-7 text-[clamp(36px,5vw,74px)] font-normal leading-[1.01] tracking-[-0.055em] text-ink">
-        Make your AI product
+        Build <DitherWord color="var(--accent)">polished</DitherWord> AI products
         <br />
-        <span className="text-quiet">
-          feel <DitherWord color="var(--accent)">expensive</DitherWord>.
-        </span>
+        <span className="text-quiet">without building every screen yourself.</span>
       </h1>
-      <p className="rise mt-6 max-w-[540px] text-[16px] leading-[1.6] text-ink-3" style={{ animationDelay: '120ms' }}>
-        Agent chat, voice, evals and a full AI workspace template, with every state worked out. Ship this week. <PriceNow value={PRICE} />{'\u00a0'}once.
+      <p className="rise mt-6 max-w-[580px] text-[16px] leading-[1.6] text-ink-3" style={{ animationDelay: '120ms' }}>
+        <span className="hidden sm:inline">
+          Detent gives founders and agencies production-ready React components, complete UI screens and app templates for agent chat, approvals, run history, evals, voice and more. Streaming, tool calls, loading, errors and approval states are designed too. Install with shadcn, customize the source, and connect your own backend.
+        </span>
+        <span className="sm:hidden">React screens for agent chat, approvals, run history, evals and voice, with every state designed. Install with shadcn and connect your own backend.</span>
       </p>
       <div className="rise mt-8 flex flex-wrap items-center justify-center gap-2" style={{ animationDelay: '180ms' }}>
         <Link href="/pro" data-cta="home-hero" className={PILL_DARK}>
           Get Pro · <PriceNow value={PRICE} /> once
         </Link>
         <a href="#templates" className={PILL_SOFT}>
-          Try them live
+          Explore every screen live
           <ArrowDown size={13} />
         </a>
       </div>
       <p className="rise mt-3 text-[13px] text-ink-3" style={{ animationDelay: '220ms' }}>
-        One payment. Every update for life. The code is yours.
+        <PriceNow value={PRICE} /> once · Unlimited projects · Client work included
       </p>
       <div className="rise mt-9 flex flex-col items-center gap-1.5 text-[13px] text-ink-3" style={{ animationDelay: '280ms' }}>
         <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
@@ -513,15 +511,15 @@ function Templates() {
 const DOORS = [
   {
     who: 'For founders',
-    title: 'Your AI product isn’t live yet. It should still look funded.',
-    line: 'Agent chat, voice, evals, onboarding and settings, every state worked out, so the first people who see it trust it.',
+    title: 'Build a more complete AI product without assembling every interface yourself.',
+    line: 'Agent chat, approvals, evals, voice, onboarding and settings, already designed with every state, so you spend your time on the product. Unlimited projects on your licence.',
     href: '/pro',
     cta: 'Get Pro',
   },
   {
     who: 'For agencies',
-    title: 'Deliver AI products your clients think cost $20k.',
-    line: 'The template, every screen and every component, restyled to each client’s brand. Use them in unlimited projects.',
+    title: 'Start client projects from polished, reusable AI product screens.',
+    line: 'The template, every Pro screen and component, restyled by each client’s theme. Unlimited client projects, and you can hand over finished projects with Pro inside. Each person building with it needs their own licence.',
     href: '/agencies',
     cta: 'Detent for agencies',
   },
@@ -557,8 +555,8 @@ function Close() {
   return (
     <section className={`${SECTION} flex flex-col items-center px-5 text-center`}>
       <h2 className={H2}>
-        Ship the AI app this week.
-        <span className="block text-quiet">Skip the weeks of UI.</span>
+        Try it free.
+        <span className="block text-quiet">Pay once when you need the screens.</span>
       </h2>
       <div className="mt-10 w-full">
         <PricingCards cta="home-cards" />

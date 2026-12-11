@@ -57,12 +57,12 @@ export function HomeScreens() {
         <div className="mx-auto max-w-[1440px] px-3 pb-8 pt-20 sm:px-8 sm:pb-10 sm:pt-28">
           <div className="flex flex-col items-center px-2 text-center">
             <h2 id="screens-title" className="text-[clamp(38px,4.2vw,62px)] font-normal leading-[1.02] tracking-[-0.055em] text-ink">
-              Seven screens you’d spend weeks on.
+              The screens an AI product needs next.
               <br />
-              <span className="text-quiet">Already done.</span>
+              <span className="text-quiet">Already working.</span>
             </h2>
             <p className="mt-5 max-w-[500px] text-balance text-[16px] leading-[1.6] text-ink-3">
-              Task to merge, evals, a data table, onboarding, settings, agent chat and voice mode, running live with loading, streaming, error and empty states worked out.
+              Agent chat, task to merge, evals, voice mode, a data table, onboarding and settings, running live, with their loading, streaming, error and empty states designed.
             </p>
           </div>
 
