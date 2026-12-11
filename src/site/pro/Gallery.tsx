@@ -8,7 +8,7 @@ import { PRO_BLOCKS } from '@/catalog/effort'
 import { ENTRIES } from '@/catalog/meta'
 import { PRO_COMPONENTS } from '@/catalog/pro'
 import { TEMPLATES } from '@/catalog/templates'
-import { ArrowLeft, ArrowRight, ArrowUpRight } from '@/lab/icons'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from '@/lab/icons'
 import { InPlay } from '@/lab/blocks/kit/director'
 import { Piece } from '@/site/home/long/Home'
 import { Tabs } from '@/site/home/long/parts'
@@ -212,34 +212,46 @@ function BuyHere() {
 
 /** The hero says what you get, by count, and what it costs. */
 export function ProHero() {
-  const { plan } = useChoice()
-  const promo = usePromo()
   return (
     <div className="flex flex-col items-center text-center">
       <h1 className="focus-in text-[clamp(36px,4.6vw,68px)] font-normal leading-[1.03] tracking-[-0.055em] text-ink">
-        Make your AI product feel expensive.
-        <span className="block text-quiet">
-          {promo && <s className="decoration-[0.06em]">${plan.price}</s>} ${priceWith(promo, plan.price)} once. Yours for good.
-        </span>
+        Every Pro screen for your AI product.
+        <span className="block text-quiet">Designed, working, yours.</span>
       </h1>
       <p className="rise mt-6 max-w-[600px] text-balance text-[16px] leading-[1.6] text-ink-3" style={{ animationDelay: '120ms' }}>
-        A full AI workspace template, {PRO_BLOCKS.length} whole screens and charts that explain themselves, with every state worked out. For founders shipping an AI product, and agencies building them for clients. Your coding agent installs it all today.
+        {PRO_BLOCKS.length} whole screens (agent chat with approvals, run traces, evals, support inbox, voice, onboarding, settings), {ENTRIES.length} components and an AI app template. Your coding agent installs them into your React project as code you own.
       </p>
     </div>
   )
 }
 
 /** What one payment buys, said plainly, right under the button. */
+const ANSWERS: [string, string, string][] = [
+  ['One payment.', 'Not a subscription. Updates for life.', 'Pay once, updates for life'],
+  ['Your stack.', 'React 19 + Tailwind v4, via the shadcn CLI.', 'React 19 + Tailwind v4'],
+  ['Your design.', 'Reads your shadcn theme, light and dark.', 'Takes your shadcn theme'],
+  ['Your code.', 'Source in your repo. Change anything.', 'Source in your repo'],
+  ['Client work.', 'Unlimited projects, commercial included.', 'Client work included'],
+  ['Try first.', 'Every Pro screen runs live on this site.', 'Every screen runs live here'],
+]
+
 export function Terms() {
-  const terms = ['One payment, no subscription', 'Unlimited projects', 'One licence per person']
   return (
-    <div className="mt-5 flex flex-col items-center gap-1.5 px-2 text-center">
-      <BuyTerms />
-      <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[13px] text-ink-3">
-        {terms.map((t) => (
-          <li key={t}>{t}</li>
+    <div className="mt-6 flex flex-col items-center gap-5 px-2 text-center">
+      <ul className="grid w-full max-w-[880px] grid-cols-2 gap-x-4 sm:gap-x-8 gap-y-2.5 text-left text-[13px] leading-[1.5] text-ink-3 sm:grid-cols-2 lg:grid-cols-3">
+        {ANSWERS.map(([lead, rest, short]) => (
+          <li key={lead} className="flex gap-2">
+            <Check size={14} className="mt-[3px] shrink-0 text-ink-2" />
+            <span>
+              <span className="sm:hidden">{short}</span>
+              <span className="hidden sm:inline">
+                <span className="font-medium text-ink">{lead}</span> {rest}
+              </span>
+            </span>
+          </li>
         ))}
       </ul>
+      <BuyTerms />
     </div>
   )
 }

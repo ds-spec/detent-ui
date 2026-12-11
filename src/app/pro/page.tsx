@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { PRO_BLOCKS } from '@/catalog/effort'
 import { BLOCKS } from '@/catalog/blocks'
 import { ENTRIES } from '@/catalog/meta'
-import { PRO_COMPONENTS } from '@/catalog/pro'
+import { PLANS, PRO_COMPONENTS } from '@/catalog/pro'
 import { TEMPLATE_COUNT, TEMPLATES } from '@/catalog/templates'
 import { CONTACT } from '@/catalog/trust'
 import { Check } from '@/lab/icons'
@@ -19,7 +19,7 @@ import { JsonLd, page, proGraph } from '@/site/seo'
 import { SitePage } from '@/site/sheets'
 
 export const metadata: Metadata = page({
-  title: 'Detent Pro: make your app feel expensive · Detent UI',
+  title: `Detent Pro: every screen for your AI product, $${PLANS[0].price} once · Detent UI`,
   absolute: true,
   description: `${PRO_COMPONENTS.length} React components, ${PRO_BLOCKS.length} whole screens and ${TEMPLATE_COUNT}, installed as source you own. One payment, for life.`,
   path: '/pro',
@@ -32,9 +32,16 @@ const FAQ: [string, string][] = [
   ['Will it match my design?', 'Installed with shadcn, Detent takes on your theme: your primary becomes its accent, it uses your background, borders and muted text, and .dark turns it dark. Your fonts stay yours.'],
   ['Can I change the code?', 'Yes. Every piece lands in your project as source files, the same way shadcn components do. Restyle it, cut it down, rename it. It’s yours.'],
   ['Can I use it for client work?', 'Yes, in as many projects as you like, commercial ones included. What you can’t do is resell or redistribute the components themselves.'],
+  ['What happens after I buy?', 'You pay through Dodo Payments with your email. Then sign in with that email, generate a key, and paste one setup prompt into Claude Code, Cursor or Codex, or add the registry yourself. After that, install anything with npx shadcn add @detent-pro/<name>.'],
+  ['Are updates included?', 'Yes, every update and every new component, screen and template, for life.'],
+  ['Why pay when shadcn/ui is free?', 'shadcn/ui gives you the primitives: buttons, dialogs, inputs. It’s excellent, and Detent is built to sit alongside it. What it doesn’t give you is the finished AI screens: an agent chat that waits for approval, a run trace, evals, a support inbox. Pro is those screens, already designed and working. If the free Detent components are enough for you, use them; they’re MIT.'],
+  ['Can’t my coding agent just build this?', 'It builds the screen you describe. It won’t design the states you didn’t think to ask for, and the result tends to look like every other AI demo. With Detent connected, your agent installs a finished screen instead of guessing.'],
+  ['What if I only need a few pieces?', 'Check whether they’re among the free ones. If the piece you want is in Pro, Pro is one price for everything: one piece or forty, with everything added later included.'],
+  ['Does Detent call an AI model or store my data?', 'No. Detent draws the interface. Model calls and state stay in your code; Agent chat is wired to the AI SDK’s useChat.'],
   ['How do I install Pro?', 'With the shadcn CLI, from Detent’s private registry. Sign in with your email, generate a key, add it and the registry to the project once, as in Set up once below, then install like anything else: npx shadcn add @detent-pro/glyph. The source lands in your project.'],
   ['Can my coding agent do it for me?', 'Yes, that’s how Detent is made to be used. Copy the prompt under Set up once into Claude Code, Cursor or Codex and it connects Pro. Then say what you’re building. Every piece has a page written for agents, with where it goes, a working example and its props, so your agent places it well instead of guessing.'],
   ['Can my team share one licence?', 'A licence is for one person, so each person building with it needs their own. Your keys work in CI and shared repos.'],
+  ['Can I get a refund?', 'No. Pro delivers the full source the moment you buy, so all sales are final. That’s why every Pro screen runs live on this site and the free components install first. If something doesn’t work in your project, email the person who built it and we’ll fix it.'],
   ['What if I get stuck?', `Write to ${CONTACT}. You’ll hear back from the person who built it.`],
 ]
 
