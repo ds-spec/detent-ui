@@ -41,7 +41,7 @@ Detent UI is a React component library for AI products and SaaS apps. It covers 
 - **Blocks** are whole screens built from them: an agent dashboard, a support inbox, evals, code review.
 - **Templates** are complete apps and landing pages to start from.
 
-Everything installs with the [shadcn CLI](https://ui.shadcn.com/docs/cli). The TypeScript source lands in your project, takes your theme, and is yours to change. 22 components and 5 blocks are free under the MIT licence; [Detent Pro](https://detentui.com/pro) adds the rest.
+Everything installs with the [shadcn CLI](https://ui.shadcn.com/docs/cli). The TypeScript source lands in your project, takes your theme, and is yours to change. 25 components and 5 blocks are free under the MIT licence; [Detent Pro](https://detentui.com/pro) adds the rest.
 
 ## See it working
 
@@ -159,6 +159,25 @@ More: [Metric explainer](https://detentui.com/components/metric), [Revenue bridg
   </tr>
 </table>
 
+## Free and Pro
+
+Start free. Pro unlocks the whole library.
+
+| | Free | [Detent Pro](https://detentui.com/pro) |
+| --- | --- | --- |
+| Components | 25 | All 49 (24 more) |
+| Blocks | 5 page sections | All 21 (16 more: app screens, flows and sections) |
+| Templates | — | 2: the Detent agent app and the Dusk landing page |
+| Licence | [MIT](LICENSE) | [Detent licence](https://detentui.com/licence): one person, unlimited personal and commercial projects, client work included, no redistribution |
+| Price | Free | One payment, every update for life. Current price on [detentui.com/pro](https://detentui.com/pro) |
+| Install | `npx shadcn@latest add https://detentui.com/r/<name>` | `npx shadcn@latest add @detent-pro/<name>` with a Pro key ([setup](https://detentui.com/docs#pro)) |
+
+Pro adds the agent screens (agent dashboard, agent chat with tool approvals, evals, code review, task to merge, incident, workflow, support inbox, voice mode, voice session), the data screens (data table, calendar, settings, onboarding, metered pricing, live features) and the advanced charts (radar, lasso scatter, dot histogram, funnel, revenue bridge, cash forecast, ask your data).
+
+Pro source lives in a private repository. Without it, this repository still builds and runs: each Pro preview becomes a locked stand-in from `src/locked`.
+
+[Explore Detent Pro →](https://detentui.com/pro)
+
 ## Why Detent UI
 
 - **Finished, not started.** Each piece arrives with its states, real copy and motion worked out, so it looks right the first time it renders in your app.
@@ -221,10 +240,10 @@ Any other piece installs the same way: `npx shadcn@latest add https://detentui.c
 
 ## The free catalogue
 
-22 components and 5 blocks, MIT licensed for personal and commercial work.
+25 components and 5 blocks, MIT licensed for personal and commercial work.
 
 <details>
-<summary><b>AI chat and agent UI</b> · 8 components</summary>
+<summary><b>AI chat and agent UI</b> · 11 components</summary>
 <br />
 
 | Component | What it does | Install name |
@@ -237,6 +256,9 @@ Any other piece installs the same way: `npx shadcn@latest add https://detentui.c
 | [Voice note](https://detentui.com/components/voicenote) | Audio player with a waveform that inks in and a transcript that follows | `voicenote` |
 | [Buddy](https://detentui.com/components/buddy) | An animated face for your AI assistant, with moods that react to the user | `buddy` |
 | [AI calendar](https://detentui.com/components/week) | Week calendar where you add events by typing, with a live draft and clash warnings | `week` |
+| [Tool call](https://detentui.com/components/tool-call) | One line for each tool an agent calls, live, and it never shifts | `tool-call` |
+| [Citation](https://detentui.com/components/citation) | Source numbers that open on the exact line they came from | `citation` |
+| [Agent status](https://detentui.com/components/agent-status) | One small mark for idle, working, needs you, blocked and done | `agent-status` |
 
 </details>
 
@@ -325,21 +347,6 @@ Anywhere else, add the same URL as an HTTP server. Tools: `find`, `get`, `instal
 - **Markdown pages:** add `.md` to any page address, like [detentui.com/components/diff.md](https://detentui.com/components/diff.md), for when to use it, props and a typed example.
 - **Context7:** indexed at [context7.com/ds-spec/detent-ui](https://context7.com/ds-spec/detent-ui).
 
-## Free and Pro
-
-| | Free | [Detent Pro](https://detentui.com/pro) |
-| --- | --- | --- |
-| Components | 22 | All 43 (21 more) |
-| Blocks | 5 page sections | All 19 (14 more: app screens, flows and sections) |
-| Templates | — | 2: the Detent agent app and the Dusk landing page |
-| Licence | [MIT](LICENSE) | [Detent licence](https://detentui.com/licence): one person, unlimited personal and commercial projects, no redistribution |
-| Price | Free | One payment, every update for life. Current price on [detentui.com/pro](https://detentui.com/pro) |
-| Install | `npx shadcn@latest add https://detentui.com/r/<name>` | `npx shadcn@latest add @detent-pro/<name>` with a Pro key ([setup](https://detentui.com/docs#pro)) |
-
-Pro adds the agent screens (agent dashboard, agent chat with tool approvals, evals, code review, task to merge, incident, support inbox, voice mode), the data screens (data table, calendar, settings, onboarding, metered pricing) and the advanced charts (radar, lasso scatter, dot histogram, funnel, revenue bridge, cash forecast, ask your data).
-
-Pro source lives in a private repository. Without it, this repository still builds and runs: each Pro preview becomes a locked stand-in from `src/locked`.
-
 ## Compatibility
 
 | | |
@@ -358,7 +365,7 @@ Pro source lives in a private repository. Without it, this repository still buil
 <summary><b>Is Detent UI free?</b></summary>
 <br />
 
-Yes. The 22 components and 5 blocks listed above are free and MIT licensed, for personal and commercial projects. Detent Pro is a one-time purchase for the rest.
+Yes. The 25 components and 5 blocks listed above are free and MIT licensed, for personal and commercial projects. Detent Pro is a one-time purchase for the rest.
 
 </details>
 
