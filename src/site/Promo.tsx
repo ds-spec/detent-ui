@@ -10,6 +10,7 @@ import type { Promo } from '@/catalog/promo'
 import { ArrowRight } from '@/lab/icons'
 import { RollingText } from '@/lab/ui/RollingText'
 import { useOwned } from './Owned'
+import { FREE_COUNT } from './seo'
 
 const BLUE = 'linear-gradient(90deg, #8fb0ff, #5b86ff 55%, #3d6dff)'
 const TICKET = 'radial-gradient(circle 3.5px at 0 50%, transparent 95%, #000) left / 51% 100% no-repeat, radial-gradient(circle 3.5px at 100% 50%, transparent 95%, #000) right / 51% 100% no-repeat'
@@ -168,9 +169,10 @@ export function SaleClock({ className = '' }: { className?: string }) {
 
 export function BuyTerms({ className = '' }: { className?: string }) {
   return (
-    <p className={`text-[13px] leading-[1.5] text-ink-3 ${className}`}>
-      <PriceNow value={PLANS[0].price} /> once · lifetime updates · all sales final. Try every Pro screen live first.
-    </p>
+    <div className={`text-[13px] leading-[1.5] text-ink-3 ${className}`}>
+      <p>One licence per person. All sales are final, so try anything live first, or start with the {FREE_COUNT} free components.</p>
+      <p className="mt-1">Next: enter your email, pay with Dodo Payments, then make your key on your account page.</p>
+    </div>
   )
 }
 

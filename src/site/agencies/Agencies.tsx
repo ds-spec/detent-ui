@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { BLOCKS } from '@/catalog/blocks'
+import { PRO_BLOCKS } from '@/catalog/effort'
 import { ENTRIES } from '@/catalog/meta'
 import { PLANS } from '@/catalog/pro'
 import { TEMPLATES } from '@/catalog/templates'
@@ -16,6 +16,7 @@ const PRICE = PLANS[0].price
 const QA: [string, string][] = [
   ['Can I use Detent in every client project?', 'Yes. One licence covers unlimited projects, commercial and client work included. What you can’t do is resell or redistribute the components themselves.'],
   ['Will it match each client’s brand?', 'Yes. Detent reads the shadcn theme in each project: the client’s primary colour becomes its accent, it uses their background, borders and muted text, and .dark turns it dark. Their fonts stay theirs.'],
+  ['What can I hand over to the client?', 'The finished project, with Pro inside it. Clients can keep and change it. What they can’t do is extract the components and sell them as a kit.'],
   ['Who owns the code?', 'The code lands in the client’s project as source files, the same way shadcn components do. Change it, cut it down, rename it.'],
   ['Can my coding agent set it up?', 'Yes. Paste one setup prompt into Claude Code, Cursor or Codex and it connects Pro. Then ask for what the client needs and it installs the pieces and puts them in place.'],
   ['Does each person on my team need a licence?', 'A licence is for one person, so each person building with it needs their own. Keys work in CI and shared repos.'],
@@ -29,10 +30,10 @@ export function Agencies() {
         <section className="flex flex-col items-center px-5 pb-16 pt-16 text-center sm:pb-20 sm:pt-24">
           <span className="rise text-[13px] text-ink-3">Detent for agencies</span>
           <h1 className="focus-in mt-5 max-w-[900px] text-balance text-[clamp(36px,5vw,70px)] font-normal leading-[1.02] tracking-[-0.055em] text-ink">
-            Deliver AI products your clients think cost $20k.
+            Start every client’s AI product from finished screens.
           </h1>
           <p className="rise mt-6 max-w-[560px] text-[16px] leading-[1.6] text-ink-3" style={{ animationDelay: '120ms' }}>
-            The Detent template, {BLOCKS.length} screens and {ENTRIES.length} components. Use them in unlimited projects. <PriceNow value={PRICE} />{' '}once.
+            The Detent template, {PRO_BLOCKS.length} Pro screens and {ENTRIES.length} components, restyled to each client’s brand by their own theme. Unlimited client projects, one licence per person building with it, <PriceNow value={PRICE} />{' '}once.
           </p>
           <div className="rise mt-8 flex flex-wrap items-center justify-center gap-2" style={{ animationDelay: '180ms' }}>
             <Link href="/pro" data-cta="agencies-hero" className={PILL_DARK}>
@@ -43,7 +44,7 @@ export function Agencies() {
             </a>
           </div>
           <p className="rise mt-3 text-[13px] text-ink-3" style={{ animationDelay: '220ms' }}>
-            <PriceNow value={PRICE} /> once · lifetime updates · all sales final. Try every Pro screen live first.
+            Hand clients a finished project with Pro inside. The licence goes with the project.
           </p>
         </section>
       </Leaf>
