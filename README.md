@@ -41,7 +41,7 @@ Detent UI is a React component library for AI products and SaaS apps. It covers 
 - **Blocks** are whole screens built from them: an agent dashboard, a support inbox, evals, code review.
 - **Templates** are complete apps and landing pages to start from.
 
-Everything installs with the [shadcn CLI](https://ui.shadcn.com/docs/cli). The TypeScript source lands in your project, takes your theme, and is yours to change. 25 components and 5 blocks are free under the MIT licence; [Detent Pro](https://detentui.com/pro) adds the rest.
+Everything installs with the [shadcn CLI](https://ui.shadcn.com/docs/cli). The TypeScript source lands in your project, takes your theme, and is yours to change. <!-- count:free -->25<!-- /count --> components and <!-- count:freeBlocks -->5<!-- /count --> blocks are free under the MIT licence; [Detent Pro](https://detentui.com/pro) adds the rest.
 
 ## See it working
 
@@ -240,7 +240,7 @@ Any other piece installs the same way: `npx shadcn@latest add https://detentui.c
 
 ## The free catalogue
 
-25 components and 5 blocks, MIT licensed for personal and commercial work.
+<!-- count:free -->25<!-- /count --> components and <!-- count:freeBlocks -->5<!-- /count --> blocks, MIT licensed for personal and commercial work.
 
 <details>
 <summary><b>AI chat and agent UI</b> · 11 components</summary>
@@ -365,7 +365,7 @@ Anywhere else, add the same URL as an HTTP server. Tools: `find`, `get`, `instal
 <summary><b>Is Detent UI free?</b></summary>
 <br />
 
-Yes. The 25 components and 5 blocks listed above are free and MIT licensed, for personal and commercial projects. Detent Pro is a one-time purchase for the rest.
+Yes. The <!-- count:free -->25<!-- /count --> components and <!-- count:freeBlocks -->5<!-- /count --> blocks listed above are free and MIT licensed, for personal and commercial projects. Detent Pro is a one-time purchase for the rest.
 
 </details>
 
