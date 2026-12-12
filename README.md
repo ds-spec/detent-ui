@@ -1,5 +1,5 @@
 <p>
-  <a href="https://detentui.com"><img src="src/app/icon.svg" alt="Detent UI logo" width="40" height="40" /></a>
+  <a href="https://detentui.com?utm_source=github&utm_medium=readme"><img src="src/app/icon.svg" alt="Detent UI logo" width="40" height="40" /></a>
 </p>
 
 <h1>Detent UI</h1>
@@ -8,12 +8,13 @@
 Agent runs, approvals, prompts, diff review and charts, finished down to the motion and the empty state. Installed with the shadcn CLI as source you own.</p>
 
 <p>
-  <a href="https://detentui.com/components"><b>Browse the components</b></a> &nbsp;·&nbsp;
-  <a href="https://detentui.com/docs">Get started</a> &nbsp;·&nbsp;
-  <a href="https://detentui.com/blocks">Blocks</a> &nbsp;·&nbsp;
-  <a href="https://detentui.com/templates">Templates</a> &nbsp;·&nbsp;
-  <a href="#built-for-ai-coding-agents">MCP</a> &nbsp;·&nbsp;
-  <a href="https://detentui.com/pro">Pro</a>
+  <a href="https://detentui.com/components?utm_source=github&utm_medium=readme"><b>Browse the components</b></a> &nbsp;·&nbsp;
+  <a href="https://detentui.com/docs?utm_source=github&utm_medium=readme">Get started</a> &nbsp;·&nbsp;
+  <a href="https://detentui.com/templates/detent?utm_source=github&utm_medium=readme">Try the live app</a> &nbsp;·&nbsp;
+  <a href="https://detentui.com/pro?utm_source=github&utm_medium=readme"><b>Pro, $149 once</b></a> &nbsp;·&nbsp;
+  <a href="https://detentui.com/blocks?utm_source=github&utm_medium=readme">Blocks</a> &nbsp;·&nbsp;
+  <a href="https://detentui.com/templates?utm_source=github&utm_medium=readme">Templates</a> &nbsp;·&nbsp;
+  <a href="#built-for-ai-coding-agents">MCP</a>
 </p>
 
 <p>
@@ -24,14 +25,22 @@ Agent runs, approvals, prompts, diff review and charts, finished down to the mot
   <a href="https://mcptry.com/servers/io.github.ds-spec/detent"><img src="https://mcptry.com/badge/io.github.ds-spec/detent" alt="Detent MCP server on mcptry" /></a>
 </p>
 
-<a href="https://detentui.com/blocks/agent-dashboard">
+<a href="https://detentui.com/blocks/agent-dashboard?utm_source=github&utm_medium=readme">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.jpg" />
     <img src="assets/readme/hero-light.jpg" alt="Two real Detent UI pieces: the Agent dashboard block (302 runs today, 9 failed, a runs-by-hour chart and run time against a 10s limit) and the Diff review component, where an agent's change to refunds.ts is accepted or rejected hunk by hunk" width="100%" />
   </picture>
 </a>
 
-<sub>The Agent dashboard block and the Diff review component, as they render on <a href="https://detentui.com">detentui.com</a>. Not mockups.</sub>
+<sub>The Agent dashboard block and the Diff review component, as they render on <a href="https://detentui.com?utm_source=github&utm_medium=readme">detentui.com</a>. Not mockups.</sub>
+
+**Try one in 10 seconds:**
+
+```bash
+npx shadcn@latest add https://detentui.com/r/models
+```
+
+If Detent saves you time, a ⭐ on this repo helps other developers find it.
 
 ## What is Detent UI?
 
@@ -41,7 +50,26 @@ Detent UI is a React component library for AI products and SaaS apps. It covers 
 - **Blocks** are whole screens built from them: an agent dashboard, a support inbox, evals, code review.
 - **Templates** are complete apps and landing pages to start from.
 
-Everything installs with the [shadcn CLI](https://ui.shadcn.com/docs/cli). The TypeScript source lands in your project, takes your theme, and is yours to change. <!-- count:free -->25<!-- /count --> components and <!-- count:freeBlocks -->5<!-- /count --> blocks are free under the MIT licence; [Detent Pro](https://detentui.com/pro) adds the rest.
+Everything installs with the [shadcn CLI](https://ui.shadcn.com/docs/cli). The TypeScript source lands in your project, takes your theme, and is yours to change. <!-- count:free -->25<!-- /count --> components and <!-- count:freeBlocks -->5<!-- /count --> blocks are free under the MIT licence; [Detent Pro](https://detentui.com/pro?utm_source=github&utm_medium=readme) adds the rest.
+
+## Free and Pro
+
+Start free. Pro unlocks the whole library.
+
+| | Free | [Detent Pro](https://detentui.com/pro?utm_source=github&utm_medium=readme) |
+| --- | --- | --- |
+| Components | 25 | All 49 (24 more) |
+| Blocks | 5 page sections | All 21 (16 more: app screens, flows and sections) |
+| Templates | — | 2: the Detent agent app and the Dusk landing page |
+| Licence | [MIT](LICENSE) | [Detent licence](https://detentui.com/licence?utm_source=github&utm_medium=readme): one person, unlimited personal and commercial projects, client work included, no redistribution |
+| Price | Free | **$149 one-time** (plus tax where it applies), every update for life. [Get Pro](https://detentui.com/pro?utm_source=github&utm_medium=readme) |
+| Install | `npx shadcn@latest add https://detentui.com/r/<name>` | `npx shadcn@latest add @detent-pro/<name>` with a Pro key ([setup](https://detentui.com/docs?utm_source=github&utm_medium=readme#pro)) |
+
+Pro adds the agent screens (agent dashboard, agent chat with tool approvals, evals, code review, task to merge, incident, workflow, support inbox, voice mode, voice session), the data screens (data table, calendar, settings, onboarding, metered pricing, live features) and the advanced charts (radar, lasso scatter, dot histogram, funnel, revenue bridge, cash forecast, ask your data).
+
+Pro source lives in a private repository. Without it, this repository still builds and runs: each Pro preview becomes a locked stand-in from `src/locked`.
+
+[Explore Detent Pro →](https://detentui.com/pro?utm_source=github&utm_medium=readme)
 
 ## See it working
 
@@ -52,91 +80,91 @@ Every image below is a screenshot of the real piece. Click one to use it live.
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://detentui.com/components/diff"><img src="assets/readme/diff.jpg" alt="Diff review component reviewing an AI agent's change to refunds.ts, with three hunks marked accepted, accepted and rejected" /></a>
-      <br /><b><a href="https://detentui.com/components/diff">Diff review</a></b> · Free<br />
+      <a href="https://detentui.com/components/diff?utm_source=github&utm_medium=readme"><img src="assets/readme/diff.jpg" alt="Diff review component reviewing an AI agent's change to refunds.ts, with three hunks marked accepted, accepted and rejected" /></a>
+      <br /><b><a href="https://detentui.com/components/diff?utm_source=github&utm_medium=readme">Diff review</a></b> · Free<br />
       <sub>Code an agent wants to change, reviewed hunk by hunk, unified or split.</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://detentui.com/components/models"><img src="assets/readme/models.jpg" alt="Model and effort picker listing Flash, Pro, Code and Max with time and cost per answer at Max effort" /></a>
-      <br /><b><a href="https://detentui.com/components/models">Model &amp; effort</a></b> · Free<br />
+      <a href="https://detentui.com/components/models?utm_source=github&utm_medium=readme"><img src="assets/readme/models.jpg" alt="Model and effort picker listing Flash, Pro, Code and Max with time and cost per answer at Max effort" /></a>
+      <br /><b><a href="https://detentui.com/components/models?utm_source=github&utm_medium=readme">Model &amp; effort</a></b> · Free<br />
       <sub>Pick a model and drag how hard it thinks; time and cost update as you drag.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://detentui.com/components/trace"><img src="assets/readme/trace.jpg" alt="Run waterfall showing a refund agent run of 9.18 seconds, half of it waiting on the user, with each step on its own time track" /></a>
-      <br /><b><a href="https://detentui.com/components/trace">Run waterfall</a></b> · Pro<br />
+      <a href="https://detentui.com/components/trace?utm_source=github&utm_medium=readme"><img src="assets/readme/trace.jpg" alt="Run waterfall showing a refund agent run of 9.18 seconds, half of it waiting on the user, with each step on its own time track" /></a>
+      <br /><b><a href="https://detentui.com/components/trace?utm_source=github&utm_medium=readme">Run waterfall</a></b> · Pro<br />
       <sub>An agent run as one bar of where the time went, then every step in plain words.</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://detentui.com/components/voicenote"><img src="assets/readme/voicenote.jpg" alt="Voice note player with a dotted waveform at 0:13 of 0:17, 1.5x speed and a transcript that follows the voice" /></a>
-      <br /><b><a href="https://detentui.com/components/voicenote">Voice note</a></b> · Free<br />
+      <a href="https://detentui.com/components/voicenote?utm_source=github&utm_medium=readme"><img src="assets/readme/voicenote.jpg" alt="Voice note player with a dotted waveform at 0:13 of 0:17, 1.5x speed and a transcript that follows the voice" /></a>
+      <br /><b><a href="https://detentui.com/components/voicenote?utm_source=github&utm_medium=readme">Voice note</a></b> · Free<br />
       <sub>A voice reply with a waveform that inks in and a transcript that follows word by word.</sub>
     </td>
   </tr>
 </table>
 
-<a href="https://detentui.com/components/diff"><img src="assets/readme/diff-review.gif" alt="Diff review playing: changed lines stream in, the view slides from unified to split, each hunk is accepted or rejected, and the change is applied" width="560" /></a>
+<a href="https://detentui.com/components/diff?utm_source=github&utm_medium=readme"><img src="assets/readme/diff-review.gif" alt="Diff review playing: changed lines stream in, the view slides from unified to split, each hunk is accepted or rejected, and the change is applied" width="560" /></a>
 
 <sub>Diff review playing through on its own: lines stream in, verdicts stamp down, the change is applied.</sub>
 
-More: [Prompt box](https://detentui.com/components/prompt), [Prompt tray](https://detentui.com/components/prompt-tray), [Rewrite](https://detentui.com/components/rewrite), [Agent canvas](https://detentui.com/components/agent-canvas), [Agent wallet](https://detentui.com/components/agent-wallet), [Support chat](https://detentui.com/components/support-chat). All of them, by the job they do: [detentui.com/ai-agent-ui](https://detentui.com/ai-agent-ui).
+More: [Prompt box](https://detentui.com/components/prompt?utm_source=github&utm_medium=readme), [Prompt tray](https://detentui.com/components/prompt-tray?utm_source=github&utm_medium=readme), [Rewrite](https://detentui.com/components/rewrite?utm_source=github&utm_medium=readme), [Agent canvas](https://detentui.com/components/agent-canvas?utm_source=github&utm_medium=readme), [Agent wallet](https://detentui.com/components/agent-wallet?utm_source=github&utm_medium=readme), [Support chat](https://detentui.com/components/support-chat?utm_source=github&utm_medium=readme). All of them, by the job they do: [detentui.com/ai-agent-ui](https://detentui.com/ai-agent-ui?utm_source=github&utm_medium=readme).
 
 ### Charts that say what changed
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://detentui.com/components/chart"><img src="assets/readme/chart.jpg" alt="Baseline line chart reading Since Sep 27, up $9,800 by Oct 8, or 19.4%, with the line above the baseline shaded blue" /></a>
-      <br /><b><a href="https://detentui.com/components/chart">Baseline chart</a></b> · Free<br />
+      <a href="https://detentui.com/components/chart?utm_source=github&utm_medium=readme"><img src="assets/readme/chart.jpg" alt="Baseline line chart reading Since Sep 27, up $9,800 by Oct 8, or 19.4%, with the line above the baseline shaded blue" /></a>
+      <br /><b><a href="https://detentui.com/components/chart?utm_source=github&utm_medium=readme">Baseline chart</a></b> · Free<br />
       <sub>Click any day and it becomes the baseline; the sentence reads again from there.</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://detentui.com/components/trend"><img src="assets/readme/trend.jpg" alt="Outlook chart with history as a line and the forecast as a widening band, reading By Oct 30, 17M to 26M tokens a day" /></a>
-      <br /><b><a href="https://detentui.com/components/trend">Outlook chart</a></b> · Free<br />
+      <a href="https://detentui.com/components/trend?utm_source=github&utm_medium=readme"><img src="assets/readme/trend.jpg" alt="Outlook chart with history as a line and the forecast as a widening band, reading By Oct 30, 17M to 26M tokens a day" /></a>
+      <br /><b><a href="https://detentui.com/components/trend?utm_source=github&utm_medium=readme">Outlook chart</a></b> · Free<br />
       <sub>A forecast drawn as a band that widens where it is less certain.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://detentui.com/components/funnel"><img src="assets/readme/funnel.jpg" alt="Flow funnel from 48,200 visitors to 1,198 paid, with a headline saying a 36% trial rate adds 112 paying customers a month" /></a>
-      <br /><b><a href="https://detentui.com/components/funnel">Flow funnel</a></b> · Pro<br />
+      <a href="https://detentui.com/components/funnel?utm_source=github&utm_medium=readme"><img src="assets/readme/funnel.jpg" alt="Flow funnel from 48,200 visitors to 1,198 paid, with a headline saying a 36% trial rate adds 112 paying customers a month" /></a>
+      <br /><b><a href="https://detentui.com/components/funnel?utm_source=github&utm_medium=readme">Flow funnel</a></b> · Pro<br />
       <sub>Pull a step wider and the headline says what a better rate is worth.</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://detentui.com/components/histogram"><img src="assets/readme/histogram.jpg" alt="Dot histogram of response times with 8.4% of requests slower than an 892ms target, the slow dots in red" /></a>
-      <br /><b><a href="https://detentui.com/components/histogram">Dot histogram</a></b> · Pro<br />
+      <a href="https://detentui.com/components/histogram?utm_source=github&utm_medium=readme"><img src="assets/readme/histogram.jpg" alt="Dot histogram of response times with 8.4% of requests slower than an 892ms target, the slow dots in red" /></a>
+      <br /><b><a href="https://detentui.com/components/histogram?utm_source=github&utm_medium=readme">Dot histogram</a></b> · Pro<br />
       <sub>A distribution stacked from dots; drag the target and everything past it turns red.</sub>
     </td>
   </tr>
 </table>
 
-More: [Metric explainer](https://detentui.com/components/metric), [Revenue bridge](https://detentui.com/components/bridge), [Goal numerals](https://detentui.com/components/rings), [Shift](https://detentui.com/components/shift), [Lasso scatter](https://detentui.com/components/scatter), [Matchup radar](https://detentui.com/components/radar). All the charts, and when to use a charting library instead: [detentui.com/react-chart-components](https://detentui.com/react-chart-components).
+More: [Metric explainer](https://detentui.com/components/metric?utm_source=github&utm_medium=readme), [Revenue bridge](https://detentui.com/components/bridge?utm_source=github&utm_medium=readme), [Goal numerals](https://detentui.com/components/rings?utm_source=github&utm_medium=readme), [Shift](https://detentui.com/components/shift?utm_source=github&utm_medium=readme), [Lasso scatter](https://detentui.com/components/scatter?utm_source=github&utm_medium=readme), [Matchup radar](https://detentui.com/components/radar?utm_source=github&utm_medium=readme). All the charts, and when to use a charting library instead: [detentui.com/react-chart-components](https://detentui.com/react-chart-components?utm_source=github&utm_medium=readme).
 
 ### Whole screens
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://detentui.com/blocks/support-inbox"><img src="assets/readme/support-inbox.jpg" alt="Support inbox block with conversations sorted by label and an AI-drafted reply to a customer asking about SSO" /></a>
-      <br /><b><a href="https://detentui.com/blocks/support-inbox">Support inbox</a></b> · Pro<br />
+      <a href="https://detentui.com/blocks/support-inbox?utm_source=github&utm_medium=readme"><img src="assets/readme/support-inbox.jpg" alt="Support inbox block with conversations sorted by label and an AI-drafted reply to a customer asking about SSO" /></a>
+      <br /><b><a href="https://detentui.com/blocks/support-inbox?utm_source=github&utm_medium=readme">Support inbox</a></b> · Pro<br />
       <sub>An inbox the AI has already sorted, with replies drafted from their sources.</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://detentui.com/blocks/evals"><img src="assets/readme/evals.jpg" alt="Evals block comparing prompt v12 against v13 case by case, with pass rate, time to answer, cost per answer and regressions" /></a>
-      <br /><b><a href="https://detentui.com/blocks/evals">Evals</a></b> · Pro<br />
+      <a href="https://detentui.com/blocks/evals?utm_source=github&utm_medium=readme"><img src="assets/readme/evals.jpg" alt="Evals block comparing prompt v12 against v13 case by case, with pass rate, time to answer, cost per answer and regressions" /></a>
+      <br /><b><a href="https://detentui.com/blocks/evals?utm_source=github&utm_medium=readme">Evals</a></b> · Pro<br />
       <sub>A candidate prompt against the one in production, case by case, before it ships.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://detentui.com/blocks/code-review"><img src="assets/readme/code-review.jpg" alt="Code review block showing a pull request where the agent answers a review comment with a change" /></a>
-      <br /><b><a href="https://detentui.com/blocks/code-review">Code review</a></b> · Pro<br />
+      <a href="https://detentui.com/blocks/code-review?utm_source=github&utm_medium=readme"><img src="assets/readme/code-review.jpg" alt="Code review block showing a pull request where the agent answers a review comment with a change" /></a>
+      <br /><b><a href="https://detentui.com/blocks/code-review?utm_source=github&utm_medium=readme">Code review</a></b> · Pro<br />
       <sub>A pull request where the agent answers your comments with a change you apply in one press.</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://detentui.com/blocks/task-to-merge"><img src="assets/readme/task-to-merge.jpg" alt="Task to merge block with an issue's activity, the agent's changes, a passing test run and a deploy approval" /></a>
-      <br /><b><a href="https://detentui.com/blocks/task-to-merge">Task to merge</a></b> · Pro<br />
+      <a href="https://detentui.com/blocks/task-to-merge?utm_source=github&utm_medium=readme"><img src="assets/readme/task-to-merge.jpg" alt="Task to merge block with an issue's activity, the agent's changes, a passing test run and a deploy approval" /></a>
+      <br /><b><a href="https://detentui.com/blocks/task-to-merge?utm_source=github&utm_medium=readme">Task to merge</a></b> · Pro<br />
       <sub>A task from plan to merged pull request, with one approval on the way.</sub>
     </td>
   </tr>
@@ -147,36 +175,17 @@ More: [Metric explainer](https://detentui.com/components/metric), [Revenue bridg
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://detentui.com/templates/detent"><img src="assets/readme/template-detent.jpg" alt="Detent agent app template with sessions in a sidebar and a thread where the agent reports tests passing and an opened pull request" /></a>
-      <br /><b><a href="https://detentui.com/templates/detent">Detent</a></b> · App template · Pro<br />
+      <a href="https://detentui.com/templates/detent?utm_source=github&utm_medium=readme"><img src="assets/readme/template-detent.jpg" alt="Detent agent app template with sessions in a sidebar and a thread where the agent reports tests passing and an opened pull request" /></a>
+      <br /><b><a href="https://detentui.com/templates/detent?utm_source=github&utm_medium=readme">Detent</a></b> · App template · Pro<br />
       <sub>An AI agent workspace: sessions, a thread that shows its work, approvals, a composer with tools.</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://detentui.com/templates/dusk"><img src="assets/readme/template-dusk.jpg" alt="Dusk landing page template for a backend and security agent, headlined The backend agent for AI-built software" /></a>
-      <br /><b><a href="https://detentui.com/templates/dusk">Dusk</a></b> · Landing page · Pro<br />
+      <a href="https://detentui.com/templates/dusk?utm_source=github&utm_medium=readme"><img src="assets/readme/template-dusk.jpg" alt="Dusk landing page template for a backend and security agent, headlined The backend agent for AI-built software" /></a>
+      <br /><b><a href="https://detentui.com/templates/dusk?utm_source=github&utm_medium=readme">Dusk</a></b> · Landing page · Pro<br />
       <sub>A landing page for an AI agent product, in light and dark.</sub>
     </td>
   </tr>
 </table>
-
-## Free and Pro
-
-Start free. Pro unlocks the whole library.
-
-| | Free | [Detent Pro](https://detentui.com/pro) |
-| --- | --- | --- |
-| Components | 25 | All 49 (24 more) |
-| Blocks | 5 page sections | All 21 (16 more: app screens, flows and sections) |
-| Templates | — | 2: the Detent agent app and the Dusk landing page |
-| Licence | [MIT](LICENSE) | [Detent licence](https://detentui.com/licence): one person, unlimited personal and commercial projects, client work included, no redistribution |
-| Price | Free | One payment, every update for life. Current price on [detentui.com/pro](https://detentui.com/pro) |
-| Install | `npx shadcn@latest add https://detentui.com/r/<name>` | `npx shadcn@latest add @detent-pro/<name>` with a Pro key ([setup](https://detentui.com/docs#pro)) |
-
-Pro adds the agent screens (agent dashboard, agent chat with tool approvals, evals, code review, task to merge, incident, workflow, support inbox, voice mode, voice session), the data screens (data table, calendar, settings, onboarding, metered pricing, live features) and the advanced charts (radar, lasso scatter, dot histogram, funnel, revenue bridge, cash forecast, ask your data).
-
-Pro source lives in a private repository. Without it, this repository still builds and runs: each Pro preview becomes a locked stand-in from `src/locked`.
-
-[Explore Detent Pro →](https://detentui.com/pro)
 
 ## Why Detent UI
 
@@ -236,7 +245,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-Any other piece installs the same way: `npx shadcn@latest add https://detentui.com/r/<name>`. Each component's page on [detentui.com](https://detentui.com/components) has its props, a working example and its install command. The full walkthrough is in [Get started](https://detentui.com/docs).
+Any other piece installs the same way: `npx shadcn@latest add https://detentui.com/r/<name>`. Each component's page on [detentui.com](https://detentui.com/components?utm_source=github&utm_medium=readme) has its props, a working example and its install command. The full walkthrough is in [Get started](https://detentui.com/docs?utm_source=github&utm_medium=readme).
 
 ## The free catalogue
 
@@ -248,17 +257,17 @@ Any other piece installs the same way: `npx shadcn@latest add https://detentui.c
 
 | Component | What it does | Install name |
 | --- | --- | --- |
-| [Prompt box](https://detentui.com/components/prompt) | AI chat input whose tray slides out to say what the model is doing | `prompt` |
-| [Prompt tray](https://detentui.com/components/prompt-tray) | Agent composer: files as pills above the text, a + menu for modes and files, a thinking glyph while it works | `prompt-tray` |
-| [Model & effort](https://detentui.com/components/models) | AI model picker: choose a model, drag how hard it thinks, see the cost | `models` |
-| [Diff review](https://detentui.com/components/diff) | Review an AI agent's code change hunk by hunk, unified or split | `diff` |
-| [Rewrite](https://detentui.com/components/rewrite) | Select a phrase, say how it should read, accept the AI rewrite with Tab | `rewrite` |
-| [Voice note](https://detentui.com/components/voicenote) | Audio player with a waveform that inks in and a transcript that follows | `voicenote` |
-| [Buddy](https://detentui.com/components/buddy) | An animated face for your AI assistant, with moods that react to the user | `buddy` |
-| [AI calendar](https://detentui.com/components/week) | Week calendar where you add events by typing, with a live draft and clash warnings | `week` |
-| [Tool call](https://detentui.com/components/tool-call) | One line for each tool an agent calls, live, and it never shifts | `tool-call` |
-| [Citation](https://detentui.com/components/citation) | Source numbers that open on the exact line they came from | `citation` |
-| [Agent status](https://detentui.com/components/agent-status) | One small mark for idle, working, needs you, blocked and done | `agent-status` |
+| [Prompt box](https://detentui.com/components/prompt?utm_source=github&utm_medium=readme) | AI chat input whose tray slides out to say what the model is doing | `prompt` |
+| [Prompt tray](https://detentui.com/components/prompt-tray?utm_source=github&utm_medium=readme) | Agent composer: files as pills above the text, a + menu for modes and files, a thinking glyph while it works | `prompt-tray` |
+| [Model & effort](https://detentui.com/components/models?utm_source=github&utm_medium=readme) | AI model picker: choose a model, drag how hard it thinks, see the cost | `models` |
+| [Diff review](https://detentui.com/components/diff?utm_source=github&utm_medium=readme) | Review an AI agent's code change hunk by hunk, unified or split | `diff` |
+| [Rewrite](https://detentui.com/components/rewrite?utm_source=github&utm_medium=readme) | Select a phrase, say how it should read, accept the AI rewrite with Tab | `rewrite` |
+| [Voice note](https://detentui.com/components/voicenote?utm_source=github&utm_medium=readme) | Audio player with a waveform that inks in and a transcript that follows | `voicenote` |
+| [Buddy](https://detentui.com/components/buddy?utm_source=github&utm_medium=readme) | An animated face for your AI assistant, with moods that react to the user | `buddy` |
+| [AI calendar](https://detentui.com/components/week?utm_source=github&utm_medium=readme) | Week calendar where you add events by typing, with a live draft and clash warnings | `week` |
+| [Tool call](https://detentui.com/components/tool-call?utm_source=github&utm_medium=readme) | One line for each tool an agent calls, live, and it never shifts | `tool-call` |
+| [Citation](https://detentui.com/components/citation?utm_source=github&utm_medium=readme) | Source numbers that open on the exact line they came from | `citation` |
+| [Agent status](https://detentui.com/components/agent-status?utm_source=github&utm_medium=readme) | One small mark for idle, working, needs you, blocked and done | `agent-status` |
 
 </details>
 
@@ -268,11 +277,11 @@ Any other piece installs the same way: `npx shadcn@latest add https://detentui.c
 
 | Component | What it does | Install name |
 | --- | --- | --- |
-| [Baseline chart](https://detentui.com/components/chart) | Interactive line chart: click any day to compare everything against it | `chart` |
-| [Outlook chart](https://detentui.com/components/trend) | Forecast chart drawn as a confidence band that thins where it's less certain | `trend` |
-| [Metric explainer](https://detentui.com/components/metric) | KPI card: the number, its change in words and the drivers behind it | `metric` |
-| [Goal numerals](https://detentui.com/components/rings) | Goal progress as soft bars with big percentages, flicked through by month | `rings` |
-| [Shift](https://detentui.com/components/shift) | Analytics breakdown as a list, bars or change, every number animating to its place | `shift` |
+| [Baseline chart](https://detentui.com/components/chart?utm_source=github&utm_medium=readme) | Interactive line chart: click any day to compare everything against it | `chart` |
+| [Outlook chart](https://detentui.com/components/trend?utm_source=github&utm_medium=readme) | Forecast chart drawn as a confidence band that thins where it's less certain | `trend` |
+| [Metric explainer](https://detentui.com/components/metric?utm_source=github&utm_medium=readme) | KPI card: the number, its change in words and the drivers behind it | `metric` |
+| [Goal numerals](https://detentui.com/components/rings?utm_source=github&utm_medium=readme) | Goal progress as soft bars with big percentages, flicked through by month | `rings` |
+| [Shift](https://detentui.com/components/shift?utm_source=github&utm_medium=readme) | Analytics breakdown as a list, bars or change, every number animating to its place | `shift` |
 
 </details>
 
@@ -282,12 +291,12 @@ Any other piece installs the same way: `npx shadcn@latest add https://detentui.c
 
 | Component | What it does | Install name |
 | --- | --- | --- |
-| [Popup](https://detentui.com/components/popup) | Radial context menu that opens around your finger: press, slide, let go | `popup` |
-| [Phrase](https://detentui.com/components/phrase) | Settings written as one sentence, with words to pick and numbers to drag | `phrase` |
-| [Rewind](https://detentui.com/components/rewind) | Textarea with history you can scrub back through, deleted words returning in colour | `rewind` |
-| [Upload](https://detentui.com/components/upload) | File upload dropzone: files tip the folder open and fall in as sheets | `upload` |
-| [Live list](https://detentui.com/components/livelist) | Real-time collaborative checklist, each item arriving with who added it | `livelist` |
-| [Vault](https://detentui.com/components/vault) | Web3 deposit and withdraw card with every wallet and chain state handled | `vault` |
+| [Popup](https://detentui.com/components/popup?utm_source=github&utm_medium=readme) | Radial context menu that opens around your finger: press, slide, let go | `popup` |
+| [Phrase](https://detentui.com/components/phrase?utm_source=github&utm_medium=readme) | Settings written as one sentence, with words to pick and numbers to drag | `phrase` |
+| [Rewind](https://detentui.com/components/rewind?utm_source=github&utm_medium=readme) | Textarea with history you can scrub back through, deleted words returning in colour | `rewind` |
+| [Upload](https://detentui.com/components/upload?utm_source=github&utm_medium=readme) | File upload dropzone: files tip the folder open and fall in as sheets | `upload` |
+| [Live list](https://detentui.com/components/livelist?utm_source=github&utm_medium=readme) | Real-time collaborative checklist, each item arriving with who added it | `livelist` |
+| [Vault](https://detentui.com/components/vault?utm_source=github&utm_medium=readme) | Web3 deposit and withdraw card with every wallet and chain state handled | `vault` |
 
 </details>
 
@@ -297,9 +306,9 @@ Any other piece installs the same way: `npx shadcn@latest add https://detentui.c
 
 | Component | What it does | Install name |
 | --- | --- | --- |
-| [Halo bands](https://detentui.com/components/halo) | Glow background that restarts at every curved edge and follows the pointer | `halo` |
-| [Announcement pill](https://detentui.com/components/announce) | The badge above a hero headline, with a line of light that runs round it once | `announce` |
-| [Slice text](https://detentui.com/components/slices) | Animated text: strips fly in, align into letters, then cut apart around the pointer | `slices` |
+| [Halo bands](https://detentui.com/components/halo?utm_source=github&utm_medium=readme) | Glow background that restarts at every curved edge and follows the pointer | `halo` |
+| [Announcement pill](https://detentui.com/components/announce?utm_source=github&utm_medium=readme) | The badge above a hero headline, with a line of light that runs round it once | `announce` |
+| [Slice text](https://detentui.com/components/slices?utm_source=github&utm_medium=readme) | Animated text: strips fly in, align into letters, then cut apart around the pointer | `slices` |
 
 </details>
 
@@ -309,11 +318,11 @@ Any other piece installs the same way: `npx shadcn@latest add https://detentui.c
 
 | Block | What it is | Install name |
 | --- | --- | --- |
-| [FAQ](https://detentui.com/blocks/faq) | FAQ section, searched as you type | `faq` |
-| [Testimonials](https://detentui.com/blocks/testimonials) | Testimonial section with the numbers behind each quote | `testimonials` |
-| [Integrations](https://detentui.com/blocks/integrations) | Integrations grid: your stack, through glass | `integrations` |
-| [Sign in](https://detentui.com/blocks/sign-in) | Sign-in page: one press, or a code by email | `sign-in` |
-| [Call to action](https://detentui.com/blocks/cta) | CTA section: one line, and an email field to start | `cta` |
+| [FAQ](https://detentui.com/blocks/faq?utm_source=github&utm_medium=readme) | FAQ section, searched as you type | `faq` |
+| [Testimonials](https://detentui.com/blocks/testimonials?utm_source=github&utm_medium=readme) | Testimonial section with the numbers behind each quote | `testimonials` |
+| [Integrations](https://detentui.com/blocks/integrations?utm_source=github&utm_medium=readme) | Integrations grid: your stack, through glass | `integrations` |
+| [Sign in](https://detentui.com/blocks/sign-in?utm_source=github&utm_medium=readme) | Sign-in page: one press, or a code by email | `sign-in` |
+| [Call to action](https://detentui.com/blocks/cta?utm_source=github&utm_medium=readme) | CTA section: one line, and an email field to start | `cta` |
 
 </details>
 
@@ -339,7 +348,7 @@ In Cursor, add it to `.cursor/mcp.json`:
 }
 ```
 
-Anywhere else, add the same URL as an HTTP server. Tools: `find`, `get`, `install`, `check_key`, and `plan` (whole-screen plans, with a Pro key). Setup details: [docs › Use the MCP server](https://detentui.com/docs#mcp).
+Anywhere else, add the same URL as an HTTP server. Tools: `find`, `get`, `install`, `check_key`, and `plan` (whole-screen plans, with a Pro key). Setup details: [docs › Use the MCP server](https://detentui.com/docs?utm_source=github&utm_medium=readme#mcp).
 
 ### llms.txt, markdown and Context7
 
@@ -403,7 +412,7 @@ Yes. Every piece follows your shadcn theme in light and dark, and respects `pref
 
 ## Run the site locally
 
-This repository is the source of [detentui.com](https://detentui.com) and the free components.
+This repository is the source of [detentui.com](https://detentui.com?utm_source=github&utm_medium=readme) and the free components.
 
 ```bash
 git clone https://github.com/ds-spec/detent-ui.git
@@ -428,6 +437,6 @@ If Detent saved you time, a star helps other developers find it.
 
 ## Licence
 
-The free components and this site's code are [MIT](LICENSE). Detent Pro has its own [licence](https://detentui.com/licence).
+The free components and this site's code are [MIT](LICENSE). Detent Pro has its own [licence](https://detentui.com/licence?utm_source=github&utm_medium=readme).
 
-[Website](https://detentui.com) · [Components](https://detentui.com/components) · [Blocks](https://detentui.com/blocks) · [Templates](https://detentui.com/templates) · [Docs](https://detentui.com/docs) · [Changelog](https://detentui.com/changelog) · [X](https://x.com/next_gendev)
+[Website](https://detentui.com?utm_source=github&utm_medium=readme) · [Components](https://detentui.com/components?utm_source=github&utm_medium=readme) · [Blocks](https://detentui.com/blocks?utm_source=github&utm_medium=readme) · [Templates](https://detentui.com/templates?utm_source=github&utm_medium=readme) · [Docs](https://detentui.com/docs?utm_source=github&utm_medium=readme) · [Changelog](https://detentui.com/changelog?utm_source=github&utm_medium=readme) · [X](https://x.com/next_gendev)
