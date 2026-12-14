@@ -1,5 +1,6 @@
 import { BLOCK_IDS } from './block-ids'
 import { UNLISTED } from './unlisted'
+import { TEMPLATES } from './templates'
 
 const PRO_CODE = [
   'answer',
@@ -33,7 +34,12 @@ const PRO_CODE = [
   'agent-canvas',
   'emoji',
   'mcp',
+  'agent-wallet',
+  'support-chat',
   'dotlight',
+  'agent-circuit',
+  'cost-ticker',
+  'agent-queue',
 ]
 
 export const PRO_COMPONENTS = PRO_CODE.filter((id) => !UNLISTED.has(id))
@@ -46,7 +52,21 @@ export const isProBlock = (id: string) => (BLOCK_IDS as readonly string[]).inclu
 
 export const PRO_BLOCK_COUNT = BLOCK_IDS.length - FREE_BLOCKS.length
 
-export const isLockedSource = (slug: string, blocks: string[]) => isProComponent(slug) || (blocks.includes(slug) && !FREE_BLOCKS.includes(slug)) || slug.startsWith('template-')
+export type ProScreens = { id: string; name: string; line: string; starter: string; repo: string }
+
+export const PRO_SCREENS: ProScreens[] = [
+  {
+    id: 'agent-screens',
+    name: 'Agent workspace screens',
+    line: 'Seven more screens for the Detent Agent Starter: the agent queue, a day of runs with their traces, usage against the budget, billing as one timeline, setting up an agent, a model playground and the knowledge it reads. Copy them into components/workspace and replace screens.tsx.',
+    starter: 'Detent Agent Starter',
+    repo: 'https://github.com/ds-spec/detent-agent-starter',
+  },
+]
+
+export const isProScreens = (id: string) => PRO_SCREENS.some((s) => s.id === id)
+
+export const isLockedSource = (slug: string, blocks: string[]) => isProComponent(slug) || (blocks.includes(slug) && !FREE_BLOCKS.includes(slug)) || slug.startsWith('template-') || isProScreens(slug)
 
 import { SITE } from './site'
 
@@ -60,18 +80,32 @@ const comeBack = (link: string) => {
   return url.toString()
 }
 
+export const INDIA_PRODUCT = 'pdt_0NsYWZkMeS8m4L1Jhhwqn'
+
 export const CHECKOUT = {
   pro: comeBack(process.env.NEXT_PUBLIC_CHECKOUT_PRO ?? '#checkout'),
   all: comeBack(process.env.NEXT_PUBLIC_CHECKOUT_ALL ?? '#checkout'),
 }
 
+/* Same $149 as everyone, but this product is tax inclusive in Dodo, so a buyer in India sees $149 total
+   instead of $149 + 18% GST added at the last step (India was 0 of 8 at Dodo before, Dec 7). */
+const INDIA_CHECKOUT = comeBack(`https://checkout.dodopayments.com/buy/${INDIA_PRODUCT}?quantity=1`)
+
 /** `meta` lands on the Dodo payment as metadata (Dodo reads every `metadata_*` query param). */
-export function checkoutFor(plan: keyof typeof CHECKOUT, account: { id: string; email: string } | null, meta: Record<string, string> = {}) {
-  const link = CHECKOUT[plan]
+/* A guest gives their email before checkout (BuyGate), so it's locked here like a signed-in buyer's: the
+   payment lands on the address they'll sign in with. */
+export function checkoutFor(plan: keyof typeof CHECKOUT, account: { id: string; email: string } | null, meta: Record<string, string> = {}, guestEmail?: string) {
+  const link = plan === 'pro' && meta.country === 'IN' ? INDIA_CHECKOUT : CHECKOUT[plan]
   if (!/^https?:\/\//.test(link)) return null
   const url = new URL(link)
   for (const [key, value] of Object.entries(meta)) url.searchParams.set(`metadata_${key}`, value)
-  if (!account) return url.toString()
+  if (!account) {
+    if (guestEmail) {
+      url.searchParams.set('email', guestEmail)
+      url.searchParams.set('disableEmail', 'true')
+    }
+    return url.toString()
+  }
   url.searchParams.set('email', account.email)
   url.searchParams.set('disableEmail', 'true')
   url.searchParams.set('metadata_detent_user', account.id)
@@ -95,12 +129,12 @@ export const PLANS: Plan[] = [
   {
     id: 'pro',
     name: 'Pro',
-    price: 99,
+    price: 149,
     seats: 'one person',
     line: 'Everything you build the product with.',
     cta: 'Get Pro',
     href: '/checkout/pro',
-    features: [`${PRO_COMPONENTS.length} Pro components`, `${PRO_BLOCK_COUNT} blocks: whole screens, already working`, 'The Detent app template', 'Installs with the shadcn CLI', 'Source in your project, yours to change', 'Every update, for life', 'Unlimited projects'],
+    features: [`${PRO_COMPONENTS.length} Pro components`, `${PRO_BLOCK_COUNT} blocks: whole screens, already working`, `Every template: ${TEMPLATES.map((t) => t.name).join(' and ')}`, 'Installs with the shadcn CLI', 'Source in your project, yours to change', 'Every update, for life', 'Unlimited projects'],
   },
   {
     id: 'all',

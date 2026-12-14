@@ -18,7 +18,7 @@ export async function POST(req: Request) {
   try {
     if (!(await allowed(`subscribe:${ip}`, 6))) return answer({ error: 'limited' }, 429)
     const fresh = await subscribe(email, source, country)
-    if (fresh) await deliver({ to: email, ...welcomeSubscriber(email), headers: listHeaders(email) }).catch((error) => console.error('[subscribe] welcome mail', error))
+    if (fresh) await deliver({ to: email, ...welcomeSubscriber(email, source), headers: listHeaders(email) }).catch((error) => console.error('[subscribe] welcome mail', error))
   } catch (error) {
     console.error('[subscribe]', error)
     return answer({ error: 'failed' }, 500)

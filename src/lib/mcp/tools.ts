@@ -25,7 +25,7 @@ const PIECES: Piece[] = [
     return { id: e.id, kind: 'component', name: e.name, pro: isProComponent(e.id), line: e.line, use: g?.use, avoid: g?.avoid, instead: g?.instead, words: [[`${e.id} ${e.name}`, 6], [SEARCH[e.id] ?? '', 3], [g?.use ?? '', 3], [e.line, 2], [e.category, 1], [e.details.join(' '), 1]] }
   }),
   ...BLOCKS.map((b): Piece => ({ id: b.id, kind: 'block', name: b.name, pro: isProBlock(b.id), line: b.line, words: [[`${b.id} ${b.name}`, 6], [SEARCH[b.id] ?? '', 3], [b.short, 3], [b.line, 2], [b.details.join(' '), 1]] })),
-  ...TEMPLATES.map((t): Piece => ({ id: t.id, kind: 'template', name: t.name, pro: true, line: t.line, words: [[`${t.id} ${t.name} template`, 6], [t.suits, 3], [t.details.join(" "), 2], [t.line, 2], [t.parts.map((p) => `${p.name} ${p.line}`).join(' '), 1]] })),
+  ...TEMPLATES.map((t): Piece => ({ id: t.id, kind: 'template', name: t.name, pro: true, line: t.line, words: [[`${t.id} ${t.name} template`, 6], [t.suits, 3], [t.pitch, 2], [t.line, 2], [t.parts.map((p) => `${p.name} ${p.line}`).join(' '), 1]] })),
 ].map((p) => ({ ...p, words: p.words.map(([text, w]) => [text.toLowerCase(), w] as [string, number]) }))
 
 const byId = (id: string) => PIECES.find((p) => p.id === id) ?? PIECES.find((p) => p.kind === 'template' && `template-${p.id}` === id) ?? null

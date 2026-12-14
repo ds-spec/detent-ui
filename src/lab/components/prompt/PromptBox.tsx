@@ -853,7 +853,7 @@ function Reach({ items, open, setOpen, layer, className, label, children }: { it
   const slide = useRef<{ x: number; y: number; moved: boolean } | null>(null)
   const opening = useRef(false)
 
-  const show = (keyed: boolean) => {
+  const show = (keyed: boolean, last = false) => {
     const b = button.current
     if (b && layer) {
       const r = b.getBoundingClientRect()
@@ -862,7 +862,8 @@ function Reach({ items, open, setOpen, layer, className, label, children }: { it
       const left = clamp((r.left - c.left) / k - 4, 0, Math.max(0, layer.offsetWidth - MENU_W))
       setPlace({ left, bottom: (c.bottom - r.top) / k + 8, ox: (r.left + r.width / 2 - c.left) / k - left })
     }
-    setHi(keyed ? 0 : -1)
+    const on = items.findIndex((m) => m.on)
+    setHi(!keyed ? -1 : last ? items.length - 1 : Math.max(0, on))
     setByKey(keyed)
     setOpen(true)
   }
@@ -879,9 +880,9 @@ function Reach({ items, open, setOpen, layer, className, label, children }: { it
     return row && list.current?.contains(row) ? +(row.dataset.row ?? -1) : -1
   }
 
-  const state = useRef({ hi, n: items.length, choose, close })
+  const state = useRef({ hi, n: items.length, names: items.map((m) => m.name.toLowerCase()), choose, close })
   useLayoutEffect(() => {
-    state.current = { hi, n: items.length, choose, close }
+    state.current = { hi, n: items.length, names: items.map((m) => m.name.toLowerCase()), choose, close }
   })
   useEffect(() => {
     if (!open) return
@@ -910,6 +911,14 @@ function Reach({ items, open, setOpen, layer, className, label, children }: { it
         e.stopPropagation()
         state.current.close(true)
       } else if (e.key === 'Tab') state.current.close(true)
+      else if (e.key.length === 1 && e.key !== ' ' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const { names, hi: from } = state.current
+        const k = e.key.toLowerCase()
+        for (let s = 1; s <= n; s++) {
+          const i = (Math.max(from, -1) + s + n) % n
+          if (names[i].startsWith(k)) return go(() => i)
+        }
+      }
     }
     document.addEventListener('pointerdown', away)
     document.addEventListener('keydown', keys, true)
@@ -932,7 +941,7 @@ function Reach({ items, open, setOpen, layer, className, label, children }: { it
         aria-label={label}
         onMouseDown={keep}
         onPointerDown={(e) => {
-          if (e.button || open) return
+          if (e.button || open || !e.nativeEvent.isTrusted) return
           show(false)
           opening.current = true
           slide.current = { x: e.clientX, y: e.clientY, moved: false }
@@ -966,7 +975,7 @@ function Reach({ items, open, setOpen, layer, className, label, children }: { it
         onKeyDown={(e) => {
           if (!open && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
             e.preventDefault()
-            show(true)
+            show(true, e.key === 'ArrowUp')
           }
         }}
         className={`ring-focus relative flex shrink-0 touch-none items-center justify-center transition-colors duration-150 ${className} ${HIT}`}

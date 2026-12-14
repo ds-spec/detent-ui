@@ -6,9 +6,12 @@ import { CONTACT } from '@/catalog/trust'
 import { Key } from '@/lab/blocks/kit/icons'
 import { KeySheet, RemoveKey, Snippet } from './Forms'
 import { Membership } from './Membership'
-import type { Feedback, Usage } from '@/lib/account/keys'
+import type { Usage } from '@/lib/account/keys'
+import type { Piece, Pulse } from '@/lib/account/pulse'
 import { FeedbackCard } from './Feedback'
 import { ProBadge } from './ProBadge'
+import { Project } from './Project'
+import type { Onboarding } from './welcome-options'
 import { SettingsCard, SettingsNav, SMALL_QUIET } from './Settings'
 import { Avatar, SignOutButton } from '@/site/UserMenu'
 
@@ -44,7 +47,7 @@ const USE: Step[] = [
 
 export type AccountKey = { id: string; name: string; hint: string; createdAt: number; usedAt: number | null }
 
-export function AccountView({ account, purchase, keys, usage = null, feedback = null, fromCheckout, max = 5 }: { account: { email: string; name: string; image: string | null }; purchase: { plan: Plan; since: number } | null; keys: AccountKey[]; usage?: Usage | null; feedback?: Feedback | null; fromCheckout: boolean; max?: number }) {
+export function AccountView({ account, purchase, keys, usage = null, feedback = null, pieces = [], fromCheckout, max = 5, project = null, demo = false }: { project?: Onboarding | null; demo?: boolean; account: { email: string; name: string; image: string | null }; purchase: { plan: Plan; since: number } | null; keys: AccountKey[]; usage?: Usage | null; feedback?: Pulse | null; pieces?: Piece[]; fromCheckout: boolean; max?: number }) {
   const MAX_KEYS = max
   const name = account.name || account.email.split('@')[0]
   const ask = !!purchase && (!!feedback || (usage?.components ?? 0) >= 2)
@@ -60,6 +63,7 @@ export function AccountView({ account, purchase, keys, usage = null, feedback = 
             {purchase && <ProBadge plan={purchase.plan} />}
           </div>
           <p className="mt-0.5 truncate text-[14px] text-ink-3">{account.email}</p>
+          {purchase && project && <Project saved={project} demo={demo} />}
         </div>
       </header>
 
@@ -76,7 +80,7 @@ export function AccountView({ account, purchase, keys, usage = null, feedback = 
         <div className="grid min-w-0 gap-6">
           <Membership purchase={purchase} usage={usage} arriving={fromCheckout && !purchase} thanks={fromCheckout} />
 
-          {ask && <FeedbackCard given={feedback} />}
+          {ask && <FeedbackCard given={feedback} pieces={pieces} />}
 
           <SettingsCard
             id="keys"
@@ -86,7 +90,7 @@ export function AccountView({ account, purchase, keys, usage = null, feedback = 
             action={<KeySheet count={keys.length} max={MAX_KEYS} compact />}
           >
             {keys.length > 0 ? (
-              <ul className="overflow-hidden rounded-[10px] shadow-[0_0_0_1px_var(--line)]">
+              <ul className="overflow-hidden rounded-[8px] shadow-[0_0_0_1px_var(--line)]">
                 {keys.map((key, i) => (
                   <li key={key.id} className={`flex items-center gap-3 px-4 py-3 ${i ? 'shadow-[inset_0_1px_0_var(--line)]' : ''}`}>
                     <span className="grid size-8 shrink-0 place-items-center rounded-[8px] bg-[color-mix(in_oklch,var(--ink)_6%,transparent)] text-ink-2">
@@ -107,8 +111,8 @@ export function AccountView({ account, purchase, keys, usage = null, feedback = 
                 ))}
               </ul>
             ) : (
-              <div className="grid place-items-center rounded-[10px] px-6 py-8 text-center shadow-[inset_0_0_0_1px_var(--line)]">
-                <span className="grid size-10 place-items-center rounded-[10px] bg-[color-mix(in_oklch,var(--ink)_6%,transparent)] text-ink-2">
+              <div className="grid place-items-center rounded-[8px] px-6 py-8 text-center shadow-[inset_0_0_0_1px_var(--line)]">
+                <span className="grid size-10 place-items-center rounded-[8px] bg-[color-mix(in_oklch,var(--ink)_6%,transparent)] text-ink-2">
                   <Key size={16} />
                 </span>
                 <p className="mt-3 text-[14px] font-medium text-ink">No keys yet</p>

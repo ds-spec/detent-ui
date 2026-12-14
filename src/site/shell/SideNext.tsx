@@ -19,6 +19,7 @@ const PLACES = [
   { href: FIRST_BLOCK, section: '/blocks', label: 'Blocks', icon: <I.Table size={14} /> },
   { href: '/templates', section: '/templates', label: 'Templates', icon: <I.Folder size={14} /> },
   { href: '/changelog', section: '/changelog', label: 'Changelog', icon: <I.Clock size={14} /> },
+  { href: '/guides', section: '/guides', label: 'Guides', icon: <I.Note size={14} /> },
 ]
 const OUT = [
   { href: 'https://github.com/ds-spec/detent-ui', label: 'GitHub', icon: <I.Fork size={14} /> },
@@ -33,11 +34,11 @@ const GLYPH: Record<string, ReactNode> = {
   carousel: <I.Picture size={13} />, halo: <I.Sun size={13} />, announce: <I.Bell size={13} />, slices: <I.FlipH size={13} />, threads: <I.Link size={13} />,
   'live-features': <I.Spark size={13} />, pricing: <I.Card size={13} />, integrations: <I.Plug size={13} />, testimonials: <I.Bubble size={13} />, faq: <I.ChevronDown size={13} />, cta: <I.ArrowRight size={13} />,
   calendar: <I.Calendar size={13} />, 'data-table': <I.Table size={13} />, analytics: <I.Chart size={13} />, 'agent-chat': <I.Prompt size={13} />, 'task-to-merge': <I.Fork size={13} />, 'voice-mode': <I.Mic size={13} />,
-  evals: <I.Check size={13} />, 'support-inbox': <I.Mail size={13} />, settings: <I.Sliders size={13} />, 'code-review': <I.Code size={13} />,
+  evals: <I.Check size={13} />, 'support-inbox': <I.Mail size={13} />, settings: <I.Sliders size={13} />, 'code-review': <I.Code size={13} />, incident: <I.Alert size={13} />,
   onboarding: <I.Plane size={13} />, 'sign-in': <I.Shield size={13} />, billing: <I.Bag size={13} />,
 }
 
-const row = 'ring-focus flex h-[30px] items-center gap-2.5 rounded-[7px] px-2 text-[13.5px] transition-colors duration-100'
+const row = 'ring-focus flex h-[30px] items-center gap-2.5 rounded-[6px] px-2 text-[13.5px] transition-colors duration-100'
 
 export function SideNext({ groups, current, onPick, preview, label = 'Components' }: { groups: RailGroup[]; current: string; onPick: (id: string) => void; preview?: Parameters<typeof usePeek>[1]; label?: string }) {
   const path = usePathname()
@@ -81,7 +82,7 @@ export function SideNext({ groups, current, onPick, preview, label = 'Components
           ))}
         </nav>
 
-        <label className="mt-6 flex h-[30px] items-center gap-2 rounded-[7px] px-2 text-[13px] text-ink-3 focus-within:bg-[var(--shell-hover)]">
+        <label className="mt-6 flex h-[30px] items-center gap-2 rounded-[6px] px-2 text-[13px] text-ink-3 focus-within:bg-[var(--shell-hover)]">
           <I.Search size={13} />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={count === 1 ? `Filter 1 ${label.toLowerCase().replace(/s$/, '')}` : `Filter ${count} ${label.toLowerCase()}`} className="w-full bg-transparent text-ink outline-none placeholder:text-ink-3" />
         </label>
@@ -106,8 +107,8 @@ export function SideNext({ groups, current, onPick, preview, label = 'Components
       {card}
       <ForPlan
         none={
-          <Link href="/pro" className="ring-focus group/pro mt-1 flex items-center gap-2 rounded-[10px] px-2.5 py-2 text-[12.5px] text-ink-2 transition-colors hover:bg-[var(--shell-hover)] hover:text-ink">
-            <span className="rounded-[5px] bg-[var(--accent)] px-1.5 text-[10.5px] font-medium leading-[18px] text-white">Pro</span>
+          <Link href="/pro" className="ring-focus group/pro mt-1 flex items-center gap-2 rounded-[8px] px-2.5 py-2 text-[12.5px] text-ink-2 transition-colors hover:bg-[var(--shell-hover)] hover:text-ink">
+            <span className="rounded-[4px] bg-[var(--accent)] px-1.5 text-[10.5px] font-medium leading-[18px] text-white">Pro</span>
             Pricing
             <span className="ml-auto text-ink-3"><PriceNow value={PLANS[0].price} /></span>
             <I.ArrowRight size={12} className="text-ink-3" />

@@ -55,7 +55,7 @@ export function ReadAlong({
     const r = wave.current!.getBoundingClientRect()
     seekTo(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * length)
   }
-  const n = Math.max(0, lines.findLastIndex((l) => l.at <= at))
+  const n = Math.max(0, lines.map((l) => l.at <= at).lastIndexOf(true))
   const line = lines[n]
   const until = lines[n + 1]?.at ?? length
   const words = line.text.split(' ')

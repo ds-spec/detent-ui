@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ENTRIES } from '@/catalog/meta'
-import { PRO_COMPONENTS } from '@/catalog/pro'
+import { COUNTS } from '@/catalog/counts'
 import { CONTACT, LICENSOR, UPDATED, updated } from '@/catalog/trust'
 import { LegalPage, List, P, Strong } from '@/site/trust/Legal'
 import { page } from '@/site/seo'
@@ -36,7 +35,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.`
 
 export default function Licence() {
-  const free = ENTRIES.length - PRO_COMPONENTS.length
+  const free = COUNTS.free
   return (
     <LegalPage
       label="Licence"
@@ -50,7 +49,7 @@ export default function Licence() {
           body: (
             <>
               <P>The {free} free components are licensed under the MIT License. Use them in anything, change them however you like, and share what you make. Keep the notice below with them.</P>
-              <pre className="mt-5 whitespace-pre-wrap break-words rounded-[14px] bg-surface-2 p-5 font-mono text-[12px] leading-[1.6] text-ink-2 sm:whitespace-pre sm:overflow-x-auto">{MIT}</pre>
+              <pre className="mt-5 whitespace-pre-wrap break-words rounded-[12px] bg-surface-2 p-5 font-mono text-[12px] leading-[1.6] text-ink-2 sm:whitespace-pre sm:overflow-x-auto">{MIT}</pre>
             </>
           ),
         },
@@ -59,7 +58,7 @@ export default function Licence() {
           title: 'What a Pro licence covers',
           body: (
             <>
-              <P>A Pro licence covers the {PRO_COMPONENTS.length} Pro components, every block that isn’t free and every template: everything sold now and every update that follows.</P>
+              <P>A Pro licence covers the {COUNTS.proComponents} Pro components, every block that isn’t free and every template: everything sold now and every update that follows.</P>
               <P>
                 <Strong>Pro</Strong> is for one person, who can make keys for CI and shared repositories.
               </P>
@@ -81,6 +80,11 @@ export default function Licence() {
               ]}
             />
           ),
+        },
+        {
+          id: 'reference',
+          title: 'Using Pro as a reference',
+          body: <P>You don’t have to install Pro as it is. You may study, rebuild and adapt any Pro screen in your own design system, its layout, states, motion and interactions included, for any number of your own or your clients’ projects. That’s exactly what Pro is for. What you can’t do is resell or redistribute the Pro source, or publish it as a kit or template. The same goes for a close rebuild: it belongs in your products, not in a kit you sell or share.</P>,
         },
         {
           id: 'cannot',

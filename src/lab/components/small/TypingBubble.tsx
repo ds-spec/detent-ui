@@ -67,7 +67,7 @@ export function TypingBubble({
   const stack = useRef<HTMLDivElement>(null)
   useStack(stack, 6)
   const reduce = useReducedMotion()
-  const lastMe = lines.findLastIndex((l) => l.from === 'me')
+  const lastMe = lines.map((l) => l.from === 'me').lastIndexOf(true)
   const answering = lines.slice(lastMe + 1).some((l) => l.from === 'agent')
   return (
     <div className="relative h-[340px] w-[372px] max-w-full overflow-hidden" role="log" aria-live="polite">

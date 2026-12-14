@@ -12,7 +12,22 @@ const plate = `ring-focus flex h-11 min-w-0 max-w-[260px] flex-1 items-center ga
 
 export function Pager({ prev, next, onPick }: { prev: Stop; next: Stop; onPick?: (href: string) => void }) {
   const [away, setAway] = useState(false)
+  const [covering, setCovering] = useState(false)
   const side = useSideNew()
+  useEffect(() => {
+    const desks = [...document.querySelectorAll('[data-desk]')]
+    if (!desks.length) return setCovering(false)
+    const seen = new Set<Element>()
+    const watch = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)
+        setCovering(seen.size > 0)
+      },
+      { rootMargin: `-${Math.max(0, window.innerHeight - 88)}px 0px 0px 0px` },
+    )
+    desks.forEach((d) => watch.observe(d))
+    return () => watch.disconnect()
+  }, [prev.href, next.href])
   useEffect(() => {
     let last = window.scrollY
     const on = () => {
@@ -31,7 +46,7 @@ export function Pager({ prev, next, onPick }: { prev: Stop; next: Stop; onPick?:
     onPick(stop.href)
   }
   return (
-    <nav aria-label="Previous and next" className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center gap-2 px-4 pb-[max(12px,env(safe-area-inset-bottom))] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.2,0,0,1)] focus-within:translate-y-0 motion-reduce:transition-none lg:hidden ${away ? 'translate-y-[calc(100%+8px)]' : ''}`}>
+    <nav aria-label="Previous and next" className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center gap-2 px-4 pb-[max(12px,env(safe-area-inset-bottom))] transition-transform duration-300 [transition-timing-function:cubic-bezier(0.2,0,0,1)] focus-within:translate-y-0 motion-reduce:transition-none lg:hidden ${away || covering ? 'translate-y-[calc(100%+8px)]' : ''}`}>
       <Link href={prev.href} onClick={go(prev)} aria-label={`Previous: ${prev.name}`} className={`pointer-events-auto ${side ? plate : pill}`}>
         <ArrowLeft size={15} className="shrink-0" />
         <span className="truncate">{prev.name}</span>

@@ -7,6 +7,7 @@ import type { AnimationPlaybackControls } from 'motion/react'
 import { ArrowUpRight } from '@/lab/icons'
 import { useTheme } from '@/lab/lib/hooks'
 import { TemplateBody } from '@pro'
+import { TemplateFrame } from './Frame'
 import type { Template } from '@/catalog/templates'
 import { Backdrop, Window } from '../blocks/Studio'
 import { useNear } from '../near'
@@ -43,18 +44,20 @@ export function TemplateCard({ t }: { t: Template }) {
   }
 
   return (
-    <article className="group/card relative rounded-[30px] bg-surface p-2 shadow-[var(--card-edge)] transition-shadow duration-300 [transition-timing-function:cubic-bezier(0.2,0,0,1)] hover:shadow-[var(--card-lift)]" onPointerEnter={(e) => e.pointerType === 'mouse' && go(true)} onPointerLeave={() => go(false)}>
-      <div className="relative overflow-hidden rounded-[24px] p-3 sm:p-10">
+    <article className="group/card relative rounded-[12px] bg-surface p-1 shadow-[var(--card-edge)] transition-shadow duration-300 [transition-timing-function:cubic-bezier(0.2,0,0,1)] hover:shadow-[var(--card-lift)]" onPointerEnter={(e) => e.pointerType === 'mouse' && go(true)} onPointerLeave={() => go(false)}>
+      <div className="relative overflow-hidden rounded-[8px] p-3 sm:p-10">
         <Backdrop tone={TONE[t.id] ?? 'rose'} />
         <div ref={box} className="relative h-[clamp(520px,58vw,780px)]" inert>
           <Window title={t.window} chrome="browser">
-            <div ref={page} className="h-full overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {near ? <TemplateBody id={t.id} theme={app ? scheme : undefined} /> : null}
-            </div>
+            <TemplateFrame>
+              <div ref={page} data-template-scroller className="h-full overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {near ? <TemplateBody id={t.id} theme={scheme} /> : null}
+              </div>
+            </TemplateFrame>
           </Window>
         </div>
       </div>
-      <div className="relative flex items-end justify-between gap-6 px-3 pb-2 pt-5">
+      <div className="relative flex items-end justify-between gap-6 px-4 pb-3 pt-5">
         <div className="min-w-0">
           <p className="text-footnote text-ink-3">
             {app ? 'App' : 'Landing page'} · {t.kind}
@@ -81,7 +84,7 @@ export function TemplateCard({ t }: { t: Template }) {
           <ArrowUpRight size={16} className="transition-transform duration-200 group-hover/card:-translate-y-px group-hover/card:translate-x-px" />
         </span>
       </div>
-      <Link href={`/templates/${t.id}`} aria-label={`${t.name}, ${app ? 'an app' : 'a landing page'} for ${t.suits}`} className="ring-focus absolute inset-0 z-10 rounded-[30px]" />
+      <Link href={`/templates/${t.id}`} aria-label={`${t.name}, ${app ? 'an app' : 'a landing page'} for ${t.suits}`} className="ring-focus absolute inset-0 z-10 rounded-[12px]" />
     </article>
   )
 }

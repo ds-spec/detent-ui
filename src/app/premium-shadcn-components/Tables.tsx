@@ -16,7 +16,7 @@ function Head({ rows }: { rows: Library[] }) {
           <span className="sr-only">Criteria</span>
         </th>
         {rows.map((l) => (
-          <th key={l.id} scope="col" className={`min-w-[108px] px-3 pb-4 pt-5 text-left align-bottom font-normal ${l.ours ? `${OURS} rounded-t-[14px]` : ''}`}>
+          <th key={l.id} scope="col" className={`min-w-[108px] px-3 pb-4 pt-5 text-left align-bottom font-normal ${l.ours ? `${OURS} rounded-t-[12px]` : ''}`}>
             <a href={`#${l.id}`} className="ring-focus block rounded-[4px] text-[13px] leading-[1.3] tracking-[-0.01em] text-ink hover:underline">
               {l.name}
             </a>
@@ -60,7 +60,7 @@ function Row({ name, line, rows, cell }: { name: string; line?: string; rows: Li
 
 function Frame({ children, width }: { children: ReactNode; width: string }) {
   return (
-    <div className="overflow-x-auto rounded-[20px] bg-surface shadow-[var(--card-edge)] [scrollbar-width:thin]">
+    <div className="overflow-x-auto rounded-[12px] bg-surface shadow-[var(--card-edge)] [scrollbar-width:thin]">
       <table className={`w-full ${width} border-separate border-spacing-0`}>{children}</table>
     </div>
   )

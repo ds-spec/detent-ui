@@ -22,7 +22,7 @@ export function Files({ files }: { files: File[] }) {
     t.current = window.setTimeout(() => setCopied(false), 1500)
   }
   return (
-    <div className="overflow-hidden rounded-[24px] bg-surface shadow-border">
+    <div className="overflow-hidden rounded-[12px] bg-surface shadow-border">
       <div className="flex h-12 items-center gap-1 overflow-x-auto px-2.5 shadow-[inset_0_-1px_0_var(--line)] [scrollbar-width:none]" role="tablist" aria-label="Files">
         {files.map((f, i) => (
           <button

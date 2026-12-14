@@ -10,12 +10,17 @@ export const BLOCK_IDS = [
   'agent-chat',
   'task-to-merge',
   'voice-mode',
+  'voice-session',
   'evals',
+  'agent-dashboard',
   'support-inbox',
   'onboarding',
   'sign-in',
   'settings',
   'code-review',
+  'incident',
+  'workflow',
+  'match-review',
 ] as const
 
 export type BlockId = (typeof BLOCK_IDS)[number]

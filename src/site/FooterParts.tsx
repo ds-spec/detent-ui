@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 import { motion } from 'motion/react'
 import { Moon, Sun } from '@/lab/icons'
 import { BAYER } from './Dither'
+import { Tooltip } from '@/ui/Hint'
 
 type Choice = 'light' | 'dark' | 'system'
 const dark = () => matchMedia('(prefers-color-scheme: dark)').matches
@@ -51,19 +52,19 @@ export function ThemeSwitch() {
   return (
     <span role="radiogroup" aria-label="Theme" className="flex h-8 items-center rounded-full bg-surface-2 p-[3px]">
       {items.map(([c, label, icon]) => (
+        <Tooltip key={c} content={label} className="h-full">
         <button
-          key={c}
           type="button"
           role="radio"
           aria-checked={choice === c}
           aria-label={label}
-          title={label}
           onClick={() => pick(c)}
           className={`ring-focus relative flex h-full w-8 items-center justify-center rounded-full transition-colors duration-200 ${choice === c ? 'text-ink' : 'text-ink-3 hover:text-ink-2'}`}
         >
           {choice === c && <motion.span layoutId={id} className="absolute inset-0 rounded-full bg-plate shadow-raised" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
           <span className="relative">{icon}</span>
         </button>
+        </Tooltip>
       ))}
     </span>
   )

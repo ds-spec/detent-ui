@@ -22,8 +22,14 @@ const SCHEMA = [
   `create table if not exists free_installer (item text not null, day text not null, who text not null, primary key (item, day, who))`,
   `create table if not exists free_fetch (item text not null, day text not null, via text not null, n integer not null, primary key (item, day, via))`,
   `create table if not exists install_salt (day text primary key, value text not null)`,
+  `create table if not exists pulse (email text primary key, mood text not null, favourite text, at integer not null)`,
+  `create table if not exists pulse_ask (email text primary key, at integer not null)`,
   `create table if not exists subscriber (email text primary key, source text, created_at integer not null, unsubscribed_at integer, country text)`,
   `create table if not exists broadcast_sent (slug text not null, email text not null, at integer not null, primary key (slug, email))`,
+  `create table if not exists gift (code text primary key, email text not null unique, piece text not null, installs integer not null default 0, created_at integer not null)`,
+  `create table if not exists onboarding (email text primary key, building text, source text, started_at integer not null, done_at integer, skipped integer not null default 0)`,
+  `create table if not exists laptop_send (email text not null, page text, item text, opt_in integer not null default 0, first_source text, last_source text, created_at integer not null)`,
+  `create table if not exists onboarding_note (email text not null, step text not null, text text not null, primary key (email, step))`,
 ]
 
 let ready: Promise<Client> | undefined

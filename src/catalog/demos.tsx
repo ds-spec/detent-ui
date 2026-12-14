@@ -25,6 +25,7 @@ const FREE: Record<string, ComponentType> = {
   tooltip: lazy('tooltip', () => import('@/lab/demos/overlays').then((m) => m.TooltipDemo)),
   dropdown: lazy('dropdown', () => import('@/lab/demos/overlays').then((m) => m.DropdownDemo)),
   'context-menu': lazy('context-menu', () => import('@/lab/demos/overlays').then((m) => m.ContextDemo)),
+  'prompt-tray': lazy('prompt-tray', () => import('@/lab/demos/prompt-tray').then((m) => m.PromptTrayDemo)),
   voicenote: lazy('voicenote', () => import('@/lab/demos/voicenote').then((m) => m.VoiceNoteDemo)),
   hovercard: lazy('hovercard', () => import('@/lab/demos/overlays').then((m) => m.HoverCardDemo)),
   scaffold: lazy('scaffold', () => import('@/lab/demos/agent').then((m) => m.ScaffoldDemo)),
@@ -76,6 +77,12 @@ const FREE: Record<string, ComponentType> = {
   phrase: lazy('phrase', () => import('@/lab/demos/phrase').then((m) => m.PhraseDemo)),
   shift: lazy('shift', () => import('@/lab/demos/shift').then((m) => m.ShiftDemo)),
   livelist: lazy('livelist', () => import('@/lab/demos/livelist').then((m) => m.LiveListDemo)),
+  week: lazy('week', () => import('@/lab/demos/week').then((m) => m.WeekDemo)),
+  buddy: lazy('buddy', () => import('@/lab/demos/buddy').then((m) => m.BuddyDemo)),
+  vault: lazy('vault', () => import('@/lab/demos/vault').then((m) => m.VaultDemo)),
+  'tool-call': lazy('tool-call', () => import('@/lab/demos/tool-call').then((m) => m.ToolCallDemo)),
+  citation: lazy('citation', () => import('@/lab/demos/citation').then((m) => m.CitationDemo)),
+  'agent-status': lazy('agent-status', () => import('@/lab/demos/agent-status').then((m) => m.AgentStatusDemo)),
 }
 
 export const preloadDemo = (id: string) => void (loads[id] ?? (() => preloadProDemo(id)))()

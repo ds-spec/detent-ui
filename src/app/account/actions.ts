@@ -7,7 +7,10 @@ import { isAPIError } from 'better-auth/api'
 import { getAuth, socialProviders, type Provider } from '@/lib/account/auth'
 import { createKey, MAX_KEYS, purchaseFor, removeKey, saveFeedback } from '@/lib/account/keys'
 import { safeNext } from '@/lib/account/next'
-import { currentEmail, endSession, normalEmail } from '@/lib/account/session'
+import { endOnboarding, finishIfInstalled, firstInstallSince, onboardingFor, saveBuilding, saveNote, saveSource, startOnboarding } from '@/lib/account/onboarding'
+import { capture } from '@/lib/posthog-server'
+import { currentAccount, currentEmail, endSession, normalEmail } from '@/lib/account/session'
+import { cleanNote, isBuilding, isSource } from '@/site/account/welcome-options'
 
 export type LinkState = { sent?: string; error?: string; email?: string }
 export type KeyState = { secret?: string; error?: string }
@@ -63,4 +66,47 @@ export async function deleteKey(form: FormData) {
 
 export async function signOutHere() {
   await endSession()
+}
+
+async function proAccount() {
+  const account = await currentAccount()
+  if (!account) redirect('/account')
+  return (await purchaseFor(account.email)) ? account : null
+}
+
+export async function answerOnboarding(step: 'building' | 'source' | 'key' | 'install', value: string, changed = false, typed?: string) {
+  const account = await proAccount()
+  if (!account) return { ok: false }
+  const note = value === 'other' ? cleanNote(typed) || null : null
+  if (step === 'building') {
+    if (!isBuilding(value)) return { ok: false }
+    await saveBuilding(account.email, value)
+    await saveNote(account.email, 'building', note)
+  } else if (step === 'source') {
+    if (!isSource(value)) return { ok: false }
+    await saveSource(account.email, value)
+    await saveNote(account.email, 'source', note)
+  } else await startOnboarding(account.email)
+  const set = step === 'building' ? { building: value, building_note: note ?? undefined } : step === 'source' && value !== 'skipped' ? { found_via: value, found_via_note: note ?? undefined } : undefined
+  await capture(account.id, 'pro_onboarding_answered', { step, value: value.slice(0, 60), note: note ?? undefined, changed, ...(set ? { $set: set } : {}) })
+  if (changed) revalidatePath('/account')
+  return { ok: true }
+}
+
+export async function finishOnboarding(skipped: boolean, step?: string) {
+  const account = await proAccount()
+  if (!account) return
+  await endOnboarding(account.email, skipped)
+  const saved = await onboardingFor(account.email)
+  await capture(account.id, skipped ? 'pro_onboarding_skipped' : 'pro_onboarding_finished', { step, building: saved?.building ?? undefined, source: saved?.source ?? undefined })
+  revalidatePath('/account')
+}
+
+export async function watchFirstInstall() {
+  const account = await proAccount()
+  if (!account) return { used: false, item: null, at: null }
+  const saved = await onboardingFor(account.email)
+  const first = await firstInstallSince(account.email, saved?.startedAt ?? Date.now())
+  if (first.item && (await finishIfInstalled(account.email, saved))) await capture(account.id, 'pro_onboarding_finished', { step: 'install', building: saved?.building ?? undefined, source: saved?.source ?? undefined, first: first.item })
+  return first
 }

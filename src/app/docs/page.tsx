@@ -63,10 +63,26 @@ const REGISTRY = `{
   }
 }`
 
+const MCP_URL = `${SITE}/mcp`
+
+const MCP_ADD = `claude mcp add --transport http detent ${MCP_URL}`
+
+const MCP_CURSOR = `{
+  "mcpServers": {
+    "detent": { "url": "${MCP_URL}" }
+  }
+}`
+
+const MCP_PRO = `claude mcp add --transport http detent ${MCP_URL} \\
+  --header "Authorization: Bearer dtnt_your-key"`
+
+const ASK = 'Find a Detent component for picking an AI model and add it to the settings page.'
+
 const TOC = [
   ['agent', 'With your coding agent'],
   ['install', 'Install a component'],
   ['pro', 'Install Pro'],
+  ['mcp', 'Use the MCP server'],
   ['help', 'If something goes wrong'],
   ['next', 'Where to next'],
 ] as const
@@ -89,8 +105,8 @@ export default function Docs() {
               Detent installs with the shadcn CLI, so every piece lands in your project as source you own. {free} components are free under MIT; the rest come with Pro.
             </p>
 
-            <section id="agent" aria-labelledby="agent-h" className="mt-12 scroll-mt-28 rounded-[16px] bg-[var(--mount)] p-2 shadow-[0_0_0_1px_var(--line)]">
-              <div className="flex flex-wrap items-center justify-between gap-3 px-3 pb-3 pt-2">
+            <section id="agent" aria-labelledby="agent-h" className="mt-12 scroll-mt-28 rounded-[12px] bg-[var(--mount)] p-1 shadow-[0_0_0_1px_var(--line)]">
+              <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-4 pt-3">
                 <div>
                   <h2 id="agent-h" className="text-[15px] font-medium text-ink">
                     With your coding agent
@@ -99,7 +115,7 @@ export default function Docs() {
                 </div>
                 <CopyPrompt prompt={PROMPT} />
               </div>
-              <p className="rounded-[11px] bg-surface px-4 py-3.5 font-mono text-[13px] leading-[1.7] text-ink-2 shadow-[0_0_0_1px_var(--line)]">{PROMPT}</p>
+              <p className="rounded-[8px] bg-surface px-4 py-3.5 font-mono text-[13px] leading-[1.7] text-ink-2 shadow-[0_0_0_1px_var(--line)]">{PROMPT}</p>
             </section>
 
             <div className="mt-6 grid gap-2 sm:grid-cols-3">
@@ -164,12 +180,42 @@ export default function Docs() {
               </Steps>
             </Section>
 
+            <Section id="mcp" title="Use the MCP server" line="Connect Detent’s MCP server and your agent finds the right piece, reads how it works and installs it. It’s free, and there’s nothing to run.">
+              <Steps>
+                <Step n={1} title="Add it to your editor" line="In Claude Code, run this. In Cursor, add it to .cursor/mcp.json; anywhere else, add the same URL as an HTTP server.">
+                  <div className="flex flex-col gap-3">
+                    <CopyCommand fill command={MCP_ADD} />
+                    <Snippet file=".cursor/mcp.json" code={MCP_CURSOR} />
+                  </div>
+                </Step>
+                <Step n={2} title="Connect Pro" line="Pass your key as a header and Pro pieces and page plans open. Keep it in .env.local as well, where shadcn add reads it. Skip this without Pro.">
+                  <Snippet file="Terminal" code={MCP_PRO} />
+                </Step>
+                <Step n={3} title="Ask for what you need" line="Your agent searches Detent, reads how the piece works and installs it." last>
+                  <p className="rounded-[8px] bg-surface px-4 py-3.5 font-mono text-[13px] leading-[1.7] text-ink-2 shadow-[0_0_0_1px_var(--line)]">{ASK}</p>
+                </Step>
+              </Steps>
+              <p className="mt-6 text-[13px] text-ink-3">
+                Also listed on{' '}
+                <a
+                  href="https://glama.ai/mcp/connectors/io.github.ds-spec/detent"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="ring-focus rounded-[4px] underline decoration-[var(--line-strong)] underline-offset-[3px] transition-colors duration-150 hover:text-ink"
+                >
+                  Glama
+                </a>
+                , with each tool’s description and the server’s health.
+              </p>
+            </Section>
+
             <Section id="help" title="If something goes wrong">
-              <div className="overflow-hidden rounded-[14px] shadow-[0_0_0_1px_var(--line)]">
+              <div className="overflow-hidden rounded-[12px] shadow-[0_0_0_1px_var(--line)]">
                 <Fix q="pnpm stops with ERR_PNPM_IGNORED_BUILDS">That’s pnpm holding back Next.js’s own build scripts in a new project, not Detent. Run pnpm approve-builds, then install again.</Fix>
                 <Fix q="A Pro install answers 401 or 403">Check that the key is in .env.local as DETENT_PRO_KEY, that the registry block is in components.json, and that the key is still listed on your account page.</Fix>
                 <Fix q="It says there’s no Pro purchase on this email">Sign in with the address on your receipt. Bought with another one? Write to us and we’ll move it.</Fix>
                 <Fix q="Colours or type look unstyled">The theme stylesheet isn’t being loaded. The first install imports it into your global CSS; if you moved that file, import it again.</Fix>
+                <Fix q="The MCP server says my Pro key is missing">Add it to the connection as an Authorization: Bearer header, then reconnect the server. Ask your agent to run check_key: it says whether the key works and what to fix.</Fix>
                 <Fix q="My coding agent installs the wrong thing">
                   Point it at {HOST}/llms.txt first. It lists every component with the exact command that installs it, so the agent doesn’t have to guess.
                 </Fix>
@@ -187,8 +233,10 @@ export default function Docs() {
               <div className="grid gap-2 sm:grid-cols-2">
                 <Way href="/components" title="Components" line={`All ${ENTRIES.length}, running live. Each page has its command, props and code.`} />
                 <Way href="/blocks" title="Blocks" line={`${BLOCKS.length} whole screens built from the components.`} />
-                <Way href="/templates" title="Templates" line={`${TEMPLATES.length === 1 ? 'A whole app' : `${TEMPLATES.length} whole apps`} to start from.`} />
+                <Way href="/templates" title="Templates" line={`${TEMPLATES.length === 1 ? 'A template' : `${TEMPLATES.length} templates`} to start from: landing pages and apps.`} />
                 <Way href="/system" title="Design system" line="The type, materials, motion and shape every piece shares." />
+                <Way href="/guides/ai-elements-deprecated" title="AI Elements deprecated" line="Coming from Vercel’s AI Elements: what replaces each file, and what to use where nothing does." />
+                <Way href="/guides" title="Guides" line="Long reads on the hard parts of an AI product: approvals, diff review, choosing a chat library." />
               </div>
             </Section>
           </div>
@@ -246,7 +294,7 @@ function Step({ n, id, title, line, last = false, children }: { n: number; id?: 
 
 function Way({ href, title, line }: { href: string; title: string; line: string }) {
   return (
-    <Link href={href} className="ring-focus group/way flex flex-col rounded-[14px] bg-surface p-4 shadow-[0_0_0_1px_var(--line)] transition-shadow duration-200 hover:shadow-[0_0_0_1px_var(--line-strong),0_8px_24px_-14px_rgb(0_0_0/0.2)]">
+    <Link href={href} className="ring-focus group/way flex flex-col rounded-[12px] bg-surface p-4 shadow-[0_0_0_1px_var(--line)] transition-shadow duration-200 hover:shadow-[0_0_0_1px_var(--line-strong),0_8px_24px_-14px_rgb(0_0_0/0.2)]">
       <span className="flex items-center justify-between gap-2 text-[15px] font-medium text-ink">
         {title}
         <ArrowUpRight size={13} className="text-ink-3 transition-transform duration-150 group-hover/way:-translate-y-px group-hover/way:translate-x-px" />

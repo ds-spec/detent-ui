@@ -12,7 +12,7 @@ export function Live({ keep = false, height = 'h-[clamp(600px,calc(100dvh-180px)
   const [seen, setSeen] = useState(false)
   if (near && !seen) setSeen(true)
   return (
-    <div className="relative rounded-[32px] p-3 sm:p-8">
+    <div className="relative rounded-[12px] p-3 sm:p-8">
       <Backdrop />
       <div ref={box} className={`relative ${height}`}>
         <Window title="Detent Support" chrome="titled">

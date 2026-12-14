@@ -12,7 +12,7 @@ import { useTheme } from '@/lab/lib/hooks'
 import { tap } from '@/lab/lib/feel'
 import { RollingText } from '@/lab/ui/RollingText'
 import { BLOCK_VIEWS } from '@pro'
-import { BLOCKS, BLOCK_GROUPS, BLOCK_ORDER, KINDS } from '@/catalog/blocks'
+import { BLOCKS, BLOCK_GROUPS, BLOCK_ORDER, KINDS, propsOf } from '@/catalog/blocks'
 import type { Block } from '@/catalog/blocks'
 import { Kbd } from '@/lab/ui/Kbd'
 import { Hover } from '@/lab/ui/Hover'
@@ -33,6 +33,10 @@ import { useSideNew } from '../shell/side'
 import { BlockPiece, MoreLike } from '../library/Library'
 import { wellOf } from '../wells'
 import { ProPitch } from '../ProPitch'
+import { statesOf } from '@/catalog/states'
+import { usePinnedState } from '../pinned'
+import { States } from './States'
+import { articleOf, type BlockArticle } from '@/catalog/block-articles'
 
 const DETENTS = [
   { w: 390, name: 'Phone' },
@@ -90,6 +94,7 @@ function BlockViewer({ b, go }: { b: Block; go: (id: string) => void }) {
   const [stageTheme, setStageTheme] = useState<'light' | 'dark' | null>(null)
   const shown = stageTheme ?? page
   const side = useSideNew()
+  const article = articleOf(b.id)
 
   useEffect(() => {
     if (!present) return
@@ -119,10 +124,12 @@ function BlockViewer({ b, go }: { b: Block; go: (id: string) => void }) {
         <header className="flex flex-col gap-4 pt-7 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
           <div className="min-w-0">
             <p className="mb-2 flex items-center gap-2 text-[13px] text-ink-3">
+              {article && <span className="text-ink-2">{b.name}</span>}
               {KINDS[b.kind]}
               {isProBlock(b.id) && <ProTag />}
             </p>
-            <h1 className="text-[clamp(32px,3.8vw,48px)] font-normal leading-[1.08] tracking-[-0.045em] text-ink">{b.name}</h1>
+            <h1 className="text-[clamp(32px,3.8vw,48px)] font-normal leading-[1.08] tracking-[-0.045em] text-ink">{article?.heading ?? b.name}</h1>
+            {article && <p className="mt-3 max-w-[620px] text-[15px] leading-[1.6] text-ink-3">{article.answer}</p>}
           </div>
           <div className="min-w-0 lg:w-[480px]">
             <Install id={b.id} free={!isProBlock(b.id)} bare />
@@ -144,6 +151,8 @@ function BlockViewer({ b, go }: { b: Block; go: (id: string) => void }) {
           view={<Live id={b.id} />}
           code={<Code id={b.id} />}
         />
+        <States id={b.id} className="mt-3" />
+        {article && <Article id={b.id} a={article} />}
         {present && <Desk title={b.window} chrome={b.chrome} run={run} mode={mode} theme={stageTheme} present onExit={() => setPresent(false)} view={<Live id={b.id} />} code={<Code id={b.id} />} />}
         <ProPitch id={b.id} shelf="blocks" />
         <Props b={b} />
@@ -159,6 +168,7 @@ function BlockViewer({ b, go }: { b: Block; go: (id: string) => void }) {
     <main className="mx-auto max-w-[1280px] px-4 pb-24 sm:px-8 lg:pb-16">
       <header className="pt-8 sm:pt-10">
         <div className="flex flex-wrap items-center gap-2.5">
+          {article && <span className="text-[13px] text-ink">{b.name}</span>}
           <span className="text-[13px] text-ink-2">{KINDS[b.kind]}</span>
           {isProBlock(b.id) ? <ProTag /> : <FreeTag />}
           <span className="lg:hidden">
@@ -166,9 +176,10 @@ function BlockViewer({ b, go }: { b: Block; go: (id: string) => void }) {
           </span>
         </div>
         <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <h1 className="min-w-0 text-[clamp(36px,4vw,56px)] font-normal leading-[1.04] tracking-[-0.05em] text-ink">
-            {b.name}
-          </h1>
+          <div className="min-w-0">
+            <h1 className="text-[clamp(36px,4vw,56px)] font-normal leading-[1.04] tracking-[-0.05em] text-ink">{article?.heading ?? b.name}</h1>
+            {article && <p className="mt-4 max-w-[620px] text-[15px] leading-[1.6] text-ink-3">{article.answer}</p>}
+          </div>
           <div className="w-full shrink-0 sm:w-[400px] lg:w-[460px]">
             <Install id={b.id} free={!isProBlock(b.id)} />
           </div>
@@ -195,7 +206,10 @@ function BlockViewer({ b, go }: { b: Block; go: (id: string) => void }) {
           </span>
         </div>
         <Desk grow={b.kind === 'section'} title={b.window} chrome={b.chrome} run={run} mode={mode} theme={stageTheme} present={present} onExit={() => setPresent(false)} view={<Live id={b.id} />} code={<Code id={b.id} />} />
+        <States id={b.id} className="mt-3" />
       </div>
+
+      {article && <Article id={b.id} a={article} />}
 
       <ProPitch id={b.id} shelf="blocks" />
 
@@ -207,6 +221,76 @@ function BlockViewer({ b, go }: { b: Block; go: (id: string) => void }) {
       </nav>
       {!present && <Pager prev={{ name: prev.name, href: prev.id }} next={{ name: next.name, href: next.id }} onPick={go} />}
     </main>
+  )
+}
+
+/** `code` and [links](/path) inside a line of article text. */
+function Inline({ text }: { text: string }) {
+  const parts = text.split(/(`[^`]+`|\[[^\]]+\]\([^)]+\))/g)
+  return (
+    <>
+      {parts.map((p, i) => {
+        if (p.startsWith('`') && p.endsWith('`')) return <code key={i} className="font-mono text-[13.5px] text-ink-2">{p.slice(1, -1)}</code>
+        const link = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+        if (link)
+          return (
+            <Link key={i} href={link[2]} className="ring-focus rounded-[4px] text-ink-2 underline decoration-[var(--line-strong)] underline-offset-[3px] transition-colors hover:text-ink hover:decoration-ink">
+              {link[1]}
+            </Link>
+          )
+        return p
+      })}
+    </>
+  )
+}
+
+/** The long read under the demo: what it draws, its states, how to wire it, and questions. One reading column. */
+function Article({ id, a }: { id: string; a: BlockArticle }) {
+  return (
+    <article className="mt-20 max-w-[680px] sm:mt-28">
+      {a.sections.map((s) => (
+        <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className="mt-16 scroll-mt-28 first:mt-0">
+          <h2 id={`${s.id}-h`} className="text-[19px] font-medium tracking-[-0.02em] text-ink">
+            {s.title}
+          </h2>
+          {s.body.map((p, i) => (
+            <p key={i} className="mt-2 text-[15px] leading-[1.65] text-ink-3">
+              <Inline text={p} />
+            </p>
+          ))}
+          {s.list && (
+            <dl className="mt-5 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+              {s.list.map((l) => (
+                <div key={l.term} className="grid gap-1 py-3 sm:grid-cols-[140px_1fr] sm:gap-6">
+                  <dt className="text-[14px] text-ink">{l.term}</dt>
+                  <dd className="text-[14px] leading-[1.6] text-ink-3">{l.text}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {s.code && (
+            <div className="mt-5 flex flex-col gap-3">
+              {s.code.map((c) => (
+                <Snippet key={c.label} id={id} label={c.label} file={`article-${c.label.toLowerCase()}`} text={c.text} />
+              ))}
+            </div>
+          )}
+        </section>
+      ))}
+      <section id="questions" aria-labelledby="questions-h" className="mt-16 scroll-mt-28">
+        <h2 id="questions-h" className="text-[19px] font-medium tracking-[-0.02em] text-ink">
+          Questions
+        </h2>
+        <dl className="mt-5 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+          {a.faq.map((f) => (
+            <div key={f.q} className="py-4">
+              <dt className="text-[15px] font-medium text-ink">{f.q}</dt>
+              <dd className="mt-1 text-[14px] leading-[1.6] text-ink-3">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </article>
   )
 }
 
@@ -255,7 +339,7 @@ function Switcher({ current, prev, next, go }: { current: string; prev: Block; n
             ref={list}
             role="listbox"
             aria-label="Blocks"
-            className="absolute right-0 top-[calc(100%+8px)] z-30 max-h-[min(460px,70vh)] w-[280px] overflow-y-auto rounded-[16px] bg-surface p-1.5 shadow-modal [scrollbar-width:thin]"
+            className="absolute right-0 top-[calc(100%+8px)] z-30 max-h-[min(460px,70vh)] w-[280px] overflow-y-auto rounded-[12px] bg-surface p-1.5 shadow-modal [scrollbar-width:thin]"
             initial={{ opacity: 0, y: -4, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.98, transition: { duration: 0.12 } }}
@@ -269,7 +353,7 @@ function Switcher({ current, prev, next, go }: { current: string; prev: Block; n
                     {KINDS[k]}s <span className="tnum ml-1.5">{items.length}</span>
                   </p>
                   {items.map((x) => (
-                    <Link key={x.id} href={`/blocks/${x.id}`} role="option" aria-selected={x.id === current} data-row onClick={(e) => (setOpen(false), movesTo(go, x.id)(e))} className="ring-focus relative flex h-9 items-center gap-3 rounded-[9px] px-2.5">
+                    <Link key={x.id} href={`/blocks/${x.id}`} role="option" aria-selected={x.id === current} data-row onClick={(e) => (setOpen(false), movesTo(go, x.id)(e))} className="ring-focus relative flex h-9 items-center gap-3 rounded-[8px] px-2.5">
                       <span className={`min-w-0 flex-1 truncate text-footnote ${x.id === current ? 'font-medium text-ink' : 'text-ink-2'}`}>{x.name}</span>
                       {x.id === current && <Check size={14} className="shrink-0 text-ink" />}
                     </Link>
@@ -301,7 +385,7 @@ function Step({ b, dir, go }: { b: Block; dir: 'prev' | 'next'; go: (id: string)
             transition={{ duration: 0.15 }}
           >
             {b.name}
-            <kbd className="flex h-5 min-w-5 items-center justify-center rounded-[5px] bg-[color-mix(in_oklch,var(--surface)_18%,transparent)] px-1 font-sans text-caption">{dir === 'prev' ? '←' : '→'}</kbd>
+            <kbd className="flex h-5 min-w-5 items-center justify-center rounded-[4px] bg-[color-mix(in_oklch,var(--surface)_18%,transparent)] px-1 font-sans text-caption">{dir === 'prev' ? '←' : '→'}</kbd>
           </motion.span>
         )}
       </AnimatePresence>
@@ -315,7 +399,7 @@ function Neighbour({ b, dir, go }: { b: Block; dir: 'prev' | 'next'; go: (id: st
     <Link
       href={`/blocks/${b.id}`}
       onClick={movesTo(go, b.id)}
-      className={`ring-focus group/n flex items-center gap-4 rounded-[18px] p-5 shadow-[inset_0_0_0_1px_var(--line)] transition-[background-color,box-shadow] duration-200 active:bg-[color-mix(in_oklch,var(--accent)_9%,transparent)] hover:bg-[color-mix(in_oklch,var(--accent)_5%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--accent)_30%,transparent)] ${back ? '' : 'flex-row-reverse text-right'}`}
+      className={`ring-focus group/n flex items-center gap-4 rounded-[12px] p-5 shadow-[inset_0_0_0_1px_var(--line)] transition-[background-color,box-shadow] duration-200 active:bg-[color-mix(in_oklch,var(--accent)_9%,transparent)] hover:bg-[color-mix(in_oklch,var(--accent)_5%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--accent)_30%,transparent)] ${back ? '' : 'flex-row-reverse text-right'}`}
     >
       <span
         className={`flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-2 text-ink-2 transition-[transform,color,background-color] duration-300 ease-[cubic-bezier(0.2,0.9,0.25,1)] group-hover/n:bg-accent group-hover/n:text-white ${back ? 'group-hover/n:-translate-x-1' : 'group-hover/n:translate-x-1'}`}
@@ -341,17 +425,21 @@ function Usage({ b }: { b: Block }) {
   const events = b.props.filter(isEvent).slice(0, 3)
   const lines = [...data.map((p) => `  ${p.name}={${p.name}}`), ...events.map((p) => `  ${p.name}={(${argsOf(p.type)}) => {}}`)]
   const text = lines.length ? `<${b.component}\n${lines.join('\n')}\n/>` : `<${b.component} />`
+  return <Snippet id={b.id} label="Usage" file="usage" text={text} />
+}
+
+function Snippet({ id, label, file, text }: { id: string; label: string; file: string; text: string }) {
   const [copied, setCopied] = useState(false)
   return (
-    <div className="overflow-hidden rounded-[14px] bg-surface-2">
+    <div className="overflow-hidden rounded-[12px] bg-surface-2">
       <div className="flex h-10 items-center justify-between pl-4 pr-1.5 shadow-[inset_0_-1px_0_var(--line)]">
-        <span className="text-caption text-ink-3">Usage</span>
+        <span className="text-caption text-ink-3">{label}</span>
         <button
           type="button"
-          aria-label={copied ? 'Copied' : 'Copy usage'}
+          aria-label={copied ? 'Copied' : `Copy ${label.toLowerCase()}`}
           onClick={() => {
             navigator.clipboard?.writeText(text).catch(() => {})
-            track('copy_code', { item: b.id, file: 'usage' })
+            track('copy_code', { item: id, file })
             setCopied(true)
             setTimeout(() => setCopied(false), 1400)
           }}
@@ -373,12 +461,13 @@ function Usage({ b }: { b: Block }) {
 }
 
 function Props({ b }: { b: Block }) {
-  const data = b.props.filter((p) => !isEvent(p)).sort((x, y) => weight(x) - weight(y))
-  const events = b.props.filter(isEvent)
+  const data = propsOf(b).filter((p) => !isEvent(p)).sort((x, y) => weight(x) - weight(y))
+  const events = propsOf(b).filter(isEvent)
   return (
-    <PropsSection className="mt-6" title="Wire it up" blurb="All optional. With none, it plays exactly as it does here and hands over to whoever touches it.">
-      <div className="px-6 pb-5">
+    <PropsSection className="mt-6" title="Wire it up" blurb="All optional. Installed, it starts still and waits for your users; pass autoplay to play the demo you see here.">
+      <div className="flex flex-col gap-3 px-6 pb-5">
         <Usage b={b} />
+        {b.recipe && <Snippet id={b.id} label={b.recipe.label} file="recipe" text={b.recipe.code} />}
       </div>
       {data.length > 0 && <PropRows list={data} title="Your data" />}
       {events.length > 0 && (
@@ -397,9 +486,11 @@ const LINKED: Record<string, Record<string, string>> = {}
 
 const Live = memo(function Live({ id }: { id: string }) {
   const router = useRouter()
-  const View = BLOCK_VIEWS[id] as ComponentType<{ onNavigate?: (page: string) => void }>
+  const View = BLOCK_VIEWS[id] as ComponentType<{ onNavigate?: (page: string) => void; state?: string; at?: number }>
+  const { state, at } = usePinnedState(statesOf(id).map((s) => s.id))
   const links = LINKED[id]
-  return links ? <View onNavigate={(page) => links[page] && router.push(`/blocks/${links[page]}`, { scroll: false })} /> : <View />
+  const pin = state ? { state, at } : {}
+  return links ? <View key={state ?? ''} {...pin} onNavigate={(page) => links[page] && router.push(`/blocks/${links[page]}`, { scroll: false })} /> : <View key={state ?? ''} {...pin} />
 })
 
 export function Desk({ title, chrome, run, mode, theme, present, onExit, view, code, grow = false }: { /** A page section, not a screen: below a laptop the window grows to hold it, so nothing scrolls inside a scroll. */ grow?: boolean; title: string; chrome?: 'app' | 'titled' | 'browser'; run: number; mode: 'preview' | 'code'; theme: 'light' | 'dark' | null; present: boolean; onExit: () => void; view: ReactNode; code: ReactNode }) {
@@ -510,7 +601,7 @@ export function Desk({ title, chrome, run, mode, theme, present, onExit, view, c
 
   return (
     <>
-      <div data-desk data-theme={theme ?? undefined} className="relative mt-6 rounded-[32px] px-1.5 pb-1.5 pt-1.5 text-ink max-sm:-mx-3 sm:px-8 sm:pb-8 sm:pt-0 [&>span>span:first-child]:top-[-15vh]">
+      <div data-desk data-theme={theme ?? undefined} className="relative mt-6 rounded-[12px] px-1.5 pb-1.5 pt-1.5 text-ink max-sm:-mx-3 sm:px-8 sm:pb-8 sm:pt-0 [&>span>span:first-child]:top-[-15vh]">
         <Backdrop />
         <Ruler max={max} width={width} stops={stops} here={here} onPick={to} />
         <div ref={track} className="relative h-[clamp(560px,calc(100dvh-320px),840px)] max-sm:h-[max(560px,calc(100dvh-150px))]" style={{ height: tall ?? undefined }}>

@@ -9,6 +9,7 @@ import { ArrowRight, Check, Copy, Expand, Moon, Refresh, Sun } from '@/lab/icons
 import { useTheme } from '@/lab/lib/hooks'
 import { tap } from '@/lab/lib/feel'
 import { TemplateBody } from '@pro'
+import { TemplateFrame } from './Frame'
 import { TEMPLATES, template } from '@/catalog/templates'
 import { START } from '@/catalog/template-start'
 import type { Step } from '@/catalog/template-start'
@@ -28,12 +29,18 @@ import { useWant } from '../shell/want'
 import { TEMPLATE_RAIL } from './rail'
 import { TemplatePiece } from '../library/Library'
 import { wellOf } from '../wells'
+import { statesOf } from '@/catalog/states'
+import { usePinnedState } from '../pinned'
+import { States } from '../blocks/States'
 
 const Page = memo(function Page({ id, scroller, onScroll, theme }: { id: string; scroller: RefObject<HTMLDivElement | null>; onScroll: () => void; theme?: 'light' | 'dark' }) {
+  const { state } = usePinnedState(statesOf(`template-${id}`).map((s) => s.id))
   return (
-    <div ref={scroller} onScroll={onScroll} className="h-full overflow-y-auto [scrollbar-width:thin]">
-      <TemplateBody id={id} theme={theme} />
-    </div>
+    <TemplateFrame>
+      <div ref={scroller} onScroll={onScroll} data-template-scroller className="h-full overflow-y-auto [scrollbar-width:thin]">
+        <TemplateBody id={id} theme={theme} state={state ?? undefined} />
+      </div>
+    </TemplateFrame>
   )
 })
 
@@ -144,15 +151,19 @@ function TemplateViewer({ id, go }: { id: string; go: (id: string) => void }) {
             pro
             theme={shown}
             onReplay={() => (setRun((r) => r + 1), setAt(t.parts[0].anchor))}
-            onFull={() => window.open(`/templates/${t.id}/live`, '_blank', 'noopener')}
+            onFull={() => window.open(`/templates/${t.id}/live${window.location.search}`, '_blank', 'noopener')}
             run={run}
-            view={<Page key={run} id={t.id} scroller={scroller} onScroll={onScroll} theme={app ? shown : undefined} />}
+            view={<Page key={run} id={t.id} scroller={scroller} onScroll={onScroll} theme={shown} />}
             code={<Code id={`template-${t.id}`} />}
           />
-          {present && <Desk title={t.window} chrome="browser" run={run} mode={mode} theme={stageTheme} present onExit={() => setPresent(false)} view={<Page key={run} id={t.id} scroller={scroller} onScroll={onScroll} theme={app ? shown : undefined} />} code={<Code id={`template-${t.id}`} />} />}
+          <States id={`template-${t.id}`} className="mt-3" />
+          {present && <Desk title={t.window} chrome="browser" run={run} mode={mode} theme={stageTheme} present onExit={() => setPresent(false)} view={<Page key={run} id={t.id} scroller={scroller} onScroll={onScroll} theme={shown} />} code={<Code id={`template-${t.id}`} />} />}
         </>
       ) : (
-        <Desk title={t.window} chrome="browser" run={run} mode={mode} theme={stageTheme} present={present} onExit={() => setPresent(false)} view={<Page key={run} id={t.id} scroller={scroller} onScroll={onScroll} theme={app ? shown : undefined} />} code={<Code id={`template-${t.id}`} />} />
+        <>
+          <Desk title={t.window} chrome="browser" run={run} mode={mode} theme={stageTheme} present={present} onExit={() => setPresent(false)} view={<Page key={run} id={t.id} scroller={scroller} onScroll={onScroll} theme={shown} />} code={<Code id={`template-${t.id}`} />} />
+          <States id={`template-${t.id}`} className="mt-3" />
+        </>
       )}
 
       <div className={side ? 'hidden' : 'mt-5 flex justify-center'}>
@@ -273,7 +284,7 @@ export function StartStep({ n, step }: { n: number; step: Step }) {
           </div>
         )}
         {step.code && block && (
-          <div className="mt-4 overflow-hidden rounded-[14px] bg-surface-2">
+          <div className="mt-4 overflow-hidden rounded-[12px] bg-surface-2">
             <div className="flex h-10 items-center justify-between pl-4 pr-1.5 shadow-[inset_0_-1px_0_var(--line)]">
               <span className="truncate font-mono text-caption text-ink-3">{step.file}</span>
               <button type="button" onClick={copy} aria-label={copied ? 'Copied' : 'Copy'} className="ring-focus grid size-8 shrink-0 place-items-center rounded-full text-ink-3 transition-colors hover:bg-surface hover:text-ink">

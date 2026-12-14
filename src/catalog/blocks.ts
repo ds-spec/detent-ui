@@ -17,6 +17,7 @@ export type Block = {
   details: string[]
   keys?: [string, string][]
   props: Prop[]
+  recipe?: { label: string; code: string }
 }
 
 export const KINDS: Record<BlockKind, string> = {
@@ -27,9 +28,12 @@ export const KINDS: Record<BlockKind, string> = {
 
 export const COMMON: Prop[] = [
   { name: 'accent', type: 'string', default: "'#3a5bf6'", note: 'The one accent colour. Selection, focus, links and the AI’s glow all derive from it.' },
-  { name: 'autoplay', type: 'boolean', default: 'true', note: 'Plays the scripted demo. It hands over for good the moment someone touches the block.' },
+  { name: 'autoplay', type: 'boolean', default: 'false', note: 'Plays the scripted demo the site shows: it types, clicks and, in a chat, sends and approves. Leave it off in a real app. It hands over for good the moment someone touches the block.' },
   { name: 'className', type: 'string', note: 'Added to the root. The block fills its container and lays itself out by its width.' },
 ]
+
+/* A block's own props, then the ones every block takes (accent, autoplay, className) unless it lists them itself. */
+export const propsOf = (b: Block): Prop[] => [...b.props, ...COMMON.filter((c) => !b.props.some((p) => p.name === c.name))]
 
 const assistant: Prop = { name: 'assistant', type: 'string', default: "'Detent'", note: 'What the AI is called, everywhere the screen names it.' }
 const product: Prop = { name: 'product', type: 'string', default: "'Detent'", note: 'The product’s name beside its mark.' }
@@ -386,6 +390,44 @@ export const BLOCKS: Block[] = [
     ],
   },
   {
+    id: 'voice-session',
+    name: 'Voice session',
+    short: 'A live call with a voice agent',
+    component: 'VoiceSession',
+    kind: 'app',
+    window: 'Harbor Voice',
+    chrome: 'titled',
+    line: 'The screen a person sees while they talk to your voice agent. It always shows whether the agent is listening, thinking, speaking or waiting on them, and it handles the hard moments: being cut off, a long silence, a check before acting, a dropped line and a handoff to a person.',
+    details: [
+      'The voice is a field of dots. It rises with the caller’s voice in ink and with the agent’s in blue, scans slowly while the agent thinks, and holds an amber line while it waits on a yes.',
+      'Cut the agent off and the field carries its motion straight into listening. The words it never said stay in place as faint ghosts after a cut mark, with how many went unsaid.',
+      'Words land in space that is already reserved, so a line never reflows as it’s spoken. Caller words that are still being heard sit lighter, and a revised word cross-fades in place.',
+      'When nobody speaks, the field drains in from both edges as the countdown. Halfway, the agent asks again, quietly.',
+      'Before a risky step it reads back what it heard and marks the word it isn’t sure of, with what it might have been. Say or tap yes or no.',
+      'What the agent does shows inline in the transcript as it happens: what it checked and what it changed, with how long it took.',
+      'A handoff folds the field into one dot that joins the queue to a person. The panel shows the caller what the person will see, their place in line, and a way back to the agent.',
+      'Every state can be pinned from the URL. The model, the adapter and the springs are typed, and the scripted adapter runs with no keys.',
+    ],
+    keys: [
+      ['Space', 'Start the call, or cut the agent off'],
+      ['Esc', 'Stop the agent, or end the call'],
+      ['M', 'Mute or unmute'],
+      ['Y / N', 'Answer a check'],
+    ],
+    props: [
+      assistant,
+      { name: 'caller', type: 'string', note: 'What the person on the call is called, on their turns.' },
+      { name: 'adapter', type: 'VoiceAdapter', note: 'Connects the screen to your voice stack. It emits typed events (turns, words, cuts, cards, checks, handoffs, errors) and a level. Defaults to a scripted call that needs no keys.' },
+      { name: 'state', type: 'VoiceState', note: 'Opens on one state, still: idle, listening, thinking, speaking, interrupted, silence, confirm, error or handoff. It plays on from there when touched.' },
+      { name: 'motion', type: 'Partial<VoiceMotion>', note: 'Tunes the springs: the field, closing, sheets, and how fast words and colour move.' },
+      { name: 'visual', type: '(input: FieldInput) => ReactNode', note: 'Replaces the dot field with your own orb, waveform or avatar.' },
+      { name: 'transcriptRow', type: '(turn: Turn, names) => ReactNode', note: 'Draws a turn your way.' },
+      { name: 'actionCard', type: '(card: ActionCard) => ReactNode', note: 'Draws what the agent did your way.' },
+      { name: 'handoffPanel', type: '(handoff: Handoff, handBack: () => void) => ReactNode', note: 'Replaces the handoff panel.' },
+      { name: 'onEvent', type: '(event: VoiceEvent) => void', note: 'Called with every event, for logging or analytics.' },
+    ],
+  },
+  {
     id: 'evals',
     name: 'Evals',
     short: 'Test a prompt before it ships',
@@ -412,6 +454,88 @@ export const BLOCKS: Block[] = [
       { name: 'onReview', type: "(caseId: string, verdict: 'accept' | 'block') => void", note: 'Called when a person accepts or blocks a regression.' },
       { name: 'onShip', type: '(candidate: string) => void', note: 'Called when a person ships the candidate.' },
     ],
+  },
+  {
+    id: 'agent-dashboard',
+    name: 'Agent dashboard',
+    short: 'Every agent run, log and dollar in one place',
+    component: 'AgentDashboard',
+    kind: 'app',
+    window: 'Detent Agents',
+    line: 'One page for the agents you run in production. A sentence says what happened today, the charts show where, and any failed run opens step by step with a retry you approve.',
+    details: [
+      'The top line is written from your data: how many runs, how many failed, and which tool they failed on after which deploy.',
+      'Runs by hour stack failures in red over hatched tracks for the hours still to come, with the deploy pinned on the line.',
+      'Run time draws p95 and p50 against yesterday, with your limit across it. Hover any hour for the numbers.',
+      'Models split tokens or cost by model, tools show calls and failures by hour, and each agent carries what it may do: reads, opens the form, or asks you.',
+      'A run opens in a sheet: scrub through it in time, see each step’s tokens and seconds, and approve a retry with the change spelled out before it runs.',
+      'Logs stream in live with search and level filters. Scroll down and new lines wait behind a pill instead of pushing you away. Any line opens its fields and its run.',
+      'Spend shows the day so far, the pace to midnight against your cap, and where the money went by agent and by model.',
+      'Loading, empty and error keep the exact same layout, so nothing jumps when data lands. Runs and logs are virtualized, so 10,000 rows scroll like 10.',
+      'Built for the AI SDK: register the recorder once and every generateText and streamText call lands here with its model calls, tokens, cost, tool calls and errors. Logs stream over one route.',
+      'Below 900px the side column stacks under the charts; below 640px the stats go two across and the run sheet fills the width.',
+    ],
+    keys: [
+      ['←  →', 'Scrub a run'],
+      ['Esc', 'Close a run'],
+    ],
+    props: [
+      { name: 'data', type: 'AgentDashboardData', note: 'Everything it draws: runs by hour, recent runs with their steps, agents, models, tools, latency, spend, issues, deploys and logs.' },
+      { name: 'state', type: "'live' | 'loading' | 'empty' | 'error'", default: "'live'", note: 'What to show while data is on its way, when there is none yet, or when it failed to load.' },
+      { name: 'title', type: 'string', default: "'Agents'", note: 'The name in the header.' },
+      { name: 'initialTab', type: "'Overview' | 'Logs' | 'Spend'", default: "'Overview'", note: 'The view it opens on.' },
+      { name: 'framed', type: 'boolean', default: 'true', note: 'Draw its own rounded card. Turn off when it fills a page.' },
+      { name: 'onRetryRun', type: '(run: Run) => Promise<void> | void', note: 'Called when a person approves a retry. Reject the promise and the sheet says the retry failed.' },
+      { name: 'onReload', type: '() => void', note: 'Called from Try again in the error state.' },
+      { name: 'subscribeLogs', type: '(push: PushLog) => () => void', note: 'Stream new log lines in: call push with each line, and return a function that stops the stream.' },
+    ],
+    recipe: {
+      label: 'With the AI SDK',
+      code: `// lib/agents.ts: record every generateText and streamText call
+import { registerTelemetry } from "ai"
+import { createAgentRecorder } from "@/components/detent/blocks/agent-dashboard/ai-sdk"
+
+export const agents = createAgentRecorder({
+  pricing: { "claude-sonnet-5.5": { input: 3, output: 15 } }, // $ per 1M tokens; AI Gateway cost is read on its own
+  onRecord: (run) => {}, // save finished runs to your database here
+})
+registerTelemetry(agents.telemetry)
+
+// Name each agent where you call the model
+await generateText({ model, tools, prompt, telemetry: { functionId: "Support" } })
+
+// app/api/agents/route.ts
+import { agents } from "@/lib/agents"
+export const GET = (req: Request) => {
+  const timeZone = new URL(req.url).searchParams.get("tz") ?? undefined // the viewer's day and hours, not the server's
+  return Response.json(agents.snapshot({ timeZone, cap: 40, deploys: [{ at: "2026-11-17T14:14:00Z", label: "v41" }] }))
+}
+
+// app/api/agents/logs/route.ts
+import { logStream } from "@/components/detent/blocks/agent-dashboard/ai-sdk"
+export const GET = (req: Request) => logStream(agents, req.signal, new URL(req.url).searchParams.get("tz") ?? undefined)
+
+// app/agents/page.tsx
+"use client"
+import { useEffect, useState } from "react"
+import { AgentDashboard } from "@/components/detent/blocks/agent-dashboard/AgentDashboard"
+import { subscribeToLogs } from "@/components/detent/blocks/agent-dashboard/ai-sdk"
+import type { AgentDashboardData } from "@/components/detent/blocks/agent-dashboard/types"
+
+const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
+const logs = subscribeToLogs(\`/api/agents/logs?tz=\${tz}\`)
+
+export default function Page() {
+  const [data, setData] = useState<AgentDashboardData>()
+  const [failed, setFailed] = useState(false)
+  const load = () => fetch(\`/api/agents?tz=\${tz}\`).then((r) => r.json()).then(setData, () => setFailed(true))
+  useEffect(() => void load(), [])
+  return <AgentDashboard data={data} autoplay={false} state={failed ? "error" : data ? "live" : "loading"} subscribeLogs={logs} onReload={() => (setFailed(false), load())} />
+}
+
+// Runs saved elsewhere? Build the same page from them:
+// toDashboard(records, { cap: 40, yesterday })`,
+    },
   },
   {
     id: 'support-inbox',
@@ -552,6 +676,105 @@ export const BLOCKS: Block[] = [
       'Below 768px the file list folds away; below 1152px the summary moves under the diff.',
     ],
     props: [assistant, { name: 'onApply', type: '() => void', note: 'Called when a person applies the suggested change.' }, { name: 'onMerge', type: '() => void', note: 'Called when a person merges, once it’s approved and every check has passed.' }],
+  },
+  {
+    id: 'incident',
+    name: 'Incident',
+    short: 'A drop, its cause and the fix on one line',
+    component: 'IssueRecord',
+    kind: 'app',
+    window: 'Harbor Incidents',
+    line: 'An incident page built around the number that broke. Every event in the activity is pinned to the line it changed, from the first drop to the fix going out.',
+    details: [
+      'The metric that broke leads the page: what it is now, what it was before the release, and the gap shaded between them.',
+      'Each event sits on the line at the moment it happened. Hover one in the activity and its point lifts with a label; hover a point and its event lights up.',
+      'The cause arrives as a sentence with the file under it, folded open on the two lines that changed.',
+      'The fix is a pull request whose checks fill one segment at a time. Only when they are green does one question appear above the composer: ship it, or not now.',
+      'Ship it and the line draws its way back up in green while the number rolls to where it was, and the status turns Fixed.',
+      'Status, priority and owner are menus, and every change you make lands in the activity with your name. J and K move between incidents.',
+      'Below 768px the two panels stack and the page scrolls as one.',
+    ],
+    keys: [
+      ['J', 'Next incident'],
+      ['K', 'Previous incident'],
+      ['Esc', 'Close a menu'],
+    ],
+    props: [
+      { name: 'incidents', type: 'Incident[]', note: 'The incidents to page through. The first one plays its events in order, runs its fix’s checks and asks to ship.' },
+      { name: 'people', type: 'IncidentPerson[]', note: 'Who can own an incident or comment. Each has an id, a name, and an optional photo or hue for the initial.' },
+      { name: 'me', type: 'string', default: "'hana'", note: 'The id of the person using it. Their changes and notes are signed with this name.' },
+      { name: 'assistant', type: 'string', default: "'Harbor'", note: 'What the watcher that notices drops and opens fixes is called.' },
+      { name: 'product', type: 'string', default: "'Harbor'", note: 'The product’s name beside its mark.' },
+      { name: 'onShip', type: '(incident: Incident) => void', note: 'Called once the fix is live, with the incident now marked fixed.' },
+      { name: 'onStatusChange', type: '(incident: Incident, status: IncidentStatus) => void', note: 'Called when someone picks a new status.' },
+      { name: 'onComment', type: '(incident: Incident, text: string) => void', note: 'Called when someone posts a note.' },
+    ],
+  },
+  {
+    id: 'workflow',
+    name: 'Workflow canvas',
+    short: 'Build an AI support workflow, then run it',
+    component: 'WorkflowCanvas',
+    kind: 'app',
+    window: 'Workflows',
+    line: 'A canvas where a support team builds the workflow behind its AI replies: the ticket, the rules, what the agent may read, the model, a check, a person who approves and the reply. Wire it, run it, and watch the reply write itself.',
+    details: [
+      'Add steps from a menu, drag them by their heading, double-click to rename, and drag from an output to an input to wire them. Ports and wires are coloured by what flows through them.',
+      'Inside steps, write rules and switch each between do and don’t, add sources and turn them on or off, and cycle the model, tone and refund limit.',
+      'Put a teammate on a step, a rule or a source: their flag and colour sit on it, and a click takes them off.',
+      'Run plays whatever is on the canvas. Steps light in waves, a Check sends the run down one branch and dims the other, and the strip shows the step at work, the time and the cost.',
+      'Pinch or ⌘-scroll to zoom toward the pointer; scroll or drag the empty canvas to pan. On a phone it opens readable and pinches with two fingers.',
+      'Every step is reachable from the keyboard. With reduced motion the run lands on its result at once.',
+    ],
+    keys: [
+      ['⌘ Enter', 'Run the workflow'],
+      ['Delete', 'Remove the selected step or wire'],
+      ['Enter', 'Rename the focused step'],
+      ['Arrows', 'Move the focused step'],
+      ['Esc', 'Let go of the selection'],
+    ],
+    props: [
+      { name: 'title', type: 'string', default: "'Support replies'", note: 'The workflow’s name in the header.' },
+      { name: 'defaultWorkflow', type: 'Workflow', note: 'The steps and wires it opens with. Each step has an id, a type, a position and the content its type holds.' },
+      { name: 'people', type: 'Record<string, Person>', note: 'The teammates who can be put on steps, rules and sources: a name, a colour and an optional photo.' },
+      { name: 'storageKey', type: 'string', note: 'When set, edits are kept in localStorage under this key and come back on reload.' },
+      { name: 'onChange', type: '(workflow: Workflow) => void', note: 'Called with the whole workflow after every edit.' },
+      { name: 'onRun', type: '(plan: RunPlan) => void', note: 'Called when a run starts, with when each step runs and which branch each Check takes.' },
+    ],
+  },
+  {
+    id: 'match-review',
+    name: 'Match review',
+    short: 'An invoice checked against its order',
+    component: 'MatchReview',
+    kind: 'app',
+    window: 'Lumen Payables',
+    line: 'An invoice laid against its purchase order before it’s paid. Each difference sits on its line with the words that explain it, and is settled on its own.',
+    details: [
+      'The invoice is the page. Every line that differs from the order is marked where it is, with the order’s figure beside it and the reason it was flagged: over the rate, more than ordered, or not on the order at all.',
+      'Differences inside the tolerance pass quietly; a rate far over the order or any quantity past it blocks payment. The rules are a prop.',
+      'Each difference is accepted or disputed on its own, and the total to pay recounts as you go. Disputing a line corrects the invoice in place.',
+      'The passages that explain a difference are found in the order and the emails and marked there. Open one from the line and it scrolls to the words.',
+      'The agent suggests what to do with a confidence. When only a person can know, it asks them instead and shows no score until they answer.',
+      'Deciding needs a reason where the action asks for one. Undo takes it back for five seconds, and every step lands in the history.',
+      'From 860px the invoice and its sources sit side by side; below 768px the decision panel stacks under the invoice and keeps its button in reach.',
+    ],
+    keys: [
+      ['⌘ Enter', 'Decide'],
+      ['1–9', 'Open a document'],
+      [']', 'Show or hide the decision panel'],
+      ['Esc', 'Back to the invoice'],
+    ],
+    props: [
+      { name: 'data', type: 'MatchCase', note: 'The invoice and its order: the lines on each side, the documents (invoice, order, emails) with the passages that explain each line, the suggestion, the actions and the history. Defaults to the demo case.' },
+      { name: 'state', type: "'live' | 'loading' | 'empty' | 'error'", default: "'live'", note: 'Every state in the same frame. Error keeps the order and history readable while the invoice retries.' },
+      { name: 'rules', type: 'Rules', note: 'When a difference passes, warns or blocks payment: a rate tolerance, a rate past which it blocks, and how far over the ordered quantity is allowed.' },
+      { name: 'assistant', type: 'string', default: "'Ledger'", note: 'What the agent that matched the invoice is called, beside its suggestion and in the passages it cited.' },
+      { name: 'you', type: 'Person', note: 'The person deciding, as they appear in the history.' },
+      { name: 'onAsk', type: '(question: Question) => void', note: 'Called when the person asks the suggested question. Pass data again with answer set and the suggestion updates.' },
+      { name: 'onDecide', type: '(decision: MatchDecision | null) => void', note: 'Called with the action, reason, note, each line’s choice and the total once decided, and with null if it’s undone.' },
+      { name: 'onRetry', type: '() => void', note: 'Called when a person presses Try again while the invoice failed to load.' },
+    ],
   },
 ]
 

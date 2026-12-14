@@ -26,19 +26,33 @@ const EFFORTS: Effort[] = [
   { label: 'Max', time: 3.5, cost: 3.4 },
 ]
 const secs = (n: number) => `${n < 10 ? n.toFixed(1) : Math.round(n)}s`
-const price = (n: number) => (n < 1 ? `${(n * 100).toFixed(1)}¢` : `$${n.toFixed(2)}`)
+/** The sign for a currency code: '$' for USD, '€' for EUR. A longer one (CHF) gets a space after it. */
+const symbolOf = (currency: string) => {
+  try {
+    const s = new Intl.NumberFormat('en-US', { style: 'currency', currency, currencyDisplay: 'narrowSymbol' }).formatToParts(0).find((p) => p.type === 'currency')?.value ?? currency
+    return s.length > 1 ? `${s} ` : s
+  } catch {
+    return `${currency} `
+  }
+}
+const price = (n: number, s = '$') => (n < 1 && s === '$' ? `${(n * 100).toFixed(1)}¢` : `${s}${n < 1 ? n.toFixed(3) : n.toFixed(2)}`)
 
-export function ModelPicker({ models, value, onChange, efforts = EFFORTS, defaultOpen = false, lift = 10, muted, ref }: {
+export function ModelPicker({ models, value, onChange, efforts = EFFORTS, defaultOpen = false, lift = 10, side = 'top', currency = 'USD', muted, ref }: {
   models: Model[]
   value: ModelValue
   onChange: (v: ModelValue) => void
   efforts?: Effort[]
   defaultOpen?: boolean
   lift?: number
+  /** where the panel opens: 'top' above the button (in a composer), 'bottom' below it (in a header) */
+  side?: 'top' | 'bottom'
+  /** ISO currency code for the cost of a reply, e.g. 'EUR'. Costs in `models` and `efforts` are read in this currency. */
+  currency?: string
   muted?: boolean
   ref?: Ref<PickerHandle>
 }) {
   const uid = useId()
+  const sym = symbolOf(currency)
   const reduce = useReducedMotion()
   const [open, setOpen] = useState(defaultOpen)
   const [cursor, setCursor] = useState(-1)
@@ -83,7 +97,7 @@ export function ModelPicker({ models, value, onChange, efforts = EFFORTS, defaul
     models.forEach((m, k) => {
       if (m.reasons === false) return
       write(figures.current[k]?.time as HTMLElement, secs(m.time * time))
-      write(figures.current[k]?.cost as HTMLElement, price(m.cost * cost))
+      write(figures.current[k]?.cost as HTMLElement, price(m.cost * cost, sym))
     })
   }
   const dial = useDetent({
@@ -165,11 +179,11 @@ export function ModelPicker({ models, value, onChange, efforts = EFFORTS, defaul
         {open && (
           <motion.div
             ref={panel}
-            style={{ bottom: `calc(100% + ${lift}px)` }}
+            style={side === 'top' ? { bottom: `calc(100% + ${lift}px)` } : { top: `calc(100% + ${lift}px)` }}
             className="absolute left-0 z-20 w-[444px] max-w-[calc(100vw-64px)] rounded-[20px] bg-surface p-2 shadow-float"
-            initial={{ opacity: 0, y: 6 }}
+            initial={{ opacity: 0, y: side === 'top' ? 6 : -6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 4 }}
+            exit={{ opacity: 0, y: side === 'top' ? 4 : -4 }}
             transition={{ duration: 0.2, ease: ease.out }}
           >
             <div className="flex items-center gap-3 pb-2 pl-3">
@@ -204,7 +218,7 @@ export function ModelPicker({ models, value, onChange, efforts = EFFORTS, defaul
                     type="button"
                     role="option"
                     aria-selected={on}
-                    aria-label={`${m.name}, ${m.blurb}, about ${secs(time)} and ${price(cost)} a reply`}
+                    aria-label={`${m.name}, ${m.blurb}, about ${secs(time)} and ${price(cost, sym)} a reply`}
                     onClick={() => {
                       say({ ...value, model: m.id })
                       setOpen(false)
@@ -237,7 +251,7 @@ export function ModelPicker({ models, value, onChange, efforts = EFFORTS, defaul
                         }}
                         className="w-[6ch] text-right text-ink-3 [contain:layout_paint]"
                       >
-                        {price(m.cost * from.cost)}
+                        {price(m.cost * from.cost, sym)}
                       </span>
                     </span>
                   </button>

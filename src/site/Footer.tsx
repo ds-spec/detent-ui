@@ -16,7 +16,12 @@ const COLUMNS: { title: string; items: Item[] }[] = [
       { href: FIRST_COMPONENT, label: 'Components', count: ENTRIES.length },
       { href: FIRST_BLOCK, label: 'Blocks', count: BLOCKS.length },
       { href: '/templates', label: 'Templates', count: TEMPLATES.length },
+      { href: '/ai-agent-ui', label: 'AI agent UI' },
+      { href: '/react-chart-components', label: 'React charts' },
       { href: '/changelog', label: 'Changelog' },
+      { href: '/guides', label: 'Guides' },
+      { href: '/guides/ai-elements-deprecated', label: 'AI Elements deprecated' },
+      { href: '/tools/spring-animation-generator', label: 'Spring generator' },
     ],
   },
   {
@@ -30,6 +35,7 @@ const COLUMNS: { title: string; items: Item[] }[] = [
   {
     title: 'Legal',
     items: [
+      { href: '/about', label: 'About' },
       { href: '/licence', label: 'Licence' },
       { href: '/refunds', label: 'Refunds' },
       { href: '/terms', label: 'Terms' },

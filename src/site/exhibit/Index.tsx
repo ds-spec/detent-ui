@@ -109,7 +109,7 @@ export function Index({ open, current, onPick, onClose }: { open: boolean; curre
             {peek && Peek && (
               <motion.div
                 key="peek"
-                className="pointer-events-none fixed left-0 top-0 z-10 hidden h-[220px] w-[300px] overflow-hidden rounded-[24px] bg-card shadow-float lg:block"
+                className="pointer-events-none fixed left-0 top-0 z-10 hidden h-[220px] w-[300px] overflow-hidden rounded-[12px] bg-card shadow-float lg:block"
                 initial={{ opacity: 0, scale: 0.96, x: peek.x, y: peek.y - 110 }}
                 animate={{ opacity: 1, scale: 1, x: Math.min(peek.x, window.innerWidth - 324), y: Math.min(Math.max(peek.y - 110, 16), window.innerHeight - 236) }}
                 exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.12 } }}

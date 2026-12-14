@@ -1,42 +1,49 @@
 import type { Metadata } from 'next'
 import { PRO_BLOCKS } from '@/catalog/effort'
-import { BLOCKS } from '@/catalog/blocks'
-import { ENTRIES } from '@/catalog/meta'
 import { PRO_COMPONENTS } from '@/catalog/pro'
-import { TEMPLATE_COUNT, TEMPLATES } from '@/catalog/templates'
+import { TEMPLATE_COUNT, TEMPLATE_NAMES } from '@/catalog/templates'
 import { CONTACT } from '@/catalog/trust'
-import { Check } from '@/lab/icons'
-import { BigBuy, BuyBar, BuyNote, BuyProvider, HeroHead, WideStage } from '@/site/pro/Buy'
-import { Built } from '@/site/pro/Built'
-import { Compare, Inside } from '@/site/pro/Inside'
+import { COUNTS } from '@/catalog/counts'
+import { BigBuy, BuyBar, BuyNote, BuyProvider } from '@/site/pro/Buy'
+import { Builds } from '@/site/pro/Builds'
+import { MakerLine, PricingCards, StudioLine } from '@/site/pro/Cards'
+import { Calculator } from '@/site/pro/Anchor'
+import { BuyTerms } from '@/site/Promo'
+import { Unlock } from '@/site/pro/UnlockGrid'
+import { Everything } from '@/site/pro/Everything'
 import { Install } from '@/site/pro/Install'
+import { Mcp } from '@/site/pro/Mcp'
+import { Featured } from '@/site/pro/Featured'
 import { Keys } from '@/site/pro/Keys'
+import { Hero } from '@/site/pro/Product'
 import { Quotes } from '@/site/pro/Quotes'
-import { Touch } from '@/site/pro/Touch'
+import { Praise } from '@/site/Praise'
 import { Voices } from '@/site/Voices'
 import { JsonLd, page, proGraph } from '@/site/seo'
 import { SitePage } from '@/site/sheets'
 
 export const metadata: Metadata = page({
-  title: 'Detent Pro — make your app feel expensive',
+  title: 'Detent Pro: make your app feel expensive · Detent UI',
   absolute: true,
-  description: `${PRO_COMPONENTS.length} React components, ${PRO_BLOCKS.length} whole screens and ${TEMPLATE_COUNT}, installed as source you own. One payment, for life.`,
+  description: `${PRO_COMPONENTS.length} React components, ${PRO_BLOCKS.length} whole screens and ${TEMPLATE_COUNT} (${TEMPLATE_NAMES}), installed as source you own. One payment, for life.`,
   path: '/pro',
 })
 
 const FAQ: [string, string][] = [
+  ['Who is Detent for?', 'Founders shipping an AI product who want it to look funded before users and investors see it, and agencies building AI products for their clients. One licence covers unlimited projects.'],
   ['Is it a subscription?', 'No. You pay once and keep it, along with every update and every new piece that ships after you buy.'],
   ['Will it work in my project?', 'If you’re building in React with Tailwind CSS v4, yes: a SaaS, a dashboard, a marketplace or a website. Pro installs with the shadcn CLI into the project you already have, so there’s no new styling system to learn. Next.js is what we test on.'],
   ['Will it match my design?', 'Installed with shadcn, Detent takes on your theme: your primary becomes its accent, it uses your background, borders and muted text, and .dark turns it dark. Your fonts stay yours.'],
   ['Can I change the code?', 'Yes. Every piece lands in your project as source files, the same way shadcn components do. Restyle it, cut it down, rename it. It’s yours.'],
   ['Can I use it for client work?', 'Yes, in as many projects as you like, commercial ones included. What you can’t do is resell or redistribute the components themselves.'],
+  ['Can I rebuild a screen in my own design system?', 'Yes, that’s what Pro is for. Study any screen, rebuild it with your own components and tokens, and use it in as many of your or your clients’ projects as you like. Just don’t resell the source or publish it as a kit. The licence page has the details under “Using Pro as a reference.”'],
   ['How do I install Pro?', 'With the shadcn CLI, from Detent’s private registry. Sign in with your email, generate a key, add it and the registry to the project once, as in Set up once below, then install like anything else: npx shadcn add @detent-pro/glyph. The source lands in your project.'],
   ['Can my coding agent do it for me?', 'Yes, that’s how Detent is made to be used. Copy the prompt under Set up once into Claude Code, Cursor or Codex and it connects Pro. Then say what you’re building. Every piece has a page written for agents, with where it goes, a working example and its props, so your agent places it well instead of guessing.'],
   ['Can my team share one licence?', 'A licence is for one person, so each person building with it needs their own. Your keys work in CI and shared repos.'],
   ['What if I get stuck?', `Write to ${CONTACT}. You’ll hear back from the person who built it.`],
+  ['Why no refunds?', `Pro is source code. Once it’s in your project it can’t be handed back. That’s why everything is live on this site first: every Pro screen and both templates run here, ${COUNTS.free} components are free to install. If something doesn’t work in your project, email me and I’ll fix it.`],
+  ['How do I check it fits my project before buying?', 'Install a free component into your app (one command), then open the live template and try any Pro screen here. If the free one works in your setup, Pro will too. They’re built the same way.'],
 ]
-
-const INCLUDED = [`All ${ENTRIES.length} components`, `All ${BLOCKS.length} blocks`, ...TEMPLATES.map((t) => `The ${t.name} template`), 'Set up by your coding agent', 'Every update, for life', 'Unlimited projects']
 
 const H2 = 'text-[clamp(32px,3.4vw,48px)] font-normal leading-[1.04] tracking-[-0.05em] text-ink'
 
@@ -46,44 +53,56 @@ export default function ProPage() {
       <JsonLd data={proGraph(FAQ)} />
       <BuyProvider>
         <section id="pricing" className="mx-auto max-w-[1360px] scroll-mt-24 px-5 pt-12 sm:px-6 sm:pt-16">
-          <HeroHead />
+          <Hero />
           <div data-dock-dodge="" className="rise mt-9" style={{ animationDelay: '200ms' }}>
-            <BuyBar />
+            <BuyBar
+              terms={<BuyTerms className="mt-5 text-center" />}
+            />
           </div>
-          <div className="rise mt-12 sm:mt-14" style={{ animationDelay: '320ms' }}>
-            <WideStage />
-          </div>
-        </section>
-
-        <section id="built" aria-labelledby="built-title" className="mx-auto mt-28 max-w-[1360px] scroll-mt-24 px-5 sm:mt-36 sm:px-6">
-          <h2 id="built-title" className={H2}>
-            One prompt. The whole page.
-            <span className="block text-quiet">Your agent gets the plan, the pieces and the finish.</span>
-          </h2>
-          <div className="mt-10 sm:mt-14">
-            <Built />
+          <div className="flex justify-center">
+            <Praise className="rise mt-16 sm:mt-20" delay={260} />
           </div>
         </section>
 
-        <section id="touch" aria-labelledby="touch-title" className="mx-auto mt-28 max-w-[1360px] scroll-mt-24 px-5 sm:mt-36 sm:px-6">
-          <h2 id="touch-title" className={H2}>
-            Take a closer look.
-            <span className="block text-quiet">These are yours with Pro.</span>
+        <section aria-label="What you unlock" className="mx-auto mt-24 max-w-[1360px] px-5 sm:mt-28 sm:px-6">
+          <Unlock />
+        </section>
+
+        <section id="everything" aria-labelledby="everything-title" className="mx-auto mt-24 max-w-[1360px] scroll-mt-24 px-5 sm:mt-28 sm:px-6">
+          <h2 id="everything-title" className={H2}>
+            Everything in Pro.
+            <span className="block text-quiet">Every piece runs live. Open any before you buy.</span>
           </h2>
           <div className="mt-10 sm:mt-14">
-            <Touch />
+            <Everything />
           </div>
+        </section>
+
+        <section aria-labelledby="compare-title" className="mx-auto mt-28 max-w-[1360px] px-5 sm:mt-36 sm:px-6">
+          <h2 id="compare-title" className={H2}>
+            Build it yourself, or buy it once.
+            <span className="block text-quiet">Put in your own numbers.</span>
+          </h2>
+          <Calculator className="mt-10 sm:mt-14" />
+          <div className="mt-20 sm:mt-28">
+            <PricingCards cta="pro-cards" />
+          </div>
+          <MakerLine />
+          <StudioLine />
         </section>
 
         <section aria-labelledby="quotes-title" className="mx-auto mt-28 max-w-[1360px] px-5 sm:mt-36 sm:px-6">
           <h2 id="quotes-title" className={H2}>
-            People write to me about Detent.
-            <span className="block text-quiet">I kept a few.</span>
+            From people shipping with Pro.
+            <span className="block text-quiet">What they told us after building with it.</span>
           </h2>
           <div className="mt-10 md:hidden">
             <Quotes />
           </div>
-          <div className="mt-16 hidden md:block">
+          <div className="mt-12 hidden md:block">
+            <Featured />
+          </div>
+          <div className="mt-20 hidden md:block">
             <Keys />
           </div>
           <p className="mt-10 text-[15px] leading-[1.6] text-ink-3 md:mt-16">
@@ -94,26 +113,13 @@ export default function ProPage() {
           </p>
         </section>
 
-        <section aria-labelledby="compare-title" className="mx-auto mt-28 max-w-[1360px] px-5 sm:mt-36 sm:px-6">
-          <h2 id="compare-title" className={H2}>
-            Free, or Pro.
-            <span className="block text-quiet">What each one gets you.</span>
-          </h2>
-          <div className="mt-10 sm:mt-14">
-            <Compare />
-          </div>
-          <p className="mt-8 text-[15px] leading-[1.6] text-ink-3">
-            <span className="text-ink">This is the start.</span> New components, blocks and templates are on the way, included in your plan when they land.
-          </p>
-        </section>
-
         <section id="inside" aria-labelledby="inside-title" className="mx-auto mt-28 max-w-[1360px] scroll-mt-24 px-5 sm:mt-36 sm:px-6">
           <h2 id="inside-title" className={H2}>
-            What’s inside.
-            <span className="block text-quiet">Every piece, by name.</span>
+            What else will you build?
+            <span className="block text-quiet">Pick your product. Pro already has its screens.</span>
           </h2>
-          <div className="mt-10 rounded-[28px] bg-surface px-5 shadow-[var(--card-edge)] sm:mt-14 sm:px-8">
-            <Inside />
+          <div className="mt-10 sm:mt-14">
+            <Builds />
           </div>
         </section>
 
@@ -148,21 +154,21 @@ export default function ProPage() {
           </div>
         </section>
 
+        <section id="mcp" aria-labelledby="mcp-title" className="mx-auto mt-28 max-w-[1360px] scroll-mt-24 px-5 sm:mt-36 sm:px-6">
+          <h2 id="mcp-title" className={H2}>
+            Detent has an MCP server.
+            <span className="block text-quiet">Your agent finds and installs it on its own.</span>
+          </h2>
+          <div className="mt-10 sm:mt-14">
+            <Mcp />
+          </div>
+        </section>
+
         <section className="mx-auto mt-28 flex max-w-[1360px] flex-col items-center px-5 pb-8 text-center sm:mt-40 sm:px-6">
           <h2 className={H2}>
-            Everything in Pro, today.
+            Ship the AI product this week.
             <span className="block text-quiet">One payment, yours for good.</span>
           </h2>
-          <ul className="mt-8 flex max-w-[720px] flex-wrap justify-center gap-x-6 gap-y-2.5 text-[14px] text-ink-2">
-            {INCLUDED.map((x) => (
-              <li key={x} className="flex items-center gap-2">
-                <span className="text-accent">
-                  <Check size={14} strokeWidth={2.4} />
-                </span>
-                {x}
-              </li>
-            ))}
-          </ul>
           <div className="mt-10 flex w-full justify-center">
             <BigBuy />
           </div>

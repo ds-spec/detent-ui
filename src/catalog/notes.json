@@ -6,6 +6,19 @@
     "starters": "Offered while the thread is empty. The demo asks the first.",
     "followUps": "Offered under a finished answer; ones already asked drop out."
   },
+  "agent-dashboard": {
+    "data": "Everything it draws: runs by hour, recent runs with their steps, agents, models, tools, latency, spend, issues, deploys and logs.",
+    "state": "What to show while data is on its way, when there is none yet, or when it failed to load.",
+    "title": "The name in the header.",
+    "initialTab": "The view it opens on.",
+    "framed": "Draw its own rounded card. Turn off when it fills a page.",
+    "onRetryRun": "Called when a person approves a retry. Reject the promise and the sheet says the retry failed.",
+    "onReload": "Called from Try again in the error state.",
+    "subscribeLogs": "Stream new log lines in: call push with each line, and return a function that stops the stream.",
+    "className": "Classes for the outer element.",
+    "accent": "The main chart colour: the spend line and the first model.",
+    "autoplay": "Off by default. With no data, pass it to play the demo: live logs and a working retry."
+  },
   "analytics": {
     "product": "The product's name, in the sidebar, the chart and the feed.",
     "range": "The range it opens on.",
@@ -102,6 +115,16 @@
     "label": "Names it for screen readers.",
     "onChange": "Called with the slide it moved to."
   },
+  "incident": {
+    "incidents": "The incidents to page through. The first one plays its events in order, runs its fix’s checks and asks to ship.",
+    "people": "Who can own an incident or comment. Each has an id, a name, and an optional photo or hue for the initial.",
+    "me": "The id of the person using it. Their changes and notes are signed with this name.",
+    "assistant": "What the watcher that notices drops and opens fixes is called.",
+    "product": "The product’s name beside its mark.",
+    "onShip": "Called once the fix is live, with the incident now marked fixed.",
+    "onStatusChange": "Called when someone picks a new status.",
+    "onComment": "Called when someone posts a note."
+  },
   "phrase": {
     "parts": "The sentence, in order: plain text, a choice ({ id, options }) or a number ({ id, label, min, max, step }).",
     "value": "The current values by id, for a controlled phrase.",
@@ -145,6 +168,16 @@
     "assistant": "What the agent is called: it opened the pull request and answers in the thread.",
     "onApply": "Called when a person applies the suggested change.",
     "onMerge": "Called when a person merges, once it's approved and every check has passed."
+  },
+  "match-review": {
+    "data": "The invoice and its order: lines on each side, the documents with the passages that explain each line, the suggestion, the actions and the history.",
+    "state": "Every state in the same frame: live, loading, empty or error.",
+    "rules": "When a difference passes, warns or blocks payment.",
+    "assistant": "What the agent that matched the invoice is called.",
+    "you": "The person deciding, as they appear in the history.",
+    "onAsk": "Called when the person asks the suggested question. Pass data again with answer set and the suggestion updates.",
+    "onDecide": "Called with the decision once made, and with null if it's undone.",
+    "onRetry": "Called when a person presses Try again while the invoice failed to load."
   },
   "combobox": {
     "defaultValue": "What's picked to start with.",
@@ -820,7 +853,7 @@
     "productMark": "Your product's mark, drawn in white on black in the header. Card avatars come from `respond`.",
     "prompt": "The request it plays on load. Switching agents replays the latest request, including one a person typed.",
     "respond": "Turns a request into what happens: the chat `steps`, the canvas `title`, `subtitle` and `stat`, the `cards` that write themselves (title, body with **bold** and @mentions, chips), the `ask`, the `confirm` labels and the `reply`. It gets the chosen agent too, so it can route on `agent.id` to Claude, OpenAI, xAI or your own model, and it can be async. Mark a step `writes` to write the canvas during it and `counts` to roll the stat. Defaults to `relayPlan`, the Linear and Slack demo.",
-    "autoplay": "Play `prompt` on load. Set it to false to start empty and wait for someone to type.",
+    "autoplay": "Off by default, so it starts empty and waits for someone to type. Pass it to play `prompt` on load, as on a landing page.",
     "onEnable": "Called with the plan and the request when someone confirms.",
     "onDraft": "Called with the plan and the request when someone declines."
   },
@@ -866,5 +899,130 @@
     "onCreateKey": "Makes a key when \"Create one\" is pressed; return it and it lands in the config.",
     "defaultTransport": "Start on remote or local.",
     "defaultScope": "Start on this project or everywhere."
+  },
+  "week": {
+    "month": "The month label shown above the week.",
+    "dates": "The seven dates of the week shown, Monday first.",
+    "today": "Which of the seven days is today, 0 for Monday.",
+    "now": "The current time in minutes after midnight, for the Now line.",
+    "people": "People events can be with, keyed by the name typed: name, photo, tint and online.",
+    "events": "The events to start with: id, day 0 to 6, start and length in minutes, title, who and where.",
+    "onAdd": "Called with the new event when someone presses Enter on a draft."
+  },
+  "buddy": {
+    "size": "Width and height in pixels.",
+    "mood": "idle follows the pointer, listening looks down, thinking scans, happy smiles, sleepy droops.",
+    "tone": "ink, paper or blue.",
+    "label": "Text for screen readers. Leave it out when Buddy is decorative."
+  },
+  "vault": {
+    "tokens": "The tokens on offer with their price, wallet and vault balances, step, decimals, fee and explorer.",
+    "wallet": "The connected wallet address, shortened.",
+    "walletName": "The wallet app's name, used in Connect and signing text.",
+    "connected": "Whether the wallet starts connected.",
+    "apy": "The yearly rate used to show what a deposit earns.",
+    "onSubmit": "Runs the deposit or withdrawal and returns ok, declined or failed."
+  },
+  "agent-wallet": {
+    "agent": "The agent's name.",
+    "role": "What the agent does, under its name.",
+    "card": "The agent's virtual card, shortened."
+  },
+  "support-chat": {
+    "brand": "Your product's name, used in the greeting and placeholder.",
+    "name": "The signed-in person's first name for the greeting.",
+    "team": "The people a chat can be handed to: name, role, tint and photo.",
+    "examples": "Example questions that rotate on the welcome screen.",
+    "ask": "Answers a question with text, sources, follow-ups, an action or a handoff.",
+    "side": "Which bottom corner the launcher sits in."
+  },
+  "agent-circuit": {
+    "steps": "The calls in the run, in order. Each names its `tool`, what it did (`op`, `arg`), how long it plays (`ms`), what it really took (`lat`), what came back (`result`), and whether it `write`s something or `fail`s.",
+    "tools": "The tools wired to the agent: an id, a name, a colour and a kind (`service`, `rule` or `person`), with a mark, a photo or a badge.",
+    "model": "The model the agent runs on: its name, colour and mark.",
+    "agent": "What the agent is called, on its chip.",
+    "task": "What this run is for, under the agent’s name.",
+    "outcome": "What the chip says when the run ends: `done` when it finished, `stopped` when it failed.",
+    "startedAt": "When the run started, in seconds since midnight, shown as \"from 13:58:02\".",
+    "from": "Calls before this index already happened; the run resumes from here, as after a retry.",
+    "autoplay": "Plays the run as soon as it mounts. Off, it waits, showing Ready.",
+    "at": "Freezes the run at this moment, in milliseconds, for screenshots and docs.",
+    "retryLabel": "The label of the button that appears by the agent when a run stops on a failure.",
+    "onRetry": "Called when a person presses Retry. Without it, no button appears.",
+    "onFinish": "Called once the run ends, with true when it stopped on a failure."
+  },
+  "workflow": {
+    "title": "The workflow’s name in the header.",
+    "defaultWorkflow": "The steps and wires it opens with.",
+    "people": "The teammates who can be put on steps, rules and sources.",
+    "storageKey": "Keeps edits in localStorage under this key.",
+    "onChange": "Called with the whole workflow after every edit.",
+    "onRun": "Called when a run starts, with its plan."
+  },
+  "tool-call": {
+    "tool": "The service the call went to, as in \"Sent to Stripe\" and \"Waiting for Stripe\".",
+    "state": "`running`, `done` or `error`.",
+    "running": "The verb while it runs, like \"Refunding\".",
+    "done": "The verb once it lands, like \"Refunded\".",
+    "failed": "The verb when it fails, like \"Couldn’t refund\". Defaults to the running verb.",
+    "target": "What the call acted on, shown after the verb in full ink.",
+    "icon": "The tool’s mark, drawn at 18–20px. `AppMark` makes one from a Simple Icons path.",
+    "ms": "How long the call took, in milliseconds.",
+    "typical": "How long it usually takes. The live timer turns amber past it, and a done call compares against it.",
+    "input": "What was sent, as `[label, value]` rows.",
+    "output": "What came back, as `[label, value]` rows.",
+    "error": "Why it failed, in one sentence.",
+    "retryLabel": "The Retry button’s label.",
+    "onRetry": "Called when Retry is pressed. Without it, no button.",
+    "open": "Opens or closes it from outside.",
+    "defaultOpen": "Starts open.",
+    "onOpenChange": "Called when someone opens or closes it.",
+    "minWidth": "The narrowest it gets, so a list of calls lines up. Default 300."
+  },
+  "citation": {
+    "n": "The source number shown in the chip.",
+    "source": "Where the claim came from: `title`, `where`, `app`, `icon`, `href`, the quoted `lines`, the `hit` index, its `line` number and the document length `of`. Pass null for a claim with no source.",
+    "children": "The claim itself; it lights up while the source is open.",
+    "searched": "For a claim with no source: what was searched, like \"41 help center articles\".",
+    "reason": "For a claim with no source: one sentence on what is missing.",
+    "checkLabel": "The label of the Check action.",
+    "onCheck": "For a claim with no source: shows a Check button.",
+    "onRemove": "For a claim with no source: shows Remove claim.",
+    "side": "Open above (`top`, default) or below (`bottom`) the number; it flips when there is no room.",
+    "open": "Opens or closes it from outside.",
+    "defaultOpen": "Starts open.",
+    "onOpenChange": "Called when it opens or closes."
+  },
+  "agent-status": {
+    "status": "`idle`, `working`, `waiting` (needs you), `blocked` or `done`.",
+    "label": "Your own words for the state, like \"Refunded\".",
+    "size": "The mark’s size in px. Default 14.",
+    "showLabel": "Set false for the mark alone."
+  },
+  "cost-ticker": {
+    "input": "Input tokens so far.",
+    "output": "Output tokens so far.",
+    "cached": "Cached input tokens so far.",
+    "live": "True while the model is still writing.",
+    "model": "The model’s `name` and prices per million tokens for `input`, `output` and `cached`.",
+    "budget": "The most this reply should cost, in dollars. Adds the meter.",
+    "label": "What the card is about, like \"This reply\" or \"This run\".",
+    "side": "Open above (`top`, default) or below the count.",
+    "open": "Opens or closes the split from outside.",
+    "defaultOpen": "Starts open.",
+    "onOpenChange": "Called when the split opens or closes."
+  },
+  "agent-queue": {
+    "jobs": "The jobs in order, the one running first: `id`, `title`, `detail`, `icon` and `eta` in seconds.",
+    "agent": "The agent’s name in the header.",
+    "agentIcon": "The agent’s mark. Defaults to a small grid mark.",
+    "progress": "How far the front job is, from 0 to 1. At 1 it lifts away.",
+    "done": "How many jobs are done today, shown in the footer.",
+    "paused": "Says \"Paused while you look\" in the footer.",
+    "onJobsChange": "Called with the new list after Next or Remove. Without it, the list is read-only.",
+    "onHoldChange": "Called with true when someone points at the open list, and false when they leave.",
+    "open": "Opens the stack into a list from outside.",
+    "defaultOpen": "Starts as a list.",
+    "onOpenChange": "Called when the stack opens or closes."
   }
 }

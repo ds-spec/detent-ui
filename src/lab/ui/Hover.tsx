@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
 import { motion } from 'motion/react'
 import { ease } from '@/lab/lib/motion'
 
-export function Hover({ children, className = '', radius = 7, as: Tag = 'div', label }: { children: ReactNode; className?: string; radius?: number; as?: 'div' | 'nav' | 'ul'; label?: string }) {
+export function Hover({ children, className = '', radius = 7, as: Tag = 'div', label, role }: { children: ReactNode; className?: string; radius?: number; as?: 'div' | 'nav' | 'ul'; label?: string; role?: 'none' | 'group' }) {
   const box = useRef<HTMLElement>(null)
   const [at, setAt] = useState<{ x: number; y: number; w: number; h: number; jump: boolean } | null>(null)
   const move = (e: React.PointerEvent) => {
@@ -21,7 +21,7 @@ export function Hover({ children, className = '', radius = 7, as: Tag = 'div', l
   const leave = () => setAt(null)
   const instant = !at || at.jump
   return (
-    <Tag ref={box as never} aria-label={label} className={`relative ${className}`} onPointerMove={move} onPointerLeave={leave}>
+    <Tag ref={box as never} role={role} aria-label={label} className={`relative ${className}`} onPointerMove={move} onPointerLeave={leave}>
       <motion.span
         aria-hidden
         className="pointer-events-none absolute left-0 top-0 bg-[color-mix(in_oklch,var(--ink)_5%,transparent)]"

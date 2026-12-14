@@ -53,3 +53,21 @@ next-env.d.ts
 .vinext/
 .wrangler/
 /public/_data/
+/archive/
+/research/
+/.agents/
+/CREATIVITY.md
+/TEMPLATES.md
+# the agent skill and Claude Code plugin, until they launch
+/skills/
+/plugin/
+/.claude-plugin/
+/public/.well-known/skills/
+/scripts/build-skill.mjs
+
+# Private docs live in the Pro repo (src/pro/docs); these are links to them.
+/CLAUDE.md
+/DECISIONS.md
+/DESIGN_PHILOSOPHY.md
+/MCP.md
+/marketing

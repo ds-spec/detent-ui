@@ -70,7 +70,7 @@ function session(): RewindHistory {
 export function RewindDemo() {
   const [history, setHistory] = useState<RewindHistory | null>(null)
   useEffect(() => setHistory(session()), [])
-  const intro = history?.steps.findLastIndex((s) => s.text.includes('Nobody reads it'))
+  const intro = history?.steps.map((s) => s.text.includes('Nobody reads it')).lastIndexOf(true)
   return (
     <div className="grid size-full grid-cols-[minmax(0,1fr)] place-items-center p-6 text-ink">
       <div className="w-[640px] max-w-full text-[clamp(20px,2.8vw,25px)] font-medium leading-[1.36] tracking-[-.018em]">

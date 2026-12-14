@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { usePeek } from '../exhibit/Rail'
 import type { RailGroup, RailItem } from '../exhibit/Rail'
+import { Tooltip } from '@/ui/Hint'
 
 export const STRIP_W = 248
 export const STRIP_GAP = 8
@@ -36,13 +37,15 @@ export function Strip({ groups, current, onPick, preview, label = 'Components', 
       aria-label={label}
       aria-hidden={!open}
       inert={!open}
-      className={`fixed z-20 hidden flex-col overflow-hidden rounded-[16px] bg-[var(--panel)] shadow-[var(--panel-edge)] transition-[transform,opacity] duration-300 [transition-timing-function:cubic-bezier(0.2,0.9,0.25,1)] lg:flex ${open ? '' : 'pointer-events-none -translate-x-[calc(100%+16px)] opacity-0'}`}
+      className={`fixed z-20 hidden flex-col overflow-hidden rounded-[12px] bg-[var(--panel)] shadow-[var(--panel-edge)] transition-[transform,opacity] duration-300 [transition-timing-function:cubic-bezier(0.2,0.9,0.25,1)] lg:flex ${open ? '' : 'pointer-events-none -translate-x-[calc(100%+16px)] opacity-0'}`}
       style={{ top: STRIP_GAP, bottom: STRIP_GAP, left: STRIP_GAP, width: STRIP_W }}
     >
       <div className="flex h-14 shrink-0 items-center gap-1 pl-2 pr-2">
-        <button type="button" onClick={onHide} aria-label="Hide the index" title="Hide" className="ring-focus grid size-8 place-items-center rounded-[9px] text-ink-3 transition-[background-color,color,transform] duration-150 hover:bg-[var(--shell-hover)] hover:text-ink active:scale-[0.94]">
+        <Tooltip content="Hide the index">
+        <button type="button" onClick={onHide} aria-label="Hide the index" className="ring-focus grid size-8 place-items-center rounded-[8px] text-ink-3 transition-[background-color,color,transform] duration-150 hover:bg-[var(--shell-hover)] hover:text-ink active:scale-[0.94]">
           <PanelIcon />
         </button>
+        </Tooltip>
         <p className="min-w-0 flex-1 truncate text-[13.5px] text-ink">{label}</p>
       </div>
       <div

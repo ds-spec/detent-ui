@@ -21,15 +21,17 @@ export const PRO_DEMOS: Record<string, ComponentType> = each(PRO_COMPONENTS, Loc
 
 export const preloadProDemo = (id: string) => void id
 
+export const PRO_EXAMPLES: Record<string, ComponentType> = {}
+
 export const SPOTS: Record<string, ComponentType> = {}
 
 export const BLOCK_VIEWS: Record<string, ComponentType<{ autoplay?: boolean }>> = { ...each(BLOCKS.map((b) => b.id), Locked), ...FREE_BLOCK_VIEWS }
 
 export const TEMPLATE_VIEWS: Record<string, ComponentType> = each(TEMPLATES.map((t) => t.id), Locked)
 
-export const TemplateBody: ComponentType<{ id: string; theme?: 'light' | 'dark' }> = () => <Locked />
+export const TemplateBody: ComponentType<{ id: string; theme?: 'light' | 'dark'; state?: string }> = () => <Locked />
 
-export const TemplateView: ComponentType<{ id: string }> = () => (
+export const TemplateView: ComponentType<{ id: string; state?: string }> = () => (
   <div className="h-dvh">
     <Locked />
   </div>

@@ -30,7 +30,7 @@ async function Done({ params, query }: { params: Promise<{ token: string }>; que
   if (again)
     return (
       <>
-        <AuthHead title="You’re back in" lead={<>The next Friday component goes to <span className="text-ink">{email}</span>.</>} />
+        <AuthHead title="You’re back in" lead={<>New pieces and launch deals go to <span className="text-ink">{email}</span>.</>} />
         <Link href="/components" className={QUIET}>
           See the components
         </Link>

@@ -38,7 +38,7 @@ const Sep = () => (
   </span>
 )
 
-const LINK = 'ring-focus rounded-[3px] transition-colors duration-150 hover:text-ink'
+const LINK = 'ring-focus rounded-[4px] transition-colors duration-150 hover:text-ink'
 
 function Line({ top }: { top: number }) {
   return <span aria-hidden className="absolute bottom-1 left-1/2 w-px -translate-x-1/2 bg-line" style={{ top }} />

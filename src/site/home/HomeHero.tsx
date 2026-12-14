@@ -37,7 +37,7 @@ export function HomeHero({ lib, fresh }: { lib: LibItem[]; fresh: Latest }) {
   const dot = CARDS.find((c) => c.id === open)?.dot
   return (
     <section className="px-2.5 sm:px-5">
-      <div className="relative rounded-[26px] sm:rounded-[36px]" style={{ background: 'var(--leaf)', boxShadow: 'var(--leaf-edge)' }}>
+      <div className="relative rounded-[12px] sm:rounded-[12px]" style={{ background: 'var(--leaf)', boxShadow: 'var(--leaf-edge)' }}>
         <div className="mx-auto max-w-[1440px] px-4 pb-3 pt-12 sm:px-8 sm:pb-4 sm:pt-16">
           <div className="flex flex-col items-center px-2 text-center">
             <Announcement href={fresh.href} linkAs={Link} className="rise">
@@ -174,7 +174,7 @@ function Plate({ c, k, grow, item, on, mounted, wide, onAim, onPick }: { c: Card
 
   return (
     <motion.div
-      className={`relative flex min-h-0 min-w-0 flex-col overflow-hidden rounded-[24px] p-1.5 max-lg:!w-full max-lg:![transform:none] max-lg:transition-[height] max-lg:duration-500 max-lg:[transition-timing-function:cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none lg:absolute lg:left-0 lg:top-0 lg:h-full ${on ? 'max-lg:h-[520px]' : 'max-lg:h-[168px]'}`}
+      className={`relative flex min-h-0 min-w-0 flex-col overflow-hidden rounded-[12px] p-1.5 max-lg:!w-full max-lg:![transform:none] max-lg:transition-[height] max-lg:duration-500 max-lg:[transition-timing-function:cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none lg:absolute lg:left-0 lg:top-0 lg:h-full ${on ? 'max-lg:h-[520px]' : 'max-lg:h-[168px]'}`}
       style={{ background: 'var(--mount)', boxShadow: 'inset 0 0 0 1px var(--line)', contain: 'layout paint', width, transform: across }}
       onPointerEnter={onAim}
     >
@@ -183,17 +183,17 @@ function Plate({ c, k, grow, item, on, mounted, wide, onAim, onPick }: { c: Card
           <p className="truncate text-[14px] leading-5 text-ink">{name}</p>
           <p className="truncate text-[12px] leading-4 text-ink-3">{item?.family}</p>
         </div>
-        <motion.span className={`flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-surface text-ink-2 shadow-raised lg:absolute lg:left-0 ${carried}`} style={{ transform: icon }}>
+        <motion.span className={`flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-surface text-ink-2 shadow-raised lg:absolute lg:left-0 ${carried}`} style={{ transform: icon }}>
           {ICON[c.id]}
         </motion.span>
       </div>
 
-      <div className="relative isolate min-h-0 flex-1 overflow-hidden rounded-[19px]" style={{ boxShadow: '0 0 0 4px var(--bezel), 0 0 0 5px var(--line)' }}>
+      <div className="relative isolate min-h-0 flex-1 overflow-hidden rounded-[12px]" style={{ boxShadow: '0 0 0 4px var(--bezel), 0 0 0 5px var(--line)' }}>
         <motion.div aria-hidden className={`pointer-events-none absolute inset-y-0 -z-10 ${layer} ${carried}`} style={{ ...layerVar, background: c.paint, transform: centre }}>
           <div className={`absolute -inset-[20%] ${on && !reduce ? 'plates-drift' : ''}`} style={{ background: `radial-gradient(32% 26% at 64% 30%, ${c.sheen}, transparent 70%)`, opacity: on ? 0.55 : 0.3, transition: 'opacity 300ms cubic-bezier(0.2,0,0,1)' }} />
           <div className="plates-grain absolute inset-0" />
         </motion.div>
-        <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[19px]" style={{ boxShadow: 'inset 0 1px 0 rgb(255 255 255 / 0.3)' }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[12px]" style={{ boxShadow: 'inset 0 1px 0 rgb(255 255 255 / 0.3)' }} />
 
         <motion.div aria-hidden className={`pointer-events-none absolute inset-y-0 ${layer} ${carried}`} style={{ ...layerVar, transform: centre }}>
           <motion.div
@@ -205,7 +205,7 @@ function Plate({ c, k, grow, item, on, mounted, wide, onAim, onPick }: { c: Card
             {c.emblem}
           </motion.div>
         </motion.div>
-        {!on && <button type="button" onClick={onPick} aria-label={`Open ${name}`} className="ring-focus absolute inset-0 rounded-[19px]" />}
+        {!on && <button type="button" onClick={onPick} aria-label={`Open ${name}`} className="ring-focus absolute inset-0 rounded-[12px]" />}
 
         {mounted && (
           <motion.div className={`pointer-events-none absolute bottom-12 top-3 ${layer} ${carried}`} style={{ ...layerVar, transform: centre }}>

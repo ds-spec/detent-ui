@@ -250,13 +250,13 @@ export function Palette({ open, onOpenChange, sound, toggleSound }: { open: bool
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, transition: { duration: 0.1 } }}
               transition={{ duration: 0.12, ease: [0.2, 0.9, 0.25, 1] }}
-              className="pal h-fit w-[500px] max-w-full rounded-[18px] p-[5px] antialiased [box-shadow:0_0_0_.5px_rgb(0_0_0/.08),0_24px_48px_-24px_rgb(0_0_0/.25)]"
+              className="pal h-fit w-[500px] max-w-full rounded-[12px] p-[5px] antialiased [box-shadow:0_0_0_.5px_rgb(0_0_0/.08),0_24px_48px_-24px_rgb(0_0_0/.25)]"
               style={{ color: INK, background: 'var(--shell)' }}
             >
               <style>{SKIN}</style>
-              <div className="overflow-hidden rounded-[14px] [box-shadow:0_0_0_.5px_var(--rim)]" style={{ background: 'var(--sheet)' }}>
+              <div className="overflow-hidden rounded-[12px] [box-shadow:0_0_0_.5px_var(--rim)]" style={{ background: 'var(--sheet)' }}>
                 <div className="px-2 pt-2">
-                  <label className="relative flex h-[38px] items-center gap-2 overflow-hidden rounded-[9px] px-2.5" style={{ background: 'var(--field)' }}>
+                  <label className="relative flex h-[38px] items-center gap-2 overflow-hidden rounded-[8px] px-2.5" style={{ background: 'var(--field)' }}>
                     <svg viewBox="0 0 16 16" aria-hidden className="size-[14px] shrink-0" fill="none" stroke={SOFT} strokeWidth="1.5" strokeLinecap="round">
                       <circle cx="7" cy="7" r="4.8" />
                       <path d="m10.6 10.6 3 3" />

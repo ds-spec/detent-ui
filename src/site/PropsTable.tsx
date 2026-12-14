@@ -35,7 +35,7 @@ export function PropRows({ list, title }: { list: Row[]; title?: string }) {
 
 export function PropsSection({ blurb, count, title = 'Props', children, className = '' }: { blurb: string; count?: number; title?: string; children: ReactNode; className?: string }) {
   return (
-    <section aria-labelledby="props" className={`overflow-hidden rounded-[26px] bg-surface shadow-[var(--card-edge)] ${className}`}>
+    <section aria-labelledby="props" className={`overflow-hidden rounded-[12px] bg-surface shadow-[var(--card-edge)] ${className}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-6 pb-4 pt-5">
         <h2 id="props" className="text-headline text-ink">
           {title} {count !== undefined && <span className="tnum font-normal text-ink-3">{count}</span>}

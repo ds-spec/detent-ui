@@ -44,7 +44,7 @@ export function VoiceNote({
     if (given) return Array.from({ length: COLS }, (_, c) => given[Math.floor((c / COLS) * given.length)] ?? 0)
     return Array.from({ length: COLS }, (_, c) => {
       const at = ((c + 0.5) / COLS) * duration
-      const w = words.findLast((x) => x.at <= at)
+      const w = [...words].reverse().find((x) => x.at <= at)
       const next = words.find((x) => x.at > at)
       const gap = next && w ? next.at - w.at : 1
       const into = w ? at - w.at : 9
@@ -117,7 +117,7 @@ export function VoiceNote({
   }
 
   const played = t / duration
-  const spoken = words.findLastIndex((w) => w.at <= t + 0.05)
+  const spoken = words.map((w) => w.at <= t + 0.05).lastIndexOf(true)
   return (
     <div className="w-[384px] max-w-full rounded-[22px] bg-surface p-3 shadow-raised">
       <div className="flex items-center gap-3">

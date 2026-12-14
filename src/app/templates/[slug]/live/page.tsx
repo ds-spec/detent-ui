@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
 import { TEMPLATES, template } from '@/catalog/templates'
-import { TemplateView } from '@pro'
+import { LiveTemplate } from '@/site/templates/LiveTemplate'
 import { page, short } from '@/site/seo'
 
 export const viewport: Viewport = { maximumScale: 1 }
@@ -28,5 +28,5 @@ export default function TemplateLive({ params }: PageProps<'/templates/[slug]/li
 async function Shown({ params }: { params: PageProps<'/templates/[slug]/live'>['params'] }) {
   const { slug } = await params
   if (!template(slug)) notFound()
-  return <TemplateView id={slug} />
+  return <LiveTemplate id={slug} />
 }

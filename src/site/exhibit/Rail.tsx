@@ -47,7 +47,7 @@ export function usePeek(items: RailItem[], preview?: Preview) {
           <motion.div
             key="peek"
             aria-hidden
-            className="pointer-events-none fixed left-0 top-0 z-50 w-[288px] overflow-hidden rounded-[16px] bg-surface shadow-modal"
+            className="pointer-events-none fixed left-0 top-0 z-50 w-[288px] overflow-hidden rounded-[12px] bg-surface shadow-modal"
             initial={{ opacity: 0, scale: 0.97, x: peek.x, y: top }}
             animate={shownAt ? { opacity: 1, scale: 1, x: shownAt.x, y: top } : { opacity: 0, scale: 0.97, x: peek.x, y: top }}
             exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.1 } }}
@@ -63,7 +63,7 @@ export function usePeek(items: RailItem[], preview?: Preview) {
             <div className="px-3.5 pb-3 pt-2.5 shadow-[inset_0_1px_0_var(--line)]">
               <p className="flex items-center gap-2 text-[13px] text-ink">
                 <span className="truncate">{peeked?.name}</span>
-                {peeked?.pro && <span className="ml-auto shrink-0 rounded-[5px] bg-[var(--accent)] px-1.5 text-[10.5px] font-medium leading-[17px] text-white">Pro</span>}
+                {peeked?.pro && <span className="ml-auto shrink-0 rounded-[4px] bg-[var(--accent)] px-1.5 text-[10.5px] font-medium leading-[17px] text-white">Pro</span>}
               </p>
               </div>
           </motion.div>
@@ -112,7 +112,7 @@ export function Rail({ groups, current, onPick, label, preview }: { groups: Rail
           const open = words.length > 0 || !shut.includes(g.id)
           return (
             <div key={g.id} className="pt-3">
-              <button type="button" aria-expanded={open} onClick={() => setShut((s) => (s.includes(g.id) ? s.filter((x) => x !== g.id) : [...s, g.id]))} className="ring-focus group/g flex h-7 w-full items-center gap-1.5 rounded-[7px] px-2 text-left text-[12px] text-ink-3 transition-colors hover:text-ink-2">
+              <button type="button" aria-expanded={open} onClick={() => setShut((s) => (s.includes(g.id) ? s.filter((x) => x !== g.id) : [...s, g.id]))} className="ring-focus group/g flex h-7 w-full items-center gap-1.5 rounded-[6px] px-2 text-left text-[12px] text-ink-3 transition-colors hover:text-ink-2">
                 {g.name}
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={`opacity-0 transition-[transform,opacity] duration-200 group-hover/g:opacity-100 ${open ? 'rotate-90' : ''}`}>
                   <path d="M9.5 6l6 6-6 6" />

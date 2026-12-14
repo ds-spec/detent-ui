@@ -27,6 +27,8 @@ import { useSite } from '../Providers'
 import { BenchProvider } from '../bench/state'
 import { ProTag } from '../blocks/ProTag'
 import { Beside } from './Beside'
+import { GuideFor } from './GuideFor'
+import { Examples, Lede } from './Docs'
 import { MoreLike } from '../library/Library'
 import { Rail } from './Rail'
 import { Shell, Trail, scroller } from '../shell/Shell'
@@ -225,8 +227,9 @@ function Shown({ at, children }: { at: string; children: ReactNode }) {
               </Glide>
             </span>
           </h1>
+          <Lede key={`lede-${e.id}`} id={e.id} />
         </div>
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2 lg:shrink-0">
           <div className="min-w-0 flex-1 lg:w-[440px] lg:flex-none">
             <Install id={e.id} free={!pro} bare />
           </div>
@@ -234,15 +237,15 @@ function Shown({ at, children }: { at: string; children: ReactNode }) {
       </header>
 
       <BenchProvider key={id}>
-      <div className="mt-5 grid gap-3">
-      <div className="relative flex h-[var(--stage-phone)] flex-col rounded-[20px] bg-[var(--mount)] max-sm:-mx-3 lg:h-[var(--stage)]" style={{ ['--stage' as string]: demoHeight ? `max(540px, ${demoHeight + 48 + 64}px)` : `max(clamp(540px, calc(100dvh - 290px), 760px), ${need}px)`, ['--stage-phone' as string]: demoHeight ? `${demoHeight + 48 + 64}px` : phone }}>
+      <div className="mt-5 grid grid-cols-1 gap-3">
+      <div className="relative flex h-[var(--stage-phone)] flex-col rounded-[12px] bg-[var(--mount)] max-sm:-mx-3 lg:h-[var(--stage)]" style={{ ['--stage' as string]: demoHeight ? `max(540px, ${demoHeight + 48 + 64}px)` : `max(clamp(540px, calc(100dvh - 290px), 760px), ${need}px)`, ['--stage-phone' as string]: demoHeight ? `${demoHeight + 48 + 64}px` : phone }}>
         <motion.section
           ref={stage}
           layout
           transition={{ layout: lift }}
           data-theme={stageTheme ?? undefined}
           aria-label={`${e.name}, live`}
-          className={`absolute inset-x-[5px] bottom-[5px] overflow-hidden ${side ? 'top-[44px]' : 'top-[56px]'} rounded-[15px] text-ink shadow-[0_0_0_.5px_var(--line)]`}
+          className={`absolute overflow-hidden ${side ? 'inset-x-1 bottom-1 top-[42px] rounded-[8px]' : 'inset-x-[5px] bottom-[5px] top-[56px] rounded-[12px]'} text-ink shadow-[0_0_0_.5px_var(--line)]`}
           style={{ background: wellOf(FAMILY_TONE[family.id] ?? 'blue') }}
         >
           <AnimatePresence mode="popLayout" initial={false} custom={dir}>
@@ -285,7 +288,7 @@ function Shown({ at, children }: { at: string; children: ReactNode }) {
 
           <InspectLayer on={inspect && mode === 'preview'} stage={stage} />
         </motion.section>
-        <div className={side ? 'absolute inset-x-[5px] top-[5px] flex h-[34px] items-center justify-between pr-0.5' : 'absolute inset-x-[5px] top-[8px] flex h-[36px] items-center justify-between pl-1'}>
+        <div className={side ? 'absolute inset-x-1 top-1 flex h-[34px] items-center justify-between pr-0.5' : 'absolute inset-x-[5px] top-[8px] flex h-[36px] items-center justify-between pl-1'}>
           <span className="flex">
             {side ? <ModesLine mode={mode} setMode={setMode} pro={pro} onWarm={() => warmSource(e.id)} /> : <Modes mode={mode} setMode={setMode} pro={pro} onWarm={() => warmSource(e.id)} />}
           </span>
@@ -312,6 +315,7 @@ function Shown({ at, children }: { at: string; children: ReactNode }) {
       <div className="contents" style={{ visibility: id === at ? undefined : 'hidden' }}>
         {children}
       </div>
+      <Examples key={`examples-${e.id}`} id={e.id} tone={FAMILY_TONE[family.id] ?? 'blue'} />
       </div>
       </BenchProvider>
 
@@ -324,7 +328,7 @@ function Shown({ at, children }: { at: string; children: ReactNode }) {
               Keyboard <span className="text-quiet">it answers to.</span>
             </h2>
           )}
-          <dl className={side ? 'mt-4 grid gap-x-10 shadow-[inset_0_1px_0_var(--line)] sm:grid-cols-2' : 'mt-5 grid gap-x-8 rounded-[22px] bg-surface px-6 py-2 shadow-[var(--card-edge)] sm:grid-cols-2'}>
+          <dl className={side ? 'mt-4 grid gap-x-10 shadow-[inset_0_1px_0_var(--line)] sm:grid-cols-2' : 'mt-5 grid gap-x-8 rounded-[12px] bg-surface px-6 py-2 shadow-[var(--card-edge)] sm:grid-cols-2'}>
             {e.keys.map(([k, what]) => (
               <div key={k + what} className={side ? 'flex items-center justify-between gap-4 py-3.5 shadow-[inset_0_-1px_0_var(--line)]' : 'flex items-center justify-between gap-4 py-3 shadow-[inset_0_1px_0_var(--line)] first:shadow-none sm:[&:nth-child(2)]:shadow-none'}>
                 <dd className={side ? 'text-[14px] text-ink-2' : 'text-callout text-ink-2'}>{what}</dd>
@@ -338,6 +342,8 @@ function Shown({ at, children }: { at: string; children: ReactNode }) {
           </dl>
         </section>
       )}
+
+      <GuideFor id={e.id} />
 
       {BESIDE[e.id] && <Beside key={`beside-${e.id}`} id={BESIDE[e.id]} />}
 
@@ -445,7 +451,7 @@ export function Modes({ mode, setMode, pro = false, onWarm }: { mode: 'preview' 
 export function ModesLine({ mode, setMode, pro = false, onWarm }: { mode: 'preview' | 'code'; setMode: (m: 'preview' | 'code') => void; pro?: boolean; onWarm?: () => void }) {
   const id = useId()
   return (
-    <span role="radiogroup" aria-label="Show" className={`flex h-[34px] items-center rounded-[11px] p-[3px] ${BTN.track}`}>
+    <span role="radiogroup" aria-label="Show" className={`flex h-[34px] items-center rounded-[8px] p-[2px] ${BTN.track}`}>
       {(['preview', 'code'] as const).map((m) => (
         <button
           key={m}
@@ -455,9 +461,9 @@ export function ModesLine({ mode, setMode, pro = false, onWarm }: { mode: 'previ
           onClick={() => setMode(m)}
           onPointerEnter={m === 'code' ? onWarm : undefined}
           onPointerDown={m === 'code' ? onWarm : undefined}
-          className={`ring-focus relative flex h-full items-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium capitalize transition-[color,transform] duration-150 active:scale-[0.97] ${mode === m ? 'text-ink' : 'text-ink-3 hover:text-ink-2'}`}
+          className={`ring-focus relative flex h-full items-center gap-1.5 rounded-[6px] px-3 text-[13px] font-medium capitalize transition-[color,transform] duration-150 active:scale-[0.97] ${mode === m ? 'text-ink' : 'text-ink-3 hover:text-ink-2'}`}
         >
-          {mode === m && <motion.span layoutId={id} className={`absolute inset-0 rounded-[8px] ${BTN.plate}`} transition={{ type: 'spring', stiffness: 520, damping: 40 }} />}
+          {mode === m && <motion.span layoutId={id} className={`absolute inset-0 rounded-[6px] ${BTN.plate}`} transition={{ type: 'spring', stiffness: 520, damping: 40 }} />}
           <span className="relative flex items-center gap-1.5">
             {m === 'preview' ? <Eye size={13} /> : <CodeIcon size={13} />}
             {m}

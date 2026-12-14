@@ -7,7 +7,7 @@ import { KNOBS } from '@/catalog/knobs'
 import type { Knob } from '@/catalog/knobs'
 import { Check, Copy } from '@/lab/icons'
 import { Stepper } from '@/lab/components/stepper/Stepper'
-import { Switch } from '@/lab/ui/Switch'
+import { Switch } from '@/ui/Toggle'
 import { track } from '@/site/track'
 import { useBenchState } from './state'
 import { BTN, useSideNew } from '../shell/side'
@@ -25,7 +25,7 @@ export function PropsPanel({ id, api }: { id: string; api: Api }) {
   const cols = live ? 'md:grid-cols-[minmax(150px,200px)_minmax(0,1fr)_minmax(110px,160px)_190px]' : 'md:grid-cols-[minmax(150px,200px)_minmax(0,1fr)_minmax(110px,180px)]'
   return (
     <>
-      <section aria-label="Props" className="overflow-hidden rounded-[26px] bg-surface shadow-[var(--card-edge)]">
+      <section aria-label="Props" className="overflow-hidden rounded-[12px] bg-surface shadow-[var(--card-edge)]">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-6 pb-4 pt-5">
           <p className="text-headline text-ink">
             Props <span className="tnum font-normal text-ink-3">{props.length}</span>
@@ -105,9 +105,9 @@ function Control({ k, value, set, name }: { k: Knob; value: unknown; set: (v: un
   const side = useSideNew()
   if ('options' in k)
     return (
-      <span role="radiogroup" aria-label={name} className={`flex h-8 items-center ${side ? `rounded-[10px] p-[3px] ${BTN.track}` : 'rounded-full bg-surface-2 p-0.5'}`}>
+      <span role="radiogroup" aria-label={name} className={`flex h-8 items-center ${side ? `rounded-[8px] p-[3px] ${BTN.track}` : 'rounded-full bg-surface-2 p-0.5'}`}>
         {k.options.map((o) => (
-          <button key={String(o)} type="button" role="radio" aria-checked={value === o} onClick={() => set(o)} className={`ring-focus px-2.5 text-caption font-medium transition-colors ${side ? 'h-full rounded-[7px]' : 'h-7 rounded-full'} ${value === o ? (side ? BTN.plate : 'bg-plate text-ink shadow-raised') : 'text-ink-3 hover:text-ink-2'}`}>
+          <button key={String(o)} type="button" role="radio" aria-checked={value === o} onClick={() => set(o)} className={`ring-focus px-2.5 text-caption font-medium transition-colors ${side ? 'h-full rounded-[6px]' : 'h-7 rounded-full'} ${value === o ? (side ? BTN.plate : 'bg-plate text-ink shadow-raised') : 'text-ink-3 hover:text-ink-2'}`}>
             {String(o)}
           </button>
         ))}
@@ -126,7 +126,7 @@ function Control({ k, value, set, name }: { k: Knob; value: unknown; set: (v: un
       value={value as string}
       onChange={(e) => set(e.target.value)}
       spellCheck={false}
-      className="h-8 w-[140px] rounded-[9px] bg-surface-2 px-2.5 font-mono text-[12px] text-ink outline-none transition-shadow focus:shadow-[0_0_0_1px_color-mix(in_oklch,var(--accent)_55%,transparent),0_0_0_4px_color-mix(in_oklch,var(--accent)_14%,transparent)]"
+      className="h-8 w-[140px] rounded-[8px] bg-surface-2 px-2.5 font-mono text-[12px] text-ink outline-none transition-shadow focus:shadow-[0_0_0_1px_color-mix(in_oklch,var(--accent)_55%,transparent),0_0_0_4px_color-mix(in_oklch,var(--accent)_14%,transparent)]"
     />
   )
 }
@@ -212,7 +212,7 @@ function Usage({ api, props, knobs, value, flat = false }: { api: Api; props: Pr
     setTimeout(() => setCopied(false), 1400)
   }
   return (
-    <section aria-label="Usage" className={flat ? 'overflow-hidden rounded-[14px] shadow-[0_0_0_1px_var(--line)]' : 'overflow-hidden rounded-[26px] bg-surface shadow-[var(--card-edge)]'}>
+    <section aria-label="Usage" className={flat ? 'overflow-hidden rounded-[12px] shadow-[0_0_0_1px_var(--line)]' : 'overflow-hidden rounded-[12px] bg-surface shadow-[var(--card-edge)]'}>
       <div className={`flex items-center justify-between shadow-[inset_0_-1px_0_var(--line)] ${flat ? 'h-11 pl-4 pr-1.5' : 'h-12 px-6'}`}>
         {flat ? (
           <p className="font-mono text-[12.5px] text-ink-3">usage.tsx</p>

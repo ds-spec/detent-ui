@@ -1,6 +1,7 @@
 import { ENTRIES, entry } from '@/catalog/meta'
-import { BLOCKS } from '@/catalog/blocks'
-import { TEMPLATES, TEMPLATE_COUNT } from '@/catalog/templates'
+import { BLOCKS, propsOf } from '@/catalog/blocks'
+import { TEMPLATES, TEMPLATE_COUNT, TEMPLATE_NAMES } from '@/catalog/templates'
+import { allTemplates } from '@/catalog/counts'
 import { RELEASES, CONTACT } from '@/catalog/trust'
 import { FREE_BLOCKS, ON_SALE, PLANS, PRO_COMPONENTS, PRO_BLOCK_COUNT, SITE, installCommand, isProBlock, isProComponent } from '@/catalog/pro'
 import { NAME, DESCRIPTION, TAGLINE, FREE_COUNT } from '@/site/seo'
@@ -12,6 +13,13 @@ import { apiOf } from '@/catalog/api-of'
 import type { Api, PropDoc } from '@/catalog/api'
 import { asset } from '@/lib/asset'
 import { CHECKED, LIBRARIES } from '@/app/premium-shadcn-components/libraries'
+import { TOPICS, countLine, topicsOf, type Topic } from '@/catalog/topics'
+import { CUSTOMER_IDS, factRows, mistakes, summary } from '@/catalog/facts'
+import { VOICES } from '@/site/quotes'
+import { GUIDES } from '@/catalog/guides'
+import { articleOf } from '@/catalog/block-articles'
+// Pages whose words live in JSX, turned to markdown by scripts/build-page-md.mjs.
+import PAGE_MD from '@/catalog/page-md.json'
 
 export type MarkdownRoute = {
   path: string
@@ -53,6 +61,7 @@ function renderHome(): string {
       { label: 'Blocks', href: abs('/blocks'), desc: 'Whole screens built from Detent components' },
       { label: 'Templates', href: abs('/templates'), desc: 'Landing pages and full apps' },
       { label: 'Changelog', href: abs('/changelog'), desc: 'Every update, newest first' },
+      { label: 'Guides', href: abs('/guides'), desc: 'Long reads on building the hard parts of an AI product' },
     ]),
   ].join('\n')
 
@@ -73,7 +82,7 @@ function renderPro(): string {
   const body = [
     `## What's in Pro`,
     '',
-    `Pro gives you ${PRO_COMPONENTS.length} advanced React components, ${PRO_BLOCK_COUNT} whole-screen blocks, and ${TEMPLATE_COUNT}. One payment, every update for life, unlimited projects.`,
+    `Pro gives you ${PRO_COMPONENTS.length} advanced React components, ${PRO_BLOCK_COUNT} whole-screen blocks, and ${TEMPLATE_COUNT}: ${TEMPLATE_NAMES}. One payment, every update for life, unlimited projects.`,
     '',
     `## Plans`,
     '',
@@ -274,6 +283,10 @@ function renderLicence(): string {
       ['Updates', 'All future updates included'],
     ]),
     '',
+    '## Using Pro as a reference',
+    '',
+    "You don't have to install Pro as it is. You may study, rebuild and adapt any Pro screen in your own design system, its layout, states, motion and interactions included, for any number of your own or your clients' projects. That's exactly what Pro is for. What you can't do is resell or redistribute the Pro source, or publish it as a kit or template. The same goes for a close rebuild: it belongs in your products, not in a kit you sell or share.",
+    '',
     `Contact: ${CONTACT}`,
   ].join('\n')
 
@@ -304,28 +317,55 @@ function renderTerms(): string {
   })
 }
 
+function renderAbout(): string {
+  const body = [
+    summary(),
+    '',
+    '## The facts',
+    '',
+    ...factRows().map(([k, v]) => `- ${k}: ${v}`),
+    '',
+    '## From Pro customers',
+    '',
+    ...CUSTOMER_IDS.map((id) => VOICES.find((v) => v.id === id)).filter((v) => v !== undefined).map((v) => `- “${v.text}” — ${v.name}, ${v.role}`),
+    '',
+    '## What gets said wrong',
+    '',
+    ...mistakes().map((m) => `- Wrong: ${m.wrong} Right: ${m.right}`),
+    '',
+    `Machine-readable: ${abs('/.well-known/brand-facts.json')}. Questions: ${CONTACT}.`,
+  ].join('\n')
+  return envelope({
+    title: `About ${NAME}`,
+    summary: 'Who builds Detent UI, what it is, what it costs, and the facts that get said wrong.',
+    path: '/about',
+    body,
+    related: [{ label: 'Refunds', href: abs('/refunds') }, { label: 'Terms', href: abs('/terms') }, { label: 'Changelog', href: abs('/changelog') }],
+  })
+}
+
 function renderRefunds(): string {
   const body = [
     '## No refunds',
     '',
-    'All Detent Pro sales are final. When you buy, you get the full source code of every Pro component, block and the template straight away, and code that’s been delivered can’t be handed back. So once your payment goes through, we don’t issue refunds.',
+    'All Detent Pro sales are final. When you buy, you get the full source code of every Pro component, block and template straight away, and code that’s been delivered can’t be handed back. So once your payment goes through, we don’t issue refunds.',
     '',
     '## What counts as using Pro',
     '',
     'Pro counts as used as soon as its code reaches you, by any of these routes:',
     '',
-    '- Installing any Pro component, block or the template with the shadcn CLI.',
+    '- Installing any Pro component, block or template with the shadcn CLI.',
     '- Getting Pro code through an AI agent, an MCP tool or any other assistant connected to your key.',
     '- Copying code from the site or the docs.',
-    '- Downloading the template.',
+    '- Downloading a template.',
     '',
     'It’s the same whether you take one component or the whole library.',
     '',
-    `That’s why everything is out in the open first. Every Pro piece and the template run live on detentui.com, and ${FREE_COUNT} components are free to install, so you can see how it looks and works in your own project before you pay. Buying and accessing Pro means you agree to this policy.`,
+    `That’s why everything is out in the open first. Every Pro piece and ${allTemplates()} run live on detentui.com, and ${FREE_COUNT} components are free to install, so you can see how it looks and works in your own project before you pay. Buying and accessing Pro means you agree to this policy.`,
     '',
     '## Support',
     '',
-    `If a component or the template doesn’t work in your project, email ${CONTACT} with what you installed and what you’re seeing, and we’ll help you fix it. When the problem is on our side, the fix ships as an update, so everyone who owns Pro gets it.`,
+    `If a component or a template doesn’t work in your project, email ${CONTACT} with what you installed and what you’re seeing, and we’ll help you fix it. When the problem is on our side, the fix ships as an update, so everyone who owns Pro gets it.`,
   ].join('\n')
 
   return envelope({
@@ -406,11 +446,44 @@ function renderDocs(): string {
     installCommand('glyph', false),
     '```',
     '',
+    '## Use the MCP server',
+    '',
+    `Connect Detent's MCP server (${SITE}/mcp) and your agent finds the right piece, reads how it works and installs it. It's free, and there's nothing to run. Tools: find, get, install, plan (Pro) and check_key.`,
+    '',
+    '### 1. Add it to your editor',
+    '',
+    'In Claude Code:',
+    '',
+    '```bash',
+    `claude mcp add --transport http detent ${SITE}/mcp`,
+    '```',
+    '',
+    'In Cursor, in .cursor/mcp.json (anywhere else, add the same URL as an HTTP server):',
+    '',
+    '```json',
+    `{ "mcpServers": { "detent": { "url": "${SITE}/mcp" } } }`,
+    '```',
+    '',
+    '### 2. Connect Pro',
+    '',
+    'Pass your key as a header and Pro pieces and page plans open. Keep it in .env.local as well, where shadcn add reads it.',
+    '',
+    '```bash',
+    `claude mcp add --transport http detent ${SITE}/mcp --header "Authorization: Bearer dtnt_your-key"`,
+    '```',
+    '',
+    '### 3. Ask for what you need',
+    '',
+    '```text',
+    'Find a Detent component for picking an AI model and add it to the settings page.',
+    '```',
+    '',
     '## If something goes wrong',
     '',
     itemList([
       { label: 'pnpm stops with ERR_PNPM_IGNORED_BUILDS', desc: 'pnpm is holding back Next.js build scripts in a new project. Run pnpm approve-builds, then install again.' },
       { label: 'A Pro install answers 401 or 403', desc: 'Check DETENT_PRO_KEY is in .env.local, the registry block is in components.json, and the key is still listed on your account page.' },
+      { label: 'The MCP server says the Pro key is missing', desc: 'Add it to the connection as an Authorization: Bearer header, then reconnect. The check_key tool says whether the key works and what to fix.' },
       { label: 'Colours or type look unstyled', desc: 'The theme stylesheet is not loaded. The first install imports it into your global CSS; if you moved that file, import it again.' },
       { label: 'A coding agent installs the wrong thing', desc: `Point it at ${SITE}/llms.txt first. It lists every component with its exact install command.` },
     ]),
@@ -608,6 +681,7 @@ function renderComponent(slug: string, extra: ComponentExtra = {}, compact = fal
     path: `/components/${e.id}`,
     body,
     related: [
+      ...topicsOf('components', e.id).map((t) => ({ label: t.title, href: abs(t.path) })),
       { label: 'All components', href: abs('/components') },
       { label: 'Pro', href: abs('/pro') },
     ],
@@ -628,12 +702,24 @@ function renderBlock(slug: string, compact = false): string | null {
   const b = BLOCKS.find((b) => b.id === slug)
   if (!b) return null
   const free = !isProBlock(b.id)
+  const article = articleOf(b.id)
+  const linked = (t: string) => t.replace(/\]\((\/[^)]*)\)/g, (_, path: string) => `](${abs(path)})`)
 
   const body = [
     `## About`,
     '',
-    b.line,
+    article ? article.answer : b.line,
     '',
+    ...(article
+      ? article.sections.flatMap((x) => [
+          `## ${x.title}`,
+          '',
+          ...x.body.flatMap((p) => [linked(p), '']),
+          ...(x.list ? [...x.list.map((l) => `- **${l.term}**: ${l.text}`), ''] : []),
+          ...(x.code && !compact ? x.code.flatMap((c) => ['```tsx', c.text, '```', '']) : []),
+        ])
+      : []),
+    ...(article ? ['## Questions', '', ...article.faq.flatMap((f) => [`**${f.q}** ${f.a}`, ''])] : []),
     `## Details`,
     '',
     ...b.details.map((d) => `- ${d}`),
@@ -654,19 +740,20 @@ function renderBlock(slug: string, compact = false): string | null {
     '',
     !compact && recipeOf(b) ? ['## Example', '', '```tsx', recipeOf(b)!.code.trim(), '```', ...extraPackages(recipeOf(b)!.code)].join('\n') : '',
     '',
-    !compact && b.props.length
-      ? ['## Props', '', '| Prop | Type | Default | Description |', '| --- | --- | --- | --- |', ...b.props.map((p) => `| \`${p.name}\` | \`${cell(p.type)}\` | ${p.default ? `\`${cell(p.default)}\`` : ''} | ${cell(p.note ?? '')} |`)].join('\n')
+    !compact && propsOf(b).length
+      ? ['## Props', '', '| Prop | Type | Default | Description |', '| --- | --- | --- | --- |', ...propsOf(b).map((p) => `| \`${p.name}\` | \`${cell(p.type)}\` | ${p.default ? `\`${cell(p.default)}\`` : ''} | ${cell(p.note ?? '')} |`)].join('\n')
       : '',
   ]
     .join('\n')
     .replace(/\n{3,}/g, '\n\n')
 
   return envelope({
-    title: `${b.name} — ${NAME}`,
+    title: article ? `${article.heading} (${b.name}) — ${NAME}` : `${b.name} — ${NAME}`,
     summary: b.line,
     path: `/blocks/${b.id}`,
     body,
     related: [
+      ...topicsOf('blocks', b.id).map((t) => ({ label: t.title, href: abs(t.path) })),
       { label: 'All blocks', href: abs('/blocks') },
       { label: 'Pro', href: abs('/pro') },
     ],
@@ -819,7 +906,76 @@ function renderPremium(): string {
 }
 
 
+/* A topic page (src/catalog/topics.ts): the short answer, each moment with its pieces and their install commands, the limits. */
+function renderTopic(t: Topic): string {
+  const pieceLine = (p: Topic['groups'][number]['pieces'][number]) => {
+    const pro = p.shelf === 'components' ? isProComponent(p.id) : isProBlock(p.id)
+    const name = (p.shelf === 'components' ? entry(p.id)?.name : BLOCKS.find((x) => x.id === p.id)?.name) ?? p.id
+    return `- [${name}](${abs(`/${p.shelf}/${p.id}`)}) (${pro ? 'Pro' : 'free, MIT'}): \`${installCommand(p.id, !pro)}\``
+  }
+  const body = [
+    `${countLine(t)} ${t.answer}`,
+    '',
+    ...t.groups.flatMap((g) => [`## ${g.title}`, '', g.body, '', ...g.pieces.map(pieceLine), '']),
+    '## Your data, your stack',
+    '',
+    t.data,
+    '',
+    '## When to use something else',
+    '',
+    ...t.limits.flatMap((l) => [`- **${l.title}.** ${l.body}${l.links ? ` (${l.links.map((k) => `[${k.label}](${k.href.startsWith('/') ? abs(k.href) : k.href})`).join(', ')})` : ''}`]),
+    '',
+    `Setup: ${abs('/docs')}. Free pieces install from their URL; Pro pieces need the @detent-pro registry and a key (${PRO_SETUP_MD}).`,
+  ].join('\n')
+  return envelope({
+    title: t.title,
+    summary: t.description,
+    path: t.path,
+    body,
+    related: t.next.map((n) => ({ label: n.label, href: abs(n.href) })),
+  })
+}
+
+/* The guides index, from the catalog every guide is listed in. */
+function renderGuides(): string {
+  const body = GUIDES.map((g) => `- [${g.title}](${abs(g.path)}) (${g.date}): ${g.description}`).join('\n')
+  return envelope({
+    title: `Guides · ${NAME}`,
+    summary: 'Long reads on building the hard parts of an AI product: comparisons, migrations and how-tos.',
+    path: '/guides',
+    body,
+    related: [{ label: 'Components', href: abs('/components') }, { label: 'Pro', href: abs('/pro') }],
+  })
+}
+
+const PAGES = PAGE_MD as Record<string, { title: string; body: string }>
+
+/* A guide, /agencies, /studio or the spring tool: the words scripts/build-page-md.mjs took from the page. */
+function renderPage(path: string): string | null {
+  const page = PAGES[path]
+  if (!page) return null
+  const g = GUIDES.find((x) => x.path === path)
+  return envelope({
+    title: g?.title ?? page.title,
+    summary: g?.description ?? page.title,
+    path,
+    updatedAt: g?.iso,
+    body: page.body,
+    related: g ? [{ label: 'All guides', href: abs('/guides') }] : [],
+  })
+}
+
+const PAGE_DESC: Record<string, string> = {
+  '/agencies': 'For agencies: ship AI products for clients with Detent',
+  '/studio': 'Detent Studio: we design and build your landing page and product UI',
+  '/tools/spring-animation-generator': 'Free tool: spring animation values for Motion, CSS linear() and SwiftUI',
+}
+
 const STATIC_ROUTES: Record<string, { render: () => string | null; desc: string; isStatic: boolean }> = {
+  '/guides':      { render: renderGuides,     desc: 'Long reads on building the hard parts of an AI product', isStatic: true },
+  ...Object.fromEntries(
+    Object.keys(PAGES).map((path) => [path, { render: () => renderPage(path), desc: GUIDES.find((g) => g.path === path)?.description ?? PAGE_DESC[path] ?? path, isStatic: true }]),
+  ),
   '/':            { render: renderHome,       desc: `${NAME} — premium React components`,              isStatic: true },
   '/pro':         { render: renderPro,        desc: `Pro components, blocks and templates`,              isStatic: true },
   '/premium-shadcn-components': { render: renderPremium, desc: 'Every Pro component, for shadcn/ui', isStatic: true },
@@ -831,10 +987,12 @@ const STATIC_ROUTES: Record<string, { render: () => string | null; desc: string;
   '/changelog':   { render: renderChangelog,  desc: 'Every update, newest first',                      isStatic: false },
   '/licence':     { render: renderLicence,    desc: 'Licence terms and key conditions',                isStatic: true },
   '/terms':       { render: renderTerms,      desc: 'Terms of service',                                isStatic: true },
+  '/about':       { render: renderAbout,      desc: 'Who builds Detent, what it costs, and the facts', isStatic: true },
   '/refunds':     { render: renderRefunds,    desc: 'Refund policy: all sales are final',      isStatic: true },
   '/setup':       { render: renderSetup,      desc: 'For coding agents: set up a project for Detent in one go', isStatic: true },
   '/pro-setup':   { render: renderProSetup,   desc: 'For coding agents: connect a Detent Pro key', isStatic: true },
   '/agents':      { render: renderAgents,     desc: 'Agent rules for AGENTS.md: when to use each piece, how to install', isStatic: true },
+  ...Object.fromEntries(TOPICS.map((t) => [t.path, { render: () => renderTopic(t), desc: t.description, isStatic: true }])),
   '/privacy':     { render: renderPrivacy,    desc: 'What we keep, who helps run it, and how to remove it', isStatic: true },
 }
 
@@ -875,13 +1033,13 @@ export function renderMarkdown(canonicalPath: string): { content: string | null;
 export function listMarkdownRoutes(): MarkdownRoute[] {
   const routes: MarkdownRoute[] = []
 
-  const staticOrder = ['/', '/pro', '/docs', '/components', '/blocks', '/templates', '/system', '/changelog', '/licence', '/terms', '/refunds', '/privacy']
+  const staticOrder = ['/', '/pro', '/docs', '/components', '/blocks', '/templates', ...TOPICS.map((t) => t.path), '/guides', ...GUIDES.map((g) => g.path), '/agencies', '/studio', '/tools/spring-animation-generator', '/about', '/system', '/changelog', '/licence', '/terms', '/refunds', '/privacy']
   for (const path of staticOrder) {
     const r = STATIC_ROUTES[path]
     if (r) routes.push({ path, desc: r.desc, inFull: true, isStatic: r.isStatic })
   }
 
-  const FREE_LIMIT = 30
+  const FREE_LIMIT = Infinity // every piece: the whole file stays well under llms-full.txt's 500k cap
   const freeEntries = ENTRIES.filter((e) => !e.id.startsWith('_'))
   freeEntries.forEach((e, i) => {
     routes.push({
@@ -892,7 +1050,7 @@ export function listMarkdownRoutes(): MarkdownRoute[] {
     })
   })
 
-  const BLOCK_LIMIT = 20
+  const BLOCK_LIMIT = Infinity
   BLOCKS.forEach((b, i) => {
     routes.push({
       path: `/blocks/${b.id}`,

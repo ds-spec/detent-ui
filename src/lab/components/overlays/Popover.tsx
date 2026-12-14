@@ -1,7 +1,7 @@
 'use client'
 
-import { cloneElement, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
-import type { ReactElement, ReactNode, Ref } from 'react'
+import { cloneElement, useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
+import type { KeyboardEvent, ReactElement, ReactNode, Ref } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { tap } from '../../lib/feel'
 import { ease, spring } from '../../lib/motion'
@@ -12,6 +12,32 @@ export type PopoverHandle = { open(): void; close(): void }
 
 const ROTATE: Record<Side, number> = { bottom: 0, top: 180, right: -90, left: 90 }
 
+const ITEM = '[role^="menuitem"]:not([aria-disabled="true"])'
+const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),textarea,select,[tabindex]:not([tabindex="-1"])'
+
+export function menuKeys(e: KeyboardEvent<HTMLElement>) {
+  const items = [...e.currentTarget.querySelectorAll<HTMLElement>(ITEM)]
+  const n = items.length
+  if (!n) return
+  const at = items.indexOf(document.activeElement as HTMLElement)
+  const to = (i: number) => {
+    e.preventDefault()
+    e.stopPropagation()
+    items[(i + n) % n].focus()
+  }
+  if (e.key === 'ArrowDown') to(at + 1)
+  else if (e.key === 'ArrowUp') to(at < 0 ? -1 : at - 1)
+  else if (e.key === 'Home') to(0)
+  else if (e.key === 'End') to(-1)
+  else if (e.key.length === 1 && e.key !== ' ' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    const k = e.key.toLowerCase()
+    for (let s = 1; s <= n; s++) {
+      const i = (at + s + n) % n
+      if (items[i].textContent?.trim().toLowerCase().startsWith(k)) return to(i)
+    }
+  }
+}
+
 export function Popover({
   trigger,
   children,
@@ -20,6 +46,7 @@ export function Popover({
   arrow = true,
   label,
   className = '',
+  menu = false,
   ref,
 }: {
   trigger: ReactElement<Record<string, unknown>>
@@ -29,9 +56,11 @@ export function Popover({
   arrow?: boolean
   label: string
   className?: string
+  menu?: boolean
   ref?: Ref<PopoverHandle>
 }) {
-  const [state, setState] = useState<{ quiet: boolean } | null>(null)
+  const [state, setState] = useState<{ quiet: boolean; last?: boolean } | null>(null)
+  const id = useId()
   const [at, setAt] = useState<ReturnType<typeof place> | null>(null)
   const anchor = useRef<HTMLSpanElement>(null)
   const panel = useRef<HTMLDivElement>(null)
@@ -63,10 +92,23 @@ export function Popover({
   }
   useDismiss(!!state, [panel, anchor], close)
 
+  const away = (e: KeyboardEvent<HTMLElement>) => {
+    e.preventDefault()
+    const from = anchor.current?.querySelector<HTMLElement>('button,[tabindex]')
+    setState(null)
+    const all = [...document.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => !panel.current?.contains(el) && el.offsetParent !== null)
+    const i = from ? all.indexOf(from) : -1
+    ;(all[i + (e.shiftKey ? -1 : 1)] ?? from)?.focus({ preventScroll: true })
+  }
+
   useEffect(() => {
     if (!state || state.quiet || !at) return
-    const first = panel.current?.querySelector<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),textarea,select,[tabindex]:not([tabindex="-1"])')
-    ;(first ?? panel.current)?.focus({ preventScroll: true })
+    const p = panel.current
+    const items = menu ? [...(p?.querySelectorAll<HTMLElement>(ITEM) ?? [])] : []
+    const first = menu
+      ? (state.last ? items[items.length - 1] : (items.find((i) => i.getAttribute('aria-checked') === 'true') ?? items[0]))
+      : p?.querySelector<HTMLElement>(FOCUSABLE)
+    ;(first ?? p)?.focus({ preventScroll: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state, at === null])
 
@@ -75,7 +117,7 @@ export function Popover({
       setAt(null)
       setState({ quiet: true })
     },
-    close: () => setState(null),
+    close,
   }))
 
   return (
@@ -89,8 +131,14 @@ export function Popover({
           setAt(null)
           setState({ quiet: false })
         }}
+        onKeyDown={(e) => {
+          if (!menu || state || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return
+          e.preventDefault()
+          setAt(null)
+          setState({ quiet: false, last: e.key === 'ArrowUp' })
+        }}
       >
-        {cloneElement(trigger, { 'aria-haspopup': 'dialog', 'aria-expanded': !!state })}
+        {cloneElement(trigger, { 'aria-haspopup': menu ? 'menu' : 'dialog', 'aria-expanded': !!state, 'aria-controls': state ? id : undefined })}
       </span>
       <Layer>
         <div className={`${fill(contained)} pointer-events-none z-50`}>
@@ -99,9 +147,18 @@ export function Popover({
               <motion.div
                 key="popover"
                 ref={panel}
-                role="dialog"
+                id={id}
+                role={menu ? 'menu' : 'dialog'}
                 aria-label={label}
                 tabIndex={-1}
+                onKeyDown={
+                  menu
+                    ? (e) => {
+                        if (e.key === 'Tab') return away(e)
+                        menuKeys(e)
+                      }
+                    : undefined
+                }
                 className={`absolute left-0 top-0 rounded-menu bg-surface shadow-modal outline-none ${className}`}
                 style={{ x: at?.x ?? 0, y: at?.y ?? 0, visibility: at ? 'visible' : 'hidden', transformOrigin: at ? originOf(at.side, at.arrow) : undefined, pointerEvents: 'auto' }}
                 initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}

@@ -1,5 +1,6 @@
 'use client'
 
+import { COUNTS } from '@/catalog/counts'
 import { createContext, useContext, useEffect, useState } from 'react'
 import type { ComponentType, ReactNode } from 'react'
 import Link from 'next/link'
@@ -8,7 +9,7 @@ import { BLOCKS } from '@/catalog/blocks'
 import { PLANS, PRO_BLOCK_COUNT, PRO_COMPONENTS } from '@/catalog/pro'
 import type { Plan } from '@/catalog/pro'
 import { TEMPLATES, TEMPLATE_COUNT } from '@/catalog/templates'
-import { priceWith, usePromo } from '../Promo'
+import { SaleClock, priceWith, usePromo } from '../Promo'
 import { ArrowRight, ArrowUpRight, Check, Code, Refresh } from '@/lab/icons'
 import { RollingText } from '@/lab/ui/RollingText'
 import { BLOCK_VIEWS, TEMPLATE_VIEWS } from '@pro'
@@ -18,6 +19,7 @@ import { BTN, useSideNew } from '../shell/side'
 import { DitherIcon } from '../Dither'
 import { InDirectory } from '../Directory'
 import { Fit } from '../Fit'
+import { TemplateFrame } from '../templates/Frame'
 
 const UI = [0.2, 0, 0, 1] as const
 
@@ -47,13 +49,21 @@ const BLOCK_SHOTS: Shot[] = ['support-inbox', 'task-to-merge', 'evals'].flatMap(
   const b = BLOCKS.find((x) => x.id === id)
   const View = BLOCK_VIEWS[id]
   if (!b || !View) return []
-  return [{ id, name: b.name, line: b.short, count: `One of ${PRO_BLOCK_COUNT} blocks`, href: `/blocks/${id}`, title: b.window, chrome: b.chrome === 'browser' ? 'browser' : 'titled', view: () => <View autoplay /> }]
+  return [{ id, name: b.name, line: b.short, count: `One of ${COUNTS.blocks} blocks`, href: `/blocks/${id}`, title: b.window, chrome: b.chrome === 'browser' ? 'browser' : 'titled', view: () => <View autoplay /> }]
 })
-const TEMPLATE_SHOTS: Shot[] = ['detent'].flatMap((id) => {
+const TEMPLATE_SHOTS: Shot[] = ['detent', 'dusk'].flatMap((id) => {
   const t = TEMPLATES.find((x) => x.id === id)
   const View = TEMPLATE_VIEWS[id]
   if (!t || !View) return []
-  return [{ id, name: t.name, line: t.kind, count: 'The whole app', href: `/templates/${id}`, title: t.window, chrome: 'browser', view: View }]
+  const app = t.form === 'app'
+  const view = () => (
+    <TemplateFrame>
+      <div data-template-scroller className="h-full overflow-hidden">
+        <View />
+      </div>
+    </TemplateFrame>
+  )
+  return [{ id, name: t.name, line: t.kind, count: app ? 'The whole app' : 'The whole landing page', href: `/templates/${id}`, title: t.window, chrome: 'browser', view }]
 })
 
 const SHOTS = [...BLOCK_SHOTS, ...TEMPLATE_SHOTS]
@@ -88,7 +98,7 @@ function Shots({ shots, tone, wide = false }: { shots: Shot[]; tone: 'amber' | '
 
   return (
     <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1, transition: { duration: 0.28, ease: UI } }} onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)}>
-      <div className={`relative isolate overflow-hidden ${wide ? 'aspect-[4/5] rounded-[24px] sm:aspect-auto sm:h-[clamp(380px,62vh,660px)] sm:rounded-[36px]' : 'aspect-[4/5] rounded-[22px] sm:aspect-[16/10] sm:rounded-[28px] lg:aspect-auto lg:h-[clamp(300px,58vh,620px)]'}`}>
+      <div className={`relative isolate overflow-hidden ${wide ? 'aspect-[4/5] rounded-[12px] sm:aspect-auto sm:h-[clamp(380px,62vh,660px)] sm:rounded-[12px]' : 'aspect-[4/5] rounded-[12px] sm:aspect-[16/10] sm:rounded-[12px] lg:aspect-auto lg:h-[clamp(300px,58vh,620px)]'}`}>
         <Backdrop tone={tone} />
         <AnimatePresence initial={false} mode="popLayout">
           <motion.div
@@ -124,7 +134,7 @@ function Shots({ shots, tone, wide = false }: { shots: Shot[]; tone: 'amber' | '
             </button>
           ))}
         </span>
-        <Link href={s.href} className={side ? `ring-focus group/open flex h-8 shrink-0 items-center gap-1 rounded-[9px] px-3 text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.97]` : "ring-focus group/open flex h-8 shrink-0 items-center gap-1 rounded-full px-3 text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.97]"}>
+        <Link href={s.href} className={side ? `ring-focus group/open flex h-8 shrink-0 items-center gap-1 rounded-[8px] px-3 text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.97]` : "ring-focus group/open flex h-8 shrink-0 items-center gap-1 rounded-full px-3 text-[13px] text-ink-2 shadow-[inset_0_0_0_1px_var(--line)] transition-[color,transform] duration-150 hover:text-ink active:scale-[0.97]"}>
           Open
           <ArrowUpRight size={12} className="transition-transform duration-150 group-hover/open:-translate-y-px group-hover/open:translate-x-px" />
         </Link>
@@ -136,10 +146,11 @@ function Shots({ shots, tone, wide = false }: { shots: Shot[]; tone: 'amber' | '
 export function Choose() {
   const { edition, setEdition } = useChoice()
   const owned = useOwned()
+  const promo = usePromo()
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <Question title="Pro." quiet="Everything in Detent.">
-        <Tile name="edition" on={edition === 'pro'} onPick={() => setEdition('pro')} title="Pro" price={owned ? 'Yours' : `$${plan('pro').price}`} line={`${PRO_COMPONENTS.length} Pro components, ${PRO_BLOCK_COUNT} whole screens and ${TEMPLATE_COUNT}, already working.`} />
+        <Tile name="edition" on={edition === 'pro'} onPick={() => setEdition('pro')} title="Pro" price={owned ? 'Yours' : `$${priceWith(promo, plan('pro').price)}`} line={`${PRO_COMPONENTS.length} Pro components, ${PRO_BLOCK_COUNT} whole screens and ${TEMPLATE_COUNT}, already working.`} />
       </Question>
       <Summary />
     </div>
@@ -161,7 +172,7 @@ function Question({ title, quiet, row = false, note, children }: { title: string
 function Tile({ name, on, disabled = false, short = false, onPick, title, price, line, note }: { name: string; on: boolean; disabled?: boolean; short?: boolean; onPick: () => void; title: string; price: string; line?: string; note?: string }) {
   return (
     <label
-      className={`relative flex rounded-[18px] px-5 py-3.5 ${short ? 'flex-col gap-0.5 max-sm:px-4 sm:flex-row sm:items-start sm:gap-4' : 'items-start gap-4'} transition-[box-shadow,opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)] ${
+      className={`relative flex rounded-[12px] px-5 py-3.5 ${short ? 'flex-col gap-0.5 max-sm:px-4 sm:flex-row sm:items-start sm:gap-4' : 'items-start gap-4'} transition-[box-shadow,opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)] ${
         disabled ? 'cursor-not-allowed opacity-50 shadow-[inset_0_0_0_1px_var(--line)]' : on ? 'cursor-pointer shadow-[inset_0_0_0_2px_var(--ink)]' : 'cursor-pointer shadow-[inset_0_0_0_1px_var(--line-strong)] hover:shadow-[inset_0_0_0_1px_var(--ink-3)] active:scale-[0.99]'
       }`}
     >
@@ -187,7 +198,7 @@ function Summary() {
   const { plan, buyable } = useChoice()
   const promo = usePromo()
   return (
-    <div className="rounded-[22px] bg-surface-2 p-5 sm:p-6">
+    <div className="rounded-[12px] bg-surface-2 p-5 sm:p-6">
       <div className="flex items-end justify-between gap-4">
         <div className="min-w-0">
           <p className="text-[13px] text-ink-3">Your licence</p>
@@ -204,7 +215,7 @@ function Summary() {
           <span className="text-[14px] text-ink-3">once</span>
         </p>
       </div>
-      {buyable && <a href={plan.href} className={side ? `ring-focus group/buy mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-[12px] ${BTN.accent} text-[15px] font-medium transition-[opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.98]` : "ring-focus group/buy mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-surface transition-[opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] hover:opacity-90 active:scale-[0.98]"}>
+      {buyable && <a href={plan.href} className={side ? `ring-focus group/buy mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-[6px] ${BTN.accent} text-[15px] font-medium transition-[opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.98]` : "ring-focus group/buy mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-surface transition-[opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] hover:opacity-90 active:scale-[0.98]"}>
         {plan.cta}
         <ArrowRight size={15} className="transition-transform duration-150 group-hover/buy:translate-x-0.5" />
       </a>}
@@ -234,14 +245,14 @@ export function BigBuy() {
       onPointerLeave={() => setHot(false)}
       onFocus={() => setHot(true)}
       onBlur={() => setHot(false)}
-      className={side ? `ring-focus group/big flex h-20 w-full max-w-[720px] items-center gap-4 rounded-[18px] ${BTN.accent} pl-7 pr-2.5 transition-transform duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.985] sm:h-24 sm:pl-10 sm:pr-3` : "ring-focus group/big flex h-20 w-full max-w-[720px] items-center gap-4 rounded-full bg-ink pl-7 pr-2.5 text-surface transition-transform duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.985] sm:h-24 sm:pl-10 sm:pr-3"}
+      className={side ? `ring-focus group/big flex h-20 w-full max-w-[720px] items-center gap-4 rounded-[12px] ${BTN.accent} pl-7 pr-1 transition-transform duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.985] sm:h-24 sm:pl-10 sm:pr-1` : "ring-focus group/big flex h-20 w-full max-w-[720px] items-center gap-4 rounded-full bg-ink pl-7 pr-2.5 text-surface transition-transform duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.985] sm:h-24 sm:pl-10 sm:pr-3"}
     >
       <span className="min-w-0 flex-1 truncate text-left text-[clamp(20px,2.6vw,30px)] tracking-[-0.03em]">{plan.cta}</span>
       <span className="tnum flex shrink-0 items-baseline gap-2 text-[clamp(20px,2.6vw,30px)] tracking-[-0.03em]">
         {promo && <s className="text-[0.6em] opacity-60">${plan.price}</s>}
         <RollingText text={`$${priceWith(promo, plan.price)}`} proportional />
       </span>
-      <span className={side ? `grid size-[60px] shrink-0 place-items-center rounded-[12px] bg-surface text-ink transition-transform duration-200 [transition-timing-function:cubic-bezier(0.2,0,0,1)] sm:size-[72px]` : "grid size-[60px] shrink-0 place-items-center rounded-full bg-surface text-ink transition-transform duration-200 [transition-timing-function:cubic-bezier(0.2,0,0,1)] sm:size-[72px]"}>
+      <span className={side ? `grid size-[72px] shrink-0 place-items-center rounded-[8px] bg-surface text-ink transition-transform duration-200 [transition-timing-function:cubic-bezier(0.2,0,0,1)] sm:size-[88px]` : "grid size-[60px] shrink-0 place-items-center rounded-full bg-surface text-ink transition-transform duration-200 [transition-timing-function:cubic-bezier(0.2,0,0,1)] sm:size-[72px]"}>
         <DitherIcon color={hot ? 'var(--accent)' : 'var(--ink)'} size={24}>
           <ArrowRight size={24} />
         </DitherIcon>
@@ -283,32 +294,41 @@ export function HeroHead() {
   )
 }
 
-export function BuyBar() {
+export function BuyBar({ terms }: { terms?: ReactNode } = {}) {
   const side = useSideNew()
   const { plan, buyable } = useChoice()
   const promo = usePromo()
   const what = `${PRO_COMPONENTS.length} Pro components, ${PRO_BLOCK_COUNT} screens and ${TEMPLATE_COUNT}`
+  const price = (
+    <p className="flex items-baseline gap-1">
+      {promo && <s className="tnum text-[14px] leading-none text-ink-3">${plan.price}</s>}
+      <span className="tnum text-[24px] leading-none tracking-[-0.04em] text-ink">
+        <RollingText text={`$${priceWith(promo, plan.price)}`} proportional />
+      </span>
+      <span className="text-[13px] text-ink-3">once</span>
+    </p>
+  )
   return (
     <div className="flex w-full flex-col items-center">
-      <div className={side ? `flex w-full max-w-[600px] flex-col gap-3 rounded-[26px] bg-surface p-2 shadow-[var(--card-edge)] sm:flex-row sm:items-center sm:rounded-[18px] sm:gap-2` : "flex w-full max-w-[600px] flex-col gap-3 rounded-[26px] bg-surface p-2 shadow-[var(--card-edge)] sm:flex-row sm:items-center sm:rounded-full sm:gap-2"}>
-        <p className="px-4 pt-1 text-[15px] tracking-[-0.01em] text-ink sm:pt-0">Detent Pro</p>
-        <div className="flex items-center gap-3 px-2 pb-1 sm:ml-auto sm:p-0">
-          <p className="flex flex-1 items-baseline gap-1 sm:flex-none">
-            {promo && <s className="tnum text-[14px] leading-none text-ink-3">${plan.price}</s>}
-            <span className="tnum text-[24px] leading-none tracking-[-0.04em] text-ink">
-              <RollingText text={`$${priceWith(promo, plan.price)}`} proportional />
-            </span>
-            <span className="text-[13px] text-ink-3">once</span>
-          </p>
-          {buyable && <a href={plan.href} data-cta="pro-top" className={side ? `ring-focus group/buy flex h-11 shrink-0 items-center gap-2 rounded-[11px] ${BTN.accent} pl-5 pr-4 text-[15px] font-medium transition-[opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.97]` : "ring-focus group/buy flex h-11 shrink-0 items-center gap-2 rounded-full bg-ink pl-5 pr-4 text-[15px] font-medium text-surface transition-[opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] hover:opacity-90 active:scale-[0.97]"}>
+      <div className={side ? `flex w-full max-w-[600px] items-center gap-3 rounded-[12px] bg-surface p-4 shadow-[var(--card-edge)] sm:gap-2 sm:p-1.5` : "flex w-full max-w-[600px] items-center gap-3 rounded-[12px] bg-surface p-4 shadow-[var(--card-edge)] sm:gap-2 sm:rounded-full sm:p-2"}>
+        <div className="min-w-0 flex-1 sm:pl-4">
+          <p className="text-[13px] tracking-[-0.006em] text-ink-3 sm:text-[15px] sm:tracking-[-0.01em] sm:text-ink">Detent Pro</p>
+          <SaleClock />
+          <div className="mt-1 sm:hidden">{price}</div>
+        </div>
+        <div className="flex shrink-0 items-center gap-3">
+          <div className="hidden sm:block">{price}</div>
+          {buyable && <a href={plan.href} data-cta="pro-top" className={side ? `ring-focus group/buy flex h-11 shrink-0 items-center gap-2 rounded-[6px] ${BTN.accent} pl-5 pr-4 text-[15px] font-medium transition-[opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.97]` : "ring-focus group/buy flex h-11 shrink-0 items-center gap-2 rounded-full bg-ink pl-5 pr-4 text-[15px] font-medium text-surface transition-[opacity,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] hover:opacity-90 active:scale-[0.97]"}>
             {plan.cta}
             <ArrowRight size={15} className="transition-transform duration-150 group-hover/buy:translate-x-0.5" />
           </a>}
         </div>
       </div>
-      <p className="mt-4 text-balance px-4 text-center text-[13px] leading-[1.7] text-ink-3">
-        {what} · Every update for life
-      </p>
+      {terms ?? (
+        <p className="mt-4 text-balance px-4 text-center text-[13px] leading-[1.7] text-ink-3">
+          {what} · Every update for life
+        </p>
+      )}
     </div>
   )
 }

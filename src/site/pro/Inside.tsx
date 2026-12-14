@@ -1,18 +1,19 @@
 import Link from 'next/link'
 import { BLOCKS } from '@/catalog/blocks'
 import { PRO_BLOCKS } from '@/catalog/effort'
-import { ENTRIES, entry } from '@/catalog/meta'
+import { COUNTS } from '@/catalog/counts'
+import { entry } from '@/catalog/meta'
 import { FREE_BLOCKS, PLANS, PRO_COMPONENTS } from '@/catalog/pro'
-import { TEMPLATES } from '@/catalog/templates'
+import { TEMPLATE_NAMES, TEMPLATES } from '@/catalog/templates'
 import { ArrowRight, Check } from '@/lab/icons'
 import { ForPlan } from '../Owned'
 import { Price } from '../Promo'
 import { BTN } from '../shell/side'
 
 const GROUPS: { name: string; note?: string; items: { name: string; href: string }[] }[] = [
-  { name: 'Pro components', note: `Plus all ${ENTRIES.length - PRO_COMPONENTS.length} free ones`, items: PRO_COMPONENTS.map((id) => ({ name: entry(id)?.name ?? id, href: `/components/${id}` })) },
-  { name: 'Pro blocks', note: `Whole screens, plus the ${FREE_BLOCKS.length} free blocks`, items: PRO_BLOCKS.map((b) => ({ name: b.name, href: `/blocks/${b.id}` })) },
-  { name: TEMPLATES.length === 1 ? 'App template' : 'App templates', note: 'Included in Pro', items: TEMPLATES.map((t) => ({ name: `${t.name} · ${t.kind}`, href: `/templates/${t.id}` })) },
+  { name: 'Templates', note: TEMPLATE_NAMES.charAt(0).toUpperCase() + TEMPLATE_NAMES.slice(1), items: [...TEMPLATES].sort((a, b) => Number(b.form === 'app') - Number(a.form === 'app')).map((t) => ({ name: `${t.name} · ${t.form === 'app' ? 'AI workspace app' : 'Agent landing page'}`, href: `/templates/${t.id}` })) },
+  { name: 'Whole screens', note: `Plus the ${FREE_BLOCKS.length} free website blocks`, items: PRO_BLOCKS.map((b) => ({ name: b.name, href: `/blocks/${b.id}` })) },
+  { name: 'Pro components', note: `Charts included, plus all ${COUNTS.free} free ones`, items: PRO_COMPONENTS.map((id) => ({ name: entry(id)?.name ?? id, href: `/components/${id}` })) },
 ]
 
 export function Inside() {
@@ -41,8 +42,7 @@ export function Inside() {
 }
 
 const [pro] = PLANS
-const FREE = ENTRIES.length - PRO_COMPONENTS.length
-const [template] = TEMPLATES
+const FREE = COUNTS.free
 const blockName = (id: string) => BLOCKS.find((b) => b.id === id)?.name ?? id
 const listed = (ids: string[]) => {
   const names = ids.map(blockName)
@@ -59,12 +59,11 @@ const FREE_ROWS: Row[] = [
 ]
 
 const PRO_ROWS: Row[] = [
-  { title: `All ${ENTRIES.length} components`, line: `${PRO_COMPONENTS.length} of them only in Pro, like ${entry('region')?.name ?? 'Region wheel'} and ${entry('glyph')?.name ?? 'Glyph art'}` },
-  { title: `All ${BLOCKS.length} blocks`, line: `Whole product screens, like ${listed(['support-inbox', 'evals', 'task-to-merge'])}` },
-  { title: 'A whole page from one prompt', line: 'Your agent builds dashboards, pricing pages and more from Detent’s plans' },
-  ...(template ? [{ title: `The ${template.name} template`, line: `A full ${template.kind.toLowerCase()} to start from` }] : []),
+  ...[...TEMPLATES].sort((a, b) => Number(b.form === 'app') - Number(a.form === 'app')).map((t) => ({ title: `The ${t.name} template`, line: t.pitch })),
+  { title: `All ${BLOCKS.length} blocks`, line: `Whole product screens, like ${listed(['task-to-merge', 'evals', 'data-table'])}` },
+  { title: `All ${COUNTS.components} components`, line: `${PRO_COMPONENTS.length} of them only in Pro, like ${entry('askchart')?.name ?? 'Ask your data'} and ${entry('bridge')?.name ?? 'Revenue bridge'}` },
   { title: 'Every new piece, as it ships' },
-  { title: 'Unlimited projects, client work too' },
+  { title: 'Unlimited projects' },
 ]
 
 function Rows({ rows, lit = false }: { rows: Row[]; lit?: boolean }) {
@@ -85,29 +84,29 @@ function Rows({ rows, lit = false }: { rows: Row[]; lit?: boolean }) {
   )
 }
 
-const BUTTON = 'ring-focus group/go mt-auto flex h-12 w-full items-center justify-center gap-2 rounded-[12px] text-[15px] font-medium transition-[box-shadow,filter,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.98]'
+const BUTTON = 'ring-focus group/go mt-auto flex h-12 w-full items-center justify-center gap-2 rounded-[6px] text-[15px] font-medium transition-[box-shadow,filter,transform] duration-150 [transition-timing-function:cubic-bezier(0.2,0,0,1)] active:scale-[0.98]'
 
 export function Compare() {
   return (
     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-      <div className="flex flex-col rounded-[28px] bg-surface-2 p-6 max-md:order-last sm:p-8 dark:bg-transparent dark:shadow-[inset_0_0_0_1px_var(--line)]">
+      <div className="flex flex-col rounded-[12px] bg-surface-2 p-6 max-md:order-last sm:p-8 dark:bg-transparent dark:shadow-[inset_0_0_0_1px_var(--line)]">
         <p className="text-[20px] tracking-[-0.025em] text-ink-2">Free</p>
         <p className="tnum mt-3 text-[44px] leading-none tracking-[-0.045em] text-ink">$0</p>
-        <p className="mt-3 text-[14px] text-ink-3">A good place to start.</p>
+        <p className="mt-3 text-[14px] text-ink-3">For trying Detent and adding a few pieces to your app.</p>
         <Rows rows={FREE_ROWS} />
         <div className="h-8 shrink-0" />
         <Link href="/components" className={`${BUTTON} ${BTN.plate}`}>
           Browse free components
         </Link>
       </div>
-      <div className="relative flex flex-col rounded-[28px] bg-surface p-6 shadow-[var(--elev-raised)] sm:p-8">
+      <div className="relative flex flex-col rounded-[12px] bg-surface p-6 shadow-[var(--elev-raised)] sm:p-8">
         <span aria-hidden className="pointer-events-none absolute inset-x-12 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--accent),transparent)] opacity-70" />
         <p className="text-[20px] tracking-[-0.025em] text-ink">Pro</p>
         <p className="tnum mt-3 flex items-baseline gap-2 text-[44px] leading-none tracking-[-0.045em] text-ink">
           <Price value={pro.price} />
           <span className="text-[15px] tracking-normal text-ink-3">once</span>
         </p>
-        <p className="mt-3 text-[14px] text-ink-3">Everything in Detent, and everything after.</p>
+        <p className="mt-3 text-[14px] text-ink-3">For shipping a whole AI product: templates, screens and every Pro piece, now and later.</p>
         <Rows rows={PRO_ROWS} lit />
         <div className="h-8 shrink-0" />
         <ForPlan

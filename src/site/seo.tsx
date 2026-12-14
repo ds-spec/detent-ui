@@ -1,36 +1,46 @@
 import type { Metadata } from 'next'
-import { ENTRIES } from '@/catalog/meta'
+import { COUNTS } from '@/catalog/counts'
 import { ON_SALE, PRO_COMPONENTS, SITE } from '@/catalog/pro'
 import { BLOCKS } from '@/catalog/blocks'
 import { TEMPLATE_COUNT } from '@/catalog/templates'
 
 export const NAME = 'Detent'
+/** What titles and share cards say: "Detent" alone collides with other products in search. */
+export const BRAND = 'Detent UI'
 export const TAGLINE = 'Make your product feel expensive.'
-export const FREE_COUNT = ENTRIES.length - PRO_COMPONENTS.length
+export const FREE_COUNT = COUNTS.free
 
-export const DESCRIPTION = `Well-made React components for your product. Installed with shadcn, styled by your theme, yours to change. ${FREE_COUNT} of ${ENTRIES.length} are free.`
+/** Says what Detent is in the first clause, for search snippets and answer engines that quote one sentence. Kept under 160 characters. */
+export const DESCRIPTION = `React components and whole screens for AI products: agent runs, approvals, prompts and charts. Installed with shadcn as source you own.`
 
 export const url = (path = '/') => `${SITE}${path === '/' ? '' : path}`
 
 export const short = (s: string, n = 158) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(' ', n - 1)).replace(/[,;:]$/, '')}…`)
 
+/* The pages with a markdown copy (src/lib/md/registry.ts STATIC_ROUTES, plus every piece and template). Kept here rather than
+   imported, since the registry imports this file. A page outside it doesn't advertise a .md link that would 404. */
+const MD_PATHS = new Set(['/', '/pro', '/premium-shadcn-components', '/components', '/blocks', '/templates', '/docs', '/system', '/changelog', '/about', '/licence', '/terms', '/refunds', '/privacy', '/ai-agent-ui', '/react-chart-components', '/ai-chat-ui-components', '/llm-observability-ui', '/ai-coding-agent-ui', '/ai-customer-support-ui', '/shadcn-landing-page-blocks', '/shadcn-dashboard-blocks', '/guides', '/guides/react-diff-viewer', '/guides/ai-elements-alternatives', '/guides/ai-elements-deprecated', '/guides/human-in-the-loop-approvals', '/agencies', '/studio', '/tools/spring-animation-generator'])
+export const hasMarkdown = (path: string) => MD_PATHS.has(path) || /^\/(components|blocks|templates)\/[^/]+$/.test(path)
+
 export function page({ title, description, path, absolute = false, noindex = false, image }: { title: string; description: string; path: string; absolute?: boolean; noindex?: boolean; image?: string }): Metadata {
-  const full = absolute ? title : `${title} · ${NAME}`
+  const full = absolute ? title : `${title} · ${BRAND}`
   const images = image ? { images: [{ url: image, width: 1200, height: 630, alt: full }] } : {}
   const mdUrl = path === '/' ? `${SITE}/index.md` : `${SITE}${path}.md`
+  const md: Record<string, string> = hasMarkdown(path) ? { 'text/markdown': mdUrl } : {}
   return {
-    title: absolute ? { absolute: title } : title,
+    title: { absolute: full },
     description,
     alternates: {
       canonical: path,
       types: {
-        'text/markdown': mdUrl,
+        ...md,
+        'application/rss+xml': `${SITE}/guides/rss.xml`,
       },
     },
     other: {
       'ai-summary': description,
     },
-    openGraph: { title: full, description, url: path, siteName: NAME, type: 'website', locale: 'en_US', ...images },
+    openGraph: { title: full, description, url: path, siteName: BRAND, type: 'website', locale: 'en_US', ...images },
     twitter: { card: 'summary_large_image', site: '@next_gendev', creator: '@next_gendev', title: full, description, ...images },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   }
@@ -40,13 +50,13 @@ export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
 }
 
-const org = { '@type': 'Organization', '@id': `${url()}/#organization`, name: NAME, url: url(), logo: url('/icon.svg'), sameAs: ['https://x.com/next_gendev', 'https://github.com/ds-spec/detent-ui'] }
+const org = { '@type': 'Organization', '@id': `${url()}/#organization`, name: NAME, alternateName: BRAND, url: url(), logo: url('/icon.svg'), foundingDate: '2026-10', founder: { '@type': 'Person', name: 'Deep', url: 'https://x.com/next_gendev' }, sameAs: ['https://x.com/next_gendev', 'https://github.com/ds-spec/detent-ui'] }
 
 export const siteGraph = () => ({
   '@context': 'https://schema.org',
   '@graph': [
     org,
-    { '@type': 'WebSite', '@id': `${url()}/#website`, name: NAME, url: url(), description: DESCRIPTION, publisher: { '@id': `${url()}/#organization` }, inLanguage: 'en' },
+    { '@type': 'WebSite', '@id': `${url()}/#website`, name: NAME, alternateName: BRAND, url: url(), description: DESCRIPTION, publisher: { '@id': `${url()}/#organization` }, inLanguage: 'en' },
     {
       '@type': 'SoftwareApplication',
       name: NAME,
@@ -77,12 +87,36 @@ export const proGraph = (faq: [string, string][]) => ({
   ],
 })
 
+/** A page's questions and answers, as Google and answer engines read them. Answers are plain text. */
+export const faqGraph = (faq: { q: string; a: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+})
+
 export const list = (name: string, items: { name: string; path: string }[]) => ({
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name,
   numberOfItems: items.length,
   itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: url(it.path) })),
+})
+
+/** One installable piece as code: what search engines and answer engines read to know this page is a component you can install, its licence and language. */
+export const sourceCode = ({ name, description, path, free, install, topics = [] }: { name: string; description: string; path: string; free: boolean; install: string; topics?: { path: string; title: string }[] }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name,
+  description,
+  url: url(path),
+  programmingLanguage: ['TypeScript', 'React'],
+  runtimePlatform: 'React 19, Tailwind CSS v4, shadcn/ui',
+  isAccessibleForFree: free,
+  ...(free ? { license: 'https://opensource.org/licenses/MIT', codeRepository: 'https://github.com/ds-spec/detent-ui' } : {}),
+  text: install,
+  // The library, and every topic page the piece is listed on.
+  isPartOf: [{ '@type': 'SoftwareApplication', name: BRAND, url: url('/') }, ...topics.map((t) => ({ '@type': 'CollectionPage', name: t.title, url: url(t.path) }))],
+  publisher: org,
 })
 
 export const crumbs = (trail: [string, string][]) => ({

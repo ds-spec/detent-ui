@@ -11,6 +11,11 @@ export function Analytics() {
     const buy = (e: MouseEvent) => {
       const target = e.target as Element | null
       /* A way to Pro taken: which surface sent them (data-cta) and from where, so the funnel can be split by it */
+      const call = target?.closest?.('a[href^="https://cal.com/"]')
+      if (call) {
+        track('studio_book', { cta: call.textContent?.trim().slice(0, 40) || 'link', page: location.pathname })
+        return
+      }
       const toPro = target?.closest?.('a[href="/pro"], a[href^="/pro#"], a[href^="/pro?"]')
       if (toPro) {
         track('pro_click', { cta: toPro.getAttribute('data-cta') ?? 'link', page: location.pathname })

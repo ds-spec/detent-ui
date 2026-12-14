@@ -71,7 +71,7 @@ export function SearchButton() {
       onClick={openSearch}
       data-search
       aria-label="Search components"
-      className={side ? `ring-focus flex h-8 items-center gap-2 rounded-[9px] bg-surface pl-3 pr-1.5 text-footnote text-ink-3 shadow-border transition-[color,box-shadow] duration-150 hover:text-ink-2 hover:shadow-[var(--elev-raised-hover)] max-xl:size-8 max-xl:justify-center max-xl:p-0 xl:w-[200px]` : "ring-focus flex h-8 items-center gap-2 rounded-full bg-surface pl-3 pr-1.5 text-footnote text-ink-3 shadow-border transition-[color,box-shadow] duration-150 hover:text-ink-2 hover:shadow-[var(--elev-raised-hover)] max-xl:size-8 max-xl:justify-center max-xl:p-0 xl:w-[200px]"}
+      className={side ? `ring-focus flex h-8 items-center gap-2 rounded-[8px] bg-surface pl-3 pr-1.5 text-footnote text-ink-3 shadow-border transition-[color,box-shadow] duration-150 hover:text-ink-2 hover:shadow-[var(--elev-raised-hover)] max-xl:size-8 max-xl:justify-center max-xl:p-0 xl:w-[200px]` : "ring-focus flex h-8 items-center gap-2 rounded-full bg-surface pl-3 pr-1.5 text-footnote text-ink-3 shadow-border transition-[color,box-shadow] duration-150 hover:text-ink-2 hover:shadow-[var(--elev-raised-hover)] max-xl:size-8 max-xl:justify-center max-xl:p-0 xl:w-[200px]"}
     >
       <Search size={14} />
       <span className="flex-1 text-left max-xl:hidden">Search</span>
@@ -127,14 +127,15 @@ export function CopyCommand({ command: given, fill = false, onCopy }: { command:
     }
     setCopied((n) => n + 1)
     track('copy_install', { item: name, manager })
+    window.dispatchEvent(new CustomEvent('detent:copied', { detail: { item: name } }))
     onCopy?.()
     clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setCopied(0), 1600)
   }
   return (
-    <div className={`${fill ? 'flex w-full' : 'inline-flex max-w-full'} h-10 items-center gap-2 pl-0.5 pr-1 font-mono text-footnote ${side ? `rounded-[11px] ${BTN.plate}` : 'rounded-full bg-surface shadow-raised'}`}>
+    <div className={`${fill ? 'flex w-full' : 'inline-flex max-w-full'} h-10 items-center gap-2 pl-0.5 pr-1 font-mono text-footnote ${side ? `rounded-[8px] ${BTN.plate}` : 'rounded-full bg-surface shadow-raised'}`}>
       {managed ? (
-        <Popup label="Package manager" options={firsts} value={first} onChange={(w) => setManager(MANAGERS[firsts.indexOf(w)])} radius={side ? 9 : 18} textClass="font-mono text-footnote" className="shrink-0" />
+        <Popup label="Package manager" options={firsts} value={first} onChange={(w) => setManager(MANAGERS[firsts.indexOf(w)])} radius={side ? 6 : 18} textClass="font-mono text-footnote" className="shrink-0" />
       ) : (
         <span className="pl-3 text-ink-3">$</span>
       )}
@@ -155,7 +156,7 @@ export function CopyCommand({ command: given, fill = false, onCopy }: { command:
         <span className="relative min-w-0 truncate pr-2 text-ink-3">{lead.trimEnd()}</span>
         <span className="relative max-w-full shrink-0 truncate">{name}</span>
       </span>
-      <button type="button" onClick={copy} aria-label={copied ? 'Copied' : 'Copy command'} className={`ring-focus relative ml-auto flex size-8 shrink-0 items-center justify-center text-ink-3 transition-colors duration-150 hover:bg-surface-2 hover:text-ink ${side ? 'rounded-[8px]' : 'rounded-full'}`}>
+      <button type="button" onClick={copy} aria-label={copied ? 'Copied' : 'Copy command'} className={`ring-focus relative ml-auto flex size-8 shrink-0 items-center justify-center text-ink-3 transition-colors duration-150 hover:bg-surface-2 hover:text-ink ${side ? 'rounded-[4px]' : 'rounded-full'}`}>
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span key={copied ? 'ok' : 'copy'} className={`flex ${copied ? 'text-ok' : ''}`} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={{ duration: 0.16 }}>
             {copied ? <Check size={14} strokeWidth={2.6} /> : <Copy size={14} style={{ ['--icon-cutout' as string]: 'var(--surface)' }} />}

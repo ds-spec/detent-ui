@@ -9,13 +9,13 @@ import { ArrowUpRight, ChevronRight, Close } from '@/lab/icons'
 import { useOwned } from './Owned'
 import { track } from './track'
 import { Face, QuoteMark } from './VoiceRail'
-import { VOICES, byline, source } from './quotes'
+import { DOCK, byline, source } from './quotes'
 import type { Voice } from './quotes'
 
 const SEEN = 'detent:voices'
 const FIRST = 'detent:voices-first'
 const AUTO = 1100
-const N = VOICES.length
+const N = DOCK.length
 const ease = [0.2, 0.9, 0.25, 1] as const
 const SPRING = { type: 'spring', stiffness: 520, damping: 44 } as const
 const FLY = { type: 'spring', stiffness: 380, damping: 34 } as const
@@ -87,7 +87,7 @@ const mark = () => {
 
 function fit(probe: HTMLElement, width: number, height: number) {
   probe.style.width = `${width}px`
-  return VOICES.map((p) => {
+  return DOCK.map((p) => {
     probe.textContent = say(p)
     let lo = MIN
     let hi = MAX
@@ -170,7 +170,7 @@ function DockFace({ p, i, cur, id, mx, fresh, onPick }: { p: Voice; i: number; c
 export function Voices({ peek, hideAt = 'footer', dodge, auto = false }: { peek?: Peek; hideAt?: string; dodge?: string; auto?: boolean }) {
   const start = Math.max(
     0,
-    VOICES.findIndex((v) => v.id === peek?.who),
+    DOCK.findIndex((v) => v.id === peek?.who),
   )
   const [open, setOpen] = useState(false)
   const [cur, setCur] = useState(start)
@@ -197,9 +197,9 @@ export function Voices({ peek, hideAt = 'footer', dodge, auto = false }: { peek?
   const stays = useRef(0)
 
   const at = peek?.at
-  const lead = VOICES[start]
+  const lead = DOCK[start]
   const studio = lead.role?.split(',')[0]
-  const v = VOICES[cur]
+  const v = DOCK[cur]
 
   useEffect(() => {
     live.current = { open, away }
@@ -397,14 +397,14 @@ export function Voices({ peek, hideAt = 'footer', dodge, auto = false }: { peek?
               >
                 <motion.div
                   aria-hidden
-                  className={`absolute inset-0 origin-bottom-left rounded-[22px] bg-[var(--v-tray)] ${FLOAT}`}
+                  className={`absolute inset-0 origin-bottom-left rounded-[12px] bg-[var(--v-tray)] ${FLOAT}`}
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1, transition: GROW }}
                   exit={{ opacity: 0, scale: 0.96, transition: OUT }}
                 />
                 <div className="relative">
                   <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0, transition: { ...GROW, delay: 0.04 } }} exit={{ opacity: 0, y: 4, transition: OUT }}>
-                    <div className="relative m-1.5 h-[clamp(150px,calc(100dvh-230px),198px)] overflow-hidden rounded-[16px] bg-[var(--v-sheet)] shadow-[inset_0_1px_0_var(--v-sheet-hi),0_0_0_0.5px_var(--v-sheet-edge),0_1px_2px_var(--v-sheet-drop),0_8px_18px_-10px_var(--v-sheet-drop)]">
+                    <div className="relative m-1.5 h-[clamp(150px,calc(100dvh-230px),198px)] overflow-hidden rounded-[12px] bg-[var(--v-sheet)] shadow-[inset_0_1px_0_var(--v-sheet-hi),0_0_0_0.5px_var(--v-sheet-edge),0_1px_2px_var(--v-sheet-drop),0_8px_18px_-10px_var(--v-sheet-drop)]">
                       <div ref={area} aria-hidden className="pointer-events-none invisible absolute inset-x-[18px] bottom-[52px] top-[18px]">
                         <p ref={probe} className="whitespace-pre-line text-pretty" />
                       </div>
@@ -464,7 +464,7 @@ export function Voices({ peek, hideAt = 'footer', dodge, auto = false }: { peek?
                     className="flex h-[58px] items-end justify-center pb-[11px]"
                     style={{ gap: GAP }}
                   >
-                    {VOICES.map((p, i) => (
+                    {DOCK.map((p, i) => (
                       <DockFace key={p.id} p={p} i={i} cur={cur} id={id} mx={mx} fresh={fresh} onPick={pick} />
                     ))}
                   </div>
@@ -556,7 +556,7 @@ export function Voices({ peek, hideAt = 'footer', dodge, auto = false }: { peek?
             {!open && !bubble && tip && (
               <span
                 aria-hidden
-                className="pointer-events-none absolute left-[calc(100%+10px)] top-1/2 flex -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-[7px] bg-ink py-[5px] pl-2 pr-[5px] text-[12px] leading-4 text-surface opacity-0 transition-opacity duration-150 [@media(hover:hover)]:group-hover/dock:opacity-100 [@media(hover:hover)]:group-hover/dock:delay-300"
+                className="pointer-events-none absolute left-[calc(100%+10px)] top-1/2 flex -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-[6px] bg-ink py-[5px] pl-2 pr-[5px] text-[12px] leading-4 text-surface opacity-0 transition-opacity duration-150 [@media(hover:hover)]:group-hover/dock:opacity-100 [@media(hover:hover)]:group-hover/dock:delay-300"
               >
                 What people said
                 <span className="rounded-[4px] bg-[color-mix(in_oklch,var(--surface)_16%,transparent)] px-[5px] text-[11px] tabular-nums">{N}</span>
