@@ -23,6 +23,20 @@ export type Guide = {
 
 export const GUIDES: Guide[] = [
   {
+    path: '/guides/ai-agent-approval-ui',
+    title: 'AI Agent Approval UI: When to Ask and What to Show (2026)',
+    short: 'Approval UI',
+    line: 'When an agent should stop and ask, what the request should say, and how budgets let small actions through.',
+    description: 'Design the approval step of an AI agent: ask in proportion to risk, what a request shows, spending limits, an approval inbox. Live React examples.',
+    date: 'Dec 15, 2026',
+    iso: '2026-12-15',
+    topic: 'AI agents',
+    minutes: 6,
+    art: 'approvals',
+    pieces: ['agent-wallet'],
+    ask: 'Letting an agent spend within a budget?',
+  },
+  {
     path: '/guides/ai-agent-ui',
     title: 'AI Agent UI: 8 Design Patterns, With Live Examples (2026)',
     short: 'AI agent UI patterns',
@@ -46,6 +60,7 @@ export const GUIDES: Guide[] = [
     iso: '2026-12-14',
     topic: 'AI SDK',
     minutes: 6,
+    updated: { date: 'Dec 15, 2026', iso: '2026-12-15' },
     art: 'versions',
     ask: 'Upgrading your chat app to AI SDK 7?',
   },

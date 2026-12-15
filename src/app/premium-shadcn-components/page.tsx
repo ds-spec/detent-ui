@@ -9,7 +9,7 @@ import { TEMPLATES } from '@/catalog/templates'
 import { Alert, ArrowUpRight, Check } from '@/lab/icons'
 import { JsonLd, NAME, crumbs, page, url } from '@/site/seo'
 import { SitePage } from '@/site/sheets'
-import { CHECKED, CHECKED_ISO, LIBRARIES } from './libraries'
+import { CHECKED, CHECKED_ISO, LIBRARIES, RECHECKED } from './libraries'
 import type { Library } from './libraries'
 import { ProCta, Showcase } from './Showcase'
 import { FitTable, PriceTable } from './Tables'
@@ -163,6 +163,7 @@ export default function PremiumShadcnComponents() {
         <article className="min-w-0">
           <header className={TEXT}>
             <p className="flex items-center gap-2.5 text-[12.5px] text-ink-3">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a fixed-size SVG icon served as a static asset */}
               <img src="/icon.svg" alt="" width={22} height={22} className="rounded-[6px]" />
               <span>
                 By the maker of Detent UI, <Out href="https://x.com/next_gendev">@next_gendev</Out> · Updated <time dateTime={CHECKED_ISO}>{CHECKED}</time>
@@ -204,7 +205,7 @@ export default function PremiumShadcnComponents() {
               <h2 id="table-title" className={H2}>
                 Premium shadcn libraries, side by side
               </h2>
-              <p className="mt-3 text-[13.5px] leading-[1.6] text-ink-3">Last verified {CHECKED}, from each library’s own pricing and licence pages. Prices in USD for one person; sales were running that week. — means it isn’t stated on their pages.</p>
+              <p className="mt-3 text-[13.5px] leading-[1.6] text-ink-3">Last verified {CHECKED}, from each library’s own pricing and licence pages. Prices in USD for one person; sales were running that week. — means it isn’t stated on their pages. Prices for {RECHECKED.names} re-checked {RECHECKED.date}.</p>
             </div>
             <div className="mt-6">
               <PriceTable rows={ROWS} />
@@ -361,6 +362,7 @@ export default function PremiumShadcnComponents() {
 
             <aside aria-labelledby="author" className="mt-6 pb-8">
               <div className="flex gap-4 rounded-[12px] bg-surface-2 p-5 shadow-[inset_0_0_0_1px_var(--line)]">
+                {/* eslint-disable-next-line @next/next/no-img-element -- a fixed-size SVG icon served as a static asset */}
                 <img src="/icon.svg" alt="" width={36} height={36} className="size-9 shrink-0 rounded-[8px]" />
                 <div>
                   <p id="author" className="text-[13px] text-ink">

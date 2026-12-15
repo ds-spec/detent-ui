@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { SITE } from '@/catalog/pro'
+import { AI_SDK } from '@/catalog/site'
 
 const CONTENT_PATHS = [
   '/',
@@ -17,7 +18,7 @@ const CONTENT_PATHS = [
   '/shadcn-landing-page-blocks',
   '/shadcn-dashboard-blocks',
   '/premium-shadcn-components',
-  '/ai-sdk',
+  ...(AI_SDK ? ['/ai-sdk'] : []),
   '/system',
   '/changelog',
   '/about',
@@ -98,8 +99,36 @@ async function gate(request: NextRequest): Promise<NextResponse | null> {
   return lockPage(pathname + search, false)
 }
 
+// One URL per page for search engines: Google had http:// and trailing-slash copies of
+// pages indexed beside the https ones (Search Console, Dec 15). Only on the live host,
+// so localhost and previews are untouched. Cloudflare's "Always Use HTTPS" would also
+// cover static files and the sitemap, which this matcher skips.
+function canonicalRedirect(request: NextRequest): NextResponse | null {
+  const url = request.nextUrl
+  const host = (request.headers.get('host') ?? url.host).split(':')[0]
+  if (host !== 'detentui.com') return null
+  if (request.method !== 'GET' && request.method !== 'HEAD') return null
+  // cf-visitor carries the visitor's own scheme on Cloudflare; the others are fallbacks.
+  const visitor = /"scheme":"(https?)"/.exec(request.headers.get('cf-visitor') ?? '')?.[1]
+  const proto = visitor ?? request.headers.get('x-forwarded-proto') ?? url.protocol.replace(':', '')
+  const insecure = proto === 'http'
+  const slash = url.pathname.length > 1 && url.pathname.endsWith('/')
+  if (!insecure && !slash) return null
+  const path = slash ? url.pathname.replace(/\/+$/, '') || '/' : url.pathname
+  return NextResponse.redirect(`https://detentui.com${path}${url.search}`, 301)
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
+
+  const canonical = canonicalRedirect(request)
+  if (canonical) return canonical
+
+  // The AI SDK page is switched off; until it returns, its URL (and the .md twin) goes to the AI SDK 7 guide.
+  // 307, not 301: it depends on the AI_SDK flag, and a cached permanent redirect would outlive turning the flag back on.
+  if (!AI_SDK && (pathname === '/ai-sdk' || pathname === '/ai-sdk.md')) {
+    return NextResponse.redirect(new URL('/guides/ai-sdk-7-migration', request.url), 307)
+  }
 
   const locked = await gate(request)
   if (locked) return locked

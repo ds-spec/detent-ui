@@ -236,6 +236,7 @@ export default function Docs() {
                 <Way href="/templates" title="Templates" line={`${TEMPLATES.length === 1 ? 'A template' : `${TEMPLATES.length} templates`} to start from: landing pages and apps.`} />
                 <Way href="/system" title="Design system" line="The type, materials, motion and shape every piece shares." />
                 <Way href="/guides/ai-elements-deprecated" title="AI Elements deprecated" line="Coming from Vercel’s AI Elements: what replaces each file, and what to use where nothing does." />
+                <Way href="/guides/ai-sdk-7-migration" title="AI SDK 7 migration" line="AI SDK 5 support ends at the end of 2026: the route, useChat and saved chats, upgraded." />
                 <Way href="/guides" title="Guides" line="Long reads on the hard parts of an AI product: approvals, diff review, choosing a chat library." />
               </div>
             </Section>

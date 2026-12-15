@@ -5,6 +5,7 @@ import { allTemplates } from '@/catalog/counts'
 import { RELEASES, CONTACT } from '@/catalog/trust'
 import { FREE_BLOCKS, ON_SALE, PLANS, PRO_COMPONENTS, PRO_BLOCK_COUNT, SITE, installCommand, isProBlock, isProComponent } from '@/catalog/pro'
 import { NAME, DESCRIPTION, TAGLINE, FREE_COUNT } from '@/site/seo'
+import { AI_SDK } from '@/catalog/site'
 import { abs, envelope, fmtDate, itemList, kvTable, cell, today } from './format'
 import { GUIDE, PRO_ENV, PRO_REGISTRY, importOf, mdOf } from '@/catalog/agent'
 import { PLACEMENT } from '@/catalog/guide'
@@ -979,6 +980,8 @@ const STATIC_ROUTES: Record<string, { render: () => string | null; desc: string;
   '/':            { render: renderHome,       desc: `${NAME} — premium React components`,              isStatic: true },
   '/pro':         { render: renderPro,        desc: `Pro components, blocks and templates`,              isStatic: true },
   '/premium-shadcn-components': { render: renderPremium, desc: 'Every Pro component, for shadcn/ui', isStatic: true },
+  /* The AI SDK page and its markdown twin come back together when AI_SDK is on; while it's off, the proxy sends both to the AI SDK 7 guide. */
+  ...(AI_SDK ? { '/ai-sdk': { render: renderAiSdk, desc: `How ${NAME} works with the AI SDK's useChat`, isStatic: true } } : {}),
   '/components':  { render: renderComponents, desc: `All ${ENTRIES.length} components, by category`,    isStatic: true },
   '/blocks':      { render: renderBlocks,     desc: `All ${BLOCKS.length} whole-screen blocks`,         isStatic: true },
   '/templates':   { render: renderTemplates,  desc: `Every template`,                isStatic: true },

@@ -49,10 +49,10 @@ const WRITTEN: Topic[] = [
     // the patterns themselves live in the guide (/guides/ai-agent-ui); this page is the components, so the two don't compete
     searchAs: (n, m) => `AI Agent UI Components for React: ${n} Pieces (${m})`,
     title: 'AI Agent UI Components for React',
-    description: 'React components for AI agent interfaces: prompt inputs, run traces, approvals, diff review and agent screens. Installed with the shadcn CLI as source you own.',
+    description: 'React components for AI agent interfaces: tool calls, agent status, approvals, run traces, diff review and cost. Installed with shadcn as source you own.',
     lede: 'Once an agent does real work, a chat box stops being enough. People need to start it well, watch it run, say yes before it acts, check what it changed and see what it spent. These are the React pieces for each of those moments.',
     answer:
-      'An AI agent interface is the set of screens around an agent: the prompt that starts it, a view of the run as it happens, an approval step before anything risky, a review of what it changed, and limits on what it can spend. Detent has a React piece for each, installed with the shadcn CLI so the source lands in your project and takes your theme. The prompt, model picker and diff review are free under MIT; the run trace, approvals and whole agent screens are in Pro.',
+      'An AI agent interface is the set of screens around an agent: the prompt that starts it, a view of the run as it happens, an approval step before anything risky, a review of what it changed, and limits on what it can spend. Detent has a React piece for each, installed with the shadcn CLI so the source lands in your project and takes your theme. The prompt box, model picker, tool call, agent status, citation and diff review are free under MIT; the run trace, cost ticker, agent wallet and whole agent screens, including the AI SDK agent chat with tool approvals, are in Pro.',
     groups: [
       {
         id: 'start',
@@ -63,21 +63,27 @@ const WRITTEN: Topic[] = [
       {
         id: 'watch',
         title: 'Watch it run',
-        body: 'A run that takes more than a few seconds needs to show where the time is going, step by step, in words a person can follow. When something fails in production, the same view is how someone finds the step that broke and retries it.',
-        pieces: [c('trace'), b('agent-dashboard')],
+        body: 'A run that takes more than a few seconds needs to say what the agent is doing right now, show each tool call as one readable line, and lay out where the time went. When something fails in production, the same view is how someone finds the step that broke and retries it.',
+        pieces: [c('agent-status'), c('tool-call'), c('trace'), c('agent-circuit'), c('agent-queue'), b('agent-dashboard')],
       },
       {
         id: 'approve',
         title: 'Ask before it acts',
         body: 'An agent that refunds, sends, deletes or spends should stop and ask first. The approval belongs where the person is already looking, with enough context to decide in one read, and a budget makes the small calls automatic so only the big ones wait.',
-        pieces: [b('agent-chat'), c('agent-wallet')],
+        pieces: [b('agent-chat')],
         shot: { src: '/media/og/shots/blocks/agent-chat.jpg', alt: 'Agent chat for an order support agent: a prompt box with model picker, and a run panel listing its four tools, with refunds through Stripe and replies on WhatsApp marked "Asks first"', piece: b('agent-chat') },
+      },
+      {
+        id: 'cost',
+        title: 'Keep the spend in sight',
+        body: 'Every reply costs tokens, and an agent that can buy things costs more. Show the cost where it happens, next to the reply, and give the agent a budget so purchases under the limit go through and the rest wait for a person.',
+        pieces: [c('cost-ticker'), c('agent-wallet')],
       },
       {
         id: 'review',
         title: 'Review what it changed',
-        body: 'Whatever an agent writes, code, text or extracted fields, a person should be able to check it piece by piece and take or reject each part. Evals do the same before a prompt ships: the new version against the old, case by case.',
-        pieces: [c('diff'), c('rewrite'), c('extract'), b('code-review'), b('task-to-merge'), b('evals')],
+        body: 'Whatever an agent writes, code, text or extracted fields, a person should be able to check it piece by piece, take or reject each part, and see which source each claim came from. Evals do the same before a prompt ships: the new version against the old, case by case.',
+        pieces: [c('diff'), c('rewrite'), c('extract'), c('citation'), b('code-review'), b('task-to-merge'), b('evals')],
         shot: { src: '/media/og/shots/blocks/code-review.jpg', alt: 'Code review of a pull request an agent opened: changed files, a diff, a reviewer asking for a backoff and the agent replying with a suggested change, checks passed and merge waiting', piece: b('code-review') },
       },
       {
@@ -94,7 +100,10 @@ const WRITTEN: Topic[] = [
       {
         title: 'There is no chat runtime',
         body: 'Detent draws the interface; it doesn’t manage chat state, streaming, history or branching. Keep that in the AI SDK or your own code, or use assistant-ui if you want a runtime that handles it.',
-        links: [{ label: 'AI chat UI libraries compared', href: '/guides/ai-elements-alternatives' }],
+        links: [
+          { label: 'AI chat UI libraries compared', href: '/guides/ai-elements-alternatives' },
+          { label: 'assistant-ui vs Detent', href: '/compare/assistant-ui' },
+        ],
       },
       {
         title: 'It doesn’t cover every chat part',
@@ -102,13 +111,16 @@ const WRITTEN: Topic[] = [
       },
       {
         title: 'The agent screens are Pro',
-        body: 'The run trace, approvals and whole agent screens need a Pro key to install. The prompt box, prompt tray, model picker, diff review, rewrite, voice note and buddy are free under MIT.',
+        body: 'The run trace, cost ticker, agent wallet and whole agent screens, including the agent chat with tool approvals, need a Pro key to install. The prompt box, prompt tray, model picker, tool call, agent status, citation, diff review, rewrite, voice note and buddy are free under MIT.',
         links: [{ label: 'What Pro includes', href: '/pro' }],
       },
     ],
     next: [
       { label: 'AI agent UI patterns', href: '/guides/ai-agent-ui', line: 'The eight patterns an agent’s interface needs, each with a live example and the AI SDK code.' },
+      { label: 'AI agent approval UI', href: '/guides/ai-agent-approval-ui', line: 'When an agent should ask, what the request shows, and spending limits that let small things through.' },
       { label: 'Human-in-the-loop approvals', href: '/guides/human-in-the-loop-approvals', line: 'Make an agent ask before it acts, with the AI SDK, in three small changes.' },
+      { label: 'CopilotKit vs Detent', href: '/compare/copilotkit', line: 'Agent framework or UI library: when you need which, and how they fit together.' },
+      { label: 'AI SDK 7 migration', href: '/guides/ai-sdk-7-migration', line: 'AI SDK 5 support ends at the end of 2026: upgrade the route, useChat and saved chats.' },
       { label: 'React diff viewers compared', href: '/guides/react-diff-viewer', line: 'Seven ways to show a diff in React, and how to review a change an AI wrote.' },
       { label: 'AI agent app template', href: '/templates/detent', line: 'A whole agent workspace to start from: sessions, a thread that shows its work, approvals.' },
       { label: 'AI chat UI components', href: '/ai-chat-ui-components', line: 'The composer, model picker, streaming thread, voice and support chat.' },
@@ -188,10 +200,10 @@ const WRITTEN: Topic[] = [
   {
     path: '/ai-chat-ui-components',
     title: 'AI Chat UI Components for React',
-    description: 'React components for AI chat: prompt input, model picker, streaming agent chat, voice and a support widget. Installed with shadcn as source you own.',
+    description: 'React components for AI chat: prompt input, model picker, tool calls, citations, streaming agent chat and voice. Installed with shadcn as source you own.',
     lede: 'A chat with an AI is more than a list of messages. Someone writes a prompt with files and a mode, picks a model, watches an answer think and use tools, edits what it wrote, talks instead of typing, and sometimes needs a person. These are the React pieces for each of those.',
     answer:
-      'An AI chat interface has a composer, a model choice, a thread that streams the answer with its reasoning and tool calls, and the places the answer goes next: a canvas, an edit in place, a voice call, a support handoff. Detent has a React piece for each, installed with the shadcn CLI so the source lands in your project and takes your theme. The prompt box, prompt tray, model picker, rewrite, voice note and assistant face are free under MIT; the AI SDK agent chat, agent canvas, support chat and voice mode are in Pro.',
+      'An AI chat interface has a composer, a model choice, a thread that streams the answer with its reasoning and tool calls, and the places the answer goes next: a canvas, an edit in place, a voice call, a support handoff. Detent has a React piece for each, installed with the shadcn CLI so the source lands in your project and takes your theme. The prompt box, prompt tray, model picker, tool call, citation, rewrite, voice note and assistant face are free under MIT; the AI SDK agent chat, agent canvas, support chat and voice mode are in Pro.',
     groups: [
       {
         id: 'compose',
@@ -203,7 +215,7 @@ const WRITTEN: Topic[] = [
         id: 'answer',
         title: 'Show the answer and the work behind it',
         body: 'A good thread streams the reply without jumping, shows the reasoning and each tool call as it happens, and cites what it read. When a tool needs a yes, the run stops and asks right where the person was typing.',
-        pieces: [b('agent-chat'), c('buddy')],
+        pieces: [c('tool-call'), c('citation'), b('agent-chat'), c('buddy')],
       },
       {
         id: 'use',
@@ -230,7 +242,10 @@ const WRITTEN: Topic[] = [
       {
         title: 'There is no chat runtime',
         body: 'Detent draws the interface; it doesn’t keep chat state, history, threads or branching for you, and it doesn’t call a model. Keep that in the AI SDK or your own code, or use assistant-ui if you want a runtime that manages it.',
-        links: [{ label: 'AI chat UI libraries compared', href: '/guides/ai-elements-alternatives' }],
+        links: [
+          { label: 'AI chat UI libraries compared', href: '/guides/ai-elements-alternatives' },
+          { label: 'assistant-ui vs Detent', href: '/compare/assistant-ui' },
+        ],
       },
       {
         title: 'It doesn’t cover every basic chat part',
@@ -238,13 +253,14 @@ const WRITTEN: Topic[] = [
       },
       {
         title: 'The whole chat screens are Pro',
-        body: 'The AI SDK agent chat, agent canvas, support chat and voice mode need a Pro key to install. The prompt box, prompt tray, model picker, rewrite, voice note and assistant face are free under MIT.',
+        body: 'The AI SDK agent chat, agent canvas, support chat and voice mode need a Pro key to install. The prompt box, prompt tray, model picker, tool call, citation, rewrite, voice note and assistant face are free under MIT.',
         links: [{ label: 'What Pro includes', href: '/pro' }],
       },
     ],
     next: [
       { label: 'AI chat UI libraries compared', href: '/guides/ai-elements-alternatives', line: 'Eight libraries for AI chat UI in React, what each covers, and which to pick.' },
       { label: 'AI agent UI components', href: '/ai-agent-ui', line: 'The pieces around an agent that does real work: runs, approvals and review.' },
+      { label: 'AI SDK 7 migration for chat apps', href: '/guides/ai-sdk-7-migration', line: 'AI SDK 5 support ends at the end of 2026: what changes in the route and useChat.' },
       { label: 'Human-in-the-loop approvals', href: '/guides/human-in-the-loop-approvals', line: 'Make an agent ask before it acts, with the AI SDK, in three small changes.' },
     ],
   },
@@ -565,7 +581,7 @@ export function topicCount(t: Topic) {
 
 /** When the topic pages were last checked against the catalog. Bump it when a topic changes; the counts themselves
     are computed, so they never drift. A fixed date, since a page can't read the clock while it prerenders. */
-export const TOPICS_CHECKED = '2026-12-08'
+export const TOPICS_CHECKED = '2026-12-15'
 
 /** The month of that check, e.g. "December 2026". */
 export const asOf = () => new Date(`${TOPICS_CHECKED}T00:00:00Z`).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })

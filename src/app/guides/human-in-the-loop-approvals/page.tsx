@@ -153,7 +153,7 @@ export default async function GuideApprovals() {
           <div className="mx-auto max-w-[676px]">
             <Section id="mark" title="Mark the tool">
               <p className={P}>
-                Tools that only read run as usual. The refund is named in <Code>toolApproval</Code> with <Code>'user-approval'</Code>, so when the model calls it, the stream ends with the call waiting instead of running <Code>execute</Code>. The model can still <Em>propose</Em> the refund; only a person can carry it out. The <Code>reason</Code> travels with the request, so the chat can show why it needs a yes.
+                Tools that only read run as usual. The refund is named in <Code>toolApproval</Code> with <Code>{"'user-approval'"}</Code>, so when the model calls it, the stream ends with the call waiting instead of running <Code>execute</Code>. The model can still <Em>propose</Em> the refund; only a person can carry it out. The <Code>reason</Code> travels with the request, so the chat can show why it needs a yes.
               </p>
               <Snippet code={ROUTE} html={route} />
               <p className={P}>
@@ -165,11 +165,15 @@ export default async function GuideApprovals() {
             <Section id="migrate" title="Coming from needsApproval">
               <p className={P}>
                 In AI SDK 6 the flag sat on the tool as <Code>needsApproval</Code>. AI SDK 7 deprecates it: old code still runs, but the decision now lives on the <Code>streamText</Code>, <Code>generateText</Code> or <Code>ToolLoopAgent</Code> call, so the same tool can ask in one place and not in another.
-                <Note n={3} />
+                <Note n={3} /> Upgrading the rest of a chat app from AI SDK 6 or 5? The{' '}
+                <Link href="/guides/ai-sdk-7-migration" className={A}>
+                  AI SDK 7 migration guide
+                </Link>{' '}
+                covers the route, useChat and saved chats.
               </p>
               <Snippet code={MIGRATE} html={migrate} />
               <p className={P}>
-                <Code>true</Code> becomes <Code>'user-approval'</Code>, and a function moves into the map unchanged, returning <Code>'user-approval'</Code> or <Code>undefined</Code>. Nothing changes in the browser: the request still arrives as <Code>approval-requested</Code>.
+                <Code>true</Code> becomes <Code>{"'user-approval'"}</Code>, and a function moves into the map unchanged, returning <Code>{"'user-approval'"}</Code> or <Code>undefined</Code>. Nothing changes in the browser: the request still arrives as <Code>approval-requested</Code>.
               </p>
             </Section>
 
@@ -183,7 +187,7 @@ export default async function GuideApprovals() {
             <Section id="answer" title="Send the answer back">
               <p className={P}>
                 The <Code>sendAutomaticallyWhen</Code> option above resends the conversation once every waiting call has a yes or a no.
-                <Note n={2} /> On a yes, the server runs <Code>execute</Code> and the model reads the result. On a no, the model gets a denied result and should say so plainly.
+                <Note n={2} /> On a yes, the server runs <Code>execute</Code> and the model reads the result, so for anything risky, check on the server who said yes first (see Where it breaks). On a no, the model gets a denied result and should say so plainly.
               </p>
             </Section>
 
@@ -256,6 +260,15 @@ export default async function GuideApprovals() {
                 <Lead>A no still runs the tool.</Lead> Only the server decides. Keep <Code>toolApproval</Code> in the route, never as a check in the browser before sending.
               </p>
               <p className={P}>
+                <Lead>Anyone can send a yes.</Lead> The approval arrives in the chat history the browser sends, and anyone who can call the route can edit it, so a button press isn’t an authorization. For
+                money, deletes or messages to customers, check on the server who is signed in, whether they may approve this action, a stored copy of the pending request, and that the call about to run
+                matches it exactly. The{' '}
+                <Link href="/guides/ai-agent-approval-ui#enforce" className={A}>
+                  approval UI guide
+                </Link>{' '}
+                lists the four checks.
+              </p>
+              <p className={P}>
                 <Lead>The demo runs in production.</Lead> Blocks that ship a scripted demo should start still. Detent’s default to <Code>autoplay={'{false}'}</Code>, so a real page never presses approve on its own.
               </p>
             </Section>
@@ -272,7 +285,7 @@ export default async function GuideApprovals() {
             <Section id="notes" title="Notes">
               <ol className="mt-1 space-y-2 text-[14px] leading-[24px] text-ink-3">
                 <li id="note-1" className="scroll-mt-28">
-                  1. Each <Code>toolApproval</Code> entry takes <Code>'user-approval'</Code>, <Code>'approved'</Code>, <Code>'denied'</Code>, an object with a <Code>reason</Code>, or a function of the tool’s input. Pass one function instead of a map to decide every call in one place. Checked against AI SDK 7.0.153.{' '}
+                  1. Each <Code>toolApproval</Code> entry takes <Code>{"'user-approval'"}</Code>, <Code>{"'approved'"}</Code>, <Code>{"'denied'"}</Code>, an object with a <Code>reason</Code>, or a function of the tool’s input. Pass one function instead of a map to decide every call in one place. Checked against AI SDK 7.0.153.{' '}
                   <a href="#ref-1" className={A} aria-label="Back to the text">
                     ↩
                   </a>

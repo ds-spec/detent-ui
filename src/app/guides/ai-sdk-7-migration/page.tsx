@@ -37,6 +37,7 @@ const articleGraph = () => ({
 })
 
 const SECTIONS = [
+  { id: 'ai-sdk-5-end-of-support', name: 'AI SDK 5 end of support' },
   { id: 'versions', name: 'Which version you’re on' },
   { id: 'before', name: 'Before you start' },
   { id: 'upgrade', name: 'Upgrade and run the codemods' },
@@ -69,6 +70,10 @@ const FAQ = [
   {
     q: 'When does AI SDK 5 support end?',
     a: 'At the end of 2026. Vercel gives each major one year of full support, then six months of critical security fixes. AI SDK 6 support ends on June 1, 2027.',
+  },
+  {
+    q: 'What happens when AI SDK 5 support ends?',
+    a: 'Your app keeps working: nothing is switched off and npm keeps serving AI SDK 5. What stops is the promise of fixes. Vercel backports bug fixes to a major for one year, then only critical security fixes for six more months, and has not said which of the two ends for AI SDK 5 at the end of 2026. Plan as if no fix will reach AI SDK 5 in 2027.',
   },
   {
     q: 'Can I upgrade from AI SDK 5 straight to AI SDK 7?',
@@ -182,6 +187,25 @@ export default async function GuideAiSdk7() {
           </div>
 
           <div className="mx-auto max-w-[676px]">
+            <Section id="ai-sdk-5-end-of-support" title="AI SDK 5 end of support: what changes">
+              <p className={P}>
+                Vercel’s post on AI SDK 7.1 says it in one line: AI SDK 5 support ends at the end of 2026, and AI SDK 6 support ends on June 1, 2027.
+                <Note n={2} /> It gives no calendar day for AI SDK 5, so treat December 31 as the last day.
+              </p>
+              <p className={P}>
+                <Lead>Nothing breaks on January 1.</Lead> The package stays on npm and your app runs as it did. What ends is the promise of fixes. A major gets a year of bug fixes, then six
+                months of critical security fixes only. The post doesn’t say which of those two ends for AI SDK 5, so plan as if neither reaches it in 2027.
+              </p>
+              <p className={P}>
+                <Lead>What that means for a chat app:</Lead> a provider that changes its API, a new model your users ask for, or a streaming bug found next year gets fixed in 6 and 7, not
+                in 5. The longer you wait, the more of those you carry by hand.
+              </p>
+              <p className={P}>
+                <Lead>What to do:</Lead> upgrade to 6 now, which buys you until June 2027, then to 7 while the change is small. Both steps are below, with the codemods that do most of the
+                work.
+              </p>
+            </Section>
+
             <Section id="versions" title="Which version you’re on">
               <p className={P}>
                 Run <Code>npm ls ai</Code>. The major is the first number. Vercel now ships one major a year, in June, and supports the one before it for a year with bug fixes, then six months with

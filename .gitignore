@@ -64,10 +64,3 @@ next-env.d.ts
 /.claude-plugin/
 /public/.well-known/skills/
 /scripts/build-skill.mjs
-
-# Private docs live in the Pro repo (src/pro/docs); these are links to them.
-/CLAUDE.md
-/DECISIONS.md
-/DESIGN_PHILOSOPHY.md
-/MCP.md
-/marketing

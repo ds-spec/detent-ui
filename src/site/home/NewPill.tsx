@@ -7,7 +7,7 @@ import { useSideNew } from '../shell/side'
 import { ArrowRight } from '@/lab/icons'
 
 const NEW = [
-  { href: '/ai-sdk', name: 'Works with AI SDK' },
+  { href: '/guides/ai-sdk-7-migration', name: 'AI SDK 7 guide' },
   { href: '/blocks/agent-chat', name: 'Agent chat' },
   { href: '/blocks/integrations', name: 'Integrations' },
 ]

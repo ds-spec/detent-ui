@@ -23,7 +23,7 @@ import { JsonLd, page, proGraph } from '@/site/seo'
 import { SitePage } from '@/site/sheets'
 
 export const metadata: Metadata = page({
-  title: 'Detent Pro: make your app feel expensive · Detent UI',
+  title: 'Detent Pro: Premium shadcn Components for AI Apps',
   absolute: true,
   description: `${PRO_COMPONENTS.length} React components, ${PRO_BLOCKS.length} whole screens and ${TEMPLATE_COUNT} (${TEMPLATE_NAMES}), installed as source you own. One payment, for life.`,
   path: '/pro',
@@ -31,6 +31,10 @@ export const metadata: Metadata = page({
 
 const FAQ: [string, string][] = [
   ['Who is Detent for?', 'Founders shipping an AI product who want it to look funded before users and investors see it, and agencies building AI products for their clients. One licence covers unlimited projects.'],
+  [
+    'What’s free and what’s in Pro?',
+    `${COUNTS.free} of the ${COUNTS.components} components and ${COUNTS.freeBlocks} of the ${COUNTS.blocks} blocks are free under MIT, including the tool call, citation, agent status, prompt box, model picker and diff review. Pro adds the other ${COUNTS.proComponents} components, ${COUNTS.proBlocks} whole screens such as the AI SDK agent chat with tool approvals, the agent wallet and cost ticker, and ${COUNTS.templates === 1 ? 'the template' : 'every template'}.`,
+  ],
   ['Is it a subscription?', 'No. You pay once and keep it, along with every update and every new piece that ships after you buy.'],
   ['Will it work in my project?', 'If you’re building in React with Tailwind CSS v4, yes: a SaaS, a dashboard, a marketplace or a website. Pro installs with the shadcn CLI into the project you already have, so there’s no new styling system to learn. Next.js is what we test on.'],
   ['Will it match my design?', 'Installed with shadcn, Detent takes on your theme: your primary becomes its accent, it uses your background, borders and muted text, and .dark turns it dark. Your fonts stay yours.'],

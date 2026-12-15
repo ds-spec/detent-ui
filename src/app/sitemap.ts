@@ -29,6 +29,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     at('/guides', 0.6),
     ...GUIDES.filter((g) => g.path !== '/premium-shadcn-components').map((g) => at(g.path, 0.7)),
     at('/premium-shadcn-components', 0.8),
+    at('/compare/assistant-ui', 0.7),
+    at('/compare/copilotkit', 0.7),
     at('/templates', 0.8),
     ...(AI_SDK ? [at('/ai-sdk', 0.8)] : []),
     ...ENTRIES.map((e) => at(`/components/${e.id}`, 0.7)),

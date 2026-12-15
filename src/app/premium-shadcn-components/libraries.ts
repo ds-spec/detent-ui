@@ -1,5 +1,7 @@
 export const CHECKED = '22 Nov 2026'
 export const CHECKED_ISO = '2026-11-22'
+/* A partial re-check of prices only; the rest of the table stays as read on CHECKED. */
+export const RECHECKED = { date: '15 Dec 2026', iso: '2026-12-15', names: 'Aceternity UI Pro, Magic UI Pro, Tailark and shadcn.io' }
 
 export type Library = {
   id: string
@@ -129,6 +131,7 @@ export const LIBRARIES: Library[] = [
     url: 'https://tailark.com',
     bestFor: 'Clean, restrained marketing blocks',
     price: 'From $249',
+    sale: '$124 on the Essentials plan',
     model: 'One-time',
     free: 'Free blocks and snippets',
     components: 'Not stated',
@@ -151,7 +154,7 @@ export const LIBRARIES: Library[] = [
     name: 'shadcn.io',
     url: 'https://www.shadcn.io',
     bestFor: 'A huge block catalog on a subscription',
-    price: '$49 a month or $389 a year',
+    price: '$49 a month, $389 a year or $899 for life',
     model: 'Subscription',
     free: 'Components, hooks and examples with an account',
     components: '175',
