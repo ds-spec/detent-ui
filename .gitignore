@@ -58,8 +58,7 @@ next-env.d.ts
 /.agents/
 /CREATIVITY.md
 /TEMPLATES.md
-# the agent skill and Claude Code plugin, until they launch
-/skills/
+# the Claude Code plugin, until it launches
 /plugin/
 /.claude-plugin/
 /public/.well-known/skills/

@@ -330,6 +330,19 @@ Any other piece installs the same way: `npx shadcn@latest add https://detentui.c
 
 Detent is set up so Cursor, Claude Code, Codex, Copilot and other agents pick the right piece and install it with the right props, instead of guessing.
 
+### Agent skills
+
+Two free skills that teach your coding agent product UI taste, so the screens it builds stop looking AI-made. They work in Claude Code, Cursor, Codex, Copilot and any agent that reads skills.
+
+```bash
+npx skills add ds-spec/detent-ui
+```
+
+- **`detent`** builds and improves dashboards, agent consoles, settings, pricing and landing pages so they read as a product, not a template, and uses Detent's components where they fit.
+- **`ui-review`** runs a read-only design crit: screenshots in light, dark and on a phone, every template tell with file and line, a score out of 16 and the three fixes that matter most.
+
+Both live in [`skills/`](skills), MIT.
+
 ### MCP server
 
 A remote MCP server at `https://detentui.com/mcp`. Your agent can search the catalogue by what you're building, read a piece's doc (when to use it, props, a working example) and get the exact install command. It's free, read-only, and there's nothing to run.
@@ -427,6 +440,7 @@ npm run dev
 | `src/catalog` | What every piece is, and the registry the shadcn CLI installs from |
 | `src/site` | The website around them: gallery, pages and code browser |
 | `src/app` | The Next.js routes |
+| `skills` | The `detent` and `ui-review` agent skills |
 | `assets/readme` | The images in this README, captured from the live pieces |
 
 ## Issues and contributing

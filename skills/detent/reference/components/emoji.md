@@ -1,0 +1,97 @@
+# Emoji picker — Detent
+
+> Emoji and symbols laid out as one round field instead of a grid. Fling it and it keeps gliding, the ones in the middle swell under your finger, and a tap sends the emoji flying into the message where your caret is.
+
+Canonical: https://detentui.com/components/emoji
+Last updated: 2026-12-18
+
+## About
+
+Emoji and symbols laid out as one round field instead of a grid. Fling it and it keeps gliding, the ones in the middle swell under your finger, and a tap sends the emoji flying into the message where your caret is.
+
+## When to use
+
+- Use it for: Picking emoji or symbols into a message where the caret is.
+- Don't use it for: Reactions with a fixed handful of emoji.
+
+## Placement
+
+A self-contained card: the round field of emoji with its own message line under it (`draft`, `onSend`). Give it about 560 wide, centred, in a chat or reactions moment.
+
+## For agents
+
+Prompt to give a coding agent: "Add Detent's Emoji picker to this project. Fetch https://detentui.com/components/emoji.md and follow its "For agents" steps. It's a Detent Pro piece: if the @detent-pro registry isn't set up here yet, do https://detentui.com/pro-setup.md first."
+
+1. Check package.json: Detent needs React 19 and Tailwind CSS v4. If either is missing or older, stop and tell the user.
+2. If the project root has no components.json, run `npx shadcn@latest init --defaults --yes` there.
+3. This is a Pro piece. If components.json has no "@detent-pro" registry, or .env.local has no DETENT_PRO_KEY, follow https://detentui.com/pro-setup.md first. If the user has no Pro key, don't install it: tell them it needs Detent Pro and what it would add (this page's About), and only offer a free piece from https://detentui.com/agents.md if one genuinely does the same job.
+4. Install it from the project root: `npx shadcn@latest add @detent-pro/emoji`
+5. Make sure the root layout (in Next.js, app/layout.tsx) wraps its children once in `<MotionConfig reducedMotion="user">` from motion/react. Add it only if it is not there.
+6. Import `EmojiPicker` from `@/components/detent/components/emoji/EmojiPicker` and render it where the user asked, sized and placed as the Placement section says. Start from the Example below, keep its layout, and swap in the project's real data.
+7. If the project has no real data for it yet, put clearly marked placeholders in one content file. Never invent customer quotes, names or numbers and present them as real.
+8. Detent pieces are client components. If you pass them functions (format, onChange, render props), do it from a client component; a server page can only pass plain data, so load the data on the server and hand it to a small client wrapper.
+9. Use the Detent theme tokens (like bg-surface, text-ink, text-ink-3) for anything you draw around it, and className where the piece takes one. Don't rewrite its motion or internals.
+10. Run the project's typecheck (for example `npx tsc --noEmit`; on a fresh Next.js project run `npx next typegen` first, or it can't find types like LayoutProps). If you can run the app, open the page at a desktop and a phone width and check it renders with no console errors.
+11. If AGENTS.md or CLAUDE.md has no Detent section yet, add the block from https://detentui.com/agents.md so later tasks pick the right pieces.
+12. Tell the user what you added, where, and anything they still need to fill in.
+
+## Details
+
+- Search by name and the field re-packs around the matches; clear it and everything slides back.
+- The tabs jump between Smileys, Nature, Objects, Symbols, Arrows and Math.
+- Arrow keys move through the field, Enter adds the one in the middle, and typing goes straight to search.
+- `draft` sets the opening message, `onPick` hands you each emoji and `onSend` the finished text.
+- Follows light and dark. With reduced motion picks land without flying.
+
+## Install
+
+Part of Detent Pro. The `@detent-pro` registry must be in components.json and `DETENT_PRO_KEY` set in .env.local first: https://detentui.com/pro-setup.md
+
+```bash
+npx shadcn add @detent-pro/emoji
+```
+
+Needs React 19 and Tailwind CSS v4. The source lands in components/detent; import it from `@/components/detent/components/emoji/EmojiPicker`.
+
+## Looks like
+
+![Emoji picker](https://detentui.com/components/emoji/opengraph-image)
+
+This is the example below, rendered. The live, interactive version is at https://detentui.com/components/emoji.
+
+## Example
+
+A working example that typechecks against the installed piece. Keep its layout as a starting point and swap the sample data for the project's real data. Outer wrappers like `size-full` or a dark background come from the demo stage: give the parent a real size, or drop them.
+
+```tsx
+'use client'
+
+import { EmojiPicker } from '@/components/detent/components/emoji/EmojiPicker'
+
+export function EmojiPickerExample() {
+  return (
+    <div className="flex w-[560px] max-w-full justify-center">
+      <EmojiPicker />
+    </div>
+  )
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `draft` | `string` | `'Ship it '` | The text the message opens with. |
+| `onPick` | `(char: string) => void` |  | Called with each emoji or symbol a person adds. |
+| `onSend` | `(text: string) => void` |  | Called with the message text when Send is pressed; the field then clears. |
+
+## Motion and accessibility
+
+- Wrap your root layout once in `<MotionConfig reducedMotion="user">` from motion/react; every Detent piece then respects reduced motion.
+- Style it through the Detent theme tokens and `className`, not by editing internals first.
+
+Every Detent piece, with when to use each: https://detentui.com/llms.txt · Agent rules to paste into AGENTS.md: https://detentui.com/agents.md
+
+## Related
+- [All components](https://detentui.com/components)
+- [Pro](https://detentui.com/pro)
