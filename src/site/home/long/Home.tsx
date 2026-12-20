@@ -31,7 +31,7 @@ import { PriceNow, priceWith, usePromo } from '@/site/Promo'
 import { Subscribe } from '@/site/Subscribe'
 import { track } from '@/site/track'
 import { Compare } from './Compare'
-import { PricingCards } from '@/site/pro/Cards'
+import { Pricing } from '@/site/pro/Pricing'
 import { PhoneScene } from '@/site/home/PhoneScene'
 import { H2, Leaf, PILL_DARK, PILL_PRO, PILL_SOFT, ProBadge, SECTION, Tabs, WRAP } from './parts'
 
@@ -609,7 +609,7 @@ function Close() {
         Your AI can copy the look. Detent ships the states: streaming, tool calls, failures, approvals and empty data, already worked out.
       </p>
       <div className="mt-10 w-full">
-        <PricingCards cta="home-cards" />
+        <Pricing cta="home-cards" />
       </div>
     </section>
   )

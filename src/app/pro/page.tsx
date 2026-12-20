@@ -6,7 +6,8 @@ import { CONTACT } from '@/catalog/trust'
 import { COUNTS, allTemplates } from '@/catalog/counts'
 import { BigBuy, BuyBar, BuyNote, BuyProvider } from '@/site/pro/Buy'
 import { Builds } from '@/site/pro/Builds'
-import { MakerLine, PricingCards, StudioLine } from '@/site/pro/Cards'
+import { MakerLine, StudioLine } from '@/site/pro/Cards'
+import { Pricing } from '@/site/pro/Pricing'
 import { Calculator } from '@/site/pro/Anchor'
 import { BuyTerms } from '@/site/Promo'
 import { Unlock } from '@/site/pro/UnlockGrid'
@@ -43,7 +44,7 @@ const FAQ: [string, string][] = [
   ['Can I rebuild a screen in my own design system?', 'Yes, that’s what Pro is for. Study any screen, rebuild it with your own components and tokens, and use it in as many of your or your clients’ projects as you like. Just don’t resell the source or publish it as a kit. The licence page has the details under “Using Pro as a reference.”'],
   ['How do I install Pro?', 'With the shadcn CLI, from Detent’s private registry. Sign in with your email, generate a key, add it and the registry to the project once, as in Set up once below, then install like anything else: npx shadcn add @detent-pro/glyph. The source lands in your project.'],
   ['Can my coding agent do it for me?', 'Yes, that’s how Detent is made to be used. Copy the prompt under Set up once into Claude Code, Cursor or Codex and it connects Pro. Then say what you’re building. Every piece has a page written for agents, with where it goes, a working example and its props, so your agent places it well instead of guessing.'],
-  ['Can my team share one licence?', 'A licence is for one person, so each person building with it needs their own. Your keys work in CI and shared repos.'],
+  ['Can my team share one licence?', 'A Pro licence is for one person. For a team, Team covers 3, 5 or 10 people for one payment, cheaper a person than separate licences. Keys work in CI and shared repos.'],
   ['What if I get stuck?', `Write to ${CONTACT}. You’ll hear back from the person who built it.`],
   ['Why no refunds?', `Pro is source code. Once it’s in your project it can’t be handed back. That’s why everything is live on this site first: every Pro screen and ${allTemplates()} run here, ${COUNTS.free} components are free to install. If something doesn’t work in your project, email me and I’ll fix it.`],
   ['How do I check it fits my project before buying?', 'Install a free component into your app (one command), then open the live template and try any Pro screen here. If the free one works in your setup, Pro will too. They’re built the same way.'],
@@ -89,7 +90,7 @@ export default function ProPage() {
           </h2>
           <Calculator className="mt-10 sm:mt-14" />
           <div className="mt-20 sm:mt-28">
-            <PricingCards cta="pro-cards" />
+            <Pricing cta="pro-cards" />
           </div>
           <MakerLine />
           <StudioLine />

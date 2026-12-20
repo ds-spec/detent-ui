@@ -9,7 +9,7 @@ import { Charts, Doors, Own, Tile } from '@/site/home/long/Home'
 import { H2, Leaf, PILL_DARK, PILL_SOFT, SECTION, WRAP } from '@/site/home/long/parts'
 import { TemplatePiece } from '@/site/library/Library'
 import { PriceNow } from '@/site/Promo'
-import { PricingCards } from '@/site/pro/Cards'
+import { Pricing } from '@/site/pro/Pricing'
 
 const PRICE = PLANS[0].price
 
@@ -116,7 +116,7 @@ export function Agencies() {
               <span className="block text-quiet">Every client project.</span>
             </h2>
             <div className="mt-10 w-full">
-              <PricingCards cta="agencies-cards" />
+              <Pricing cta="agencies-cards" />
             </div>
             <Link href="/templates" className="ring-focus mt-5 rounded-[4px] text-[13px] text-ink-2 underline decoration-[var(--line-strong)] underline-offset-[3px] transition-colors hover:text-ink">
               Try every Pro screen live first

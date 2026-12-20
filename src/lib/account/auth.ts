@@ -9,6 +9,7 @@ import { lastLoginMethod, magicLink } from 'better-auth/plugins'
 import { SITE } from '@/catalog/site'
 import { db } from './db'
 import { deliver } from './mail'
+import { teamOf } from './team'
 import { welcomeMail } from './welcome'
 import { safeNext } from './next'
 
@@ -79,7 +80,8 @@ const create = (client: Client) =>
           const next = safeNext(verify.searchParams.get('callbackURL'))
           const link = `${verify.origin}/account/confirm#${new URLSearchParams({ token, email, next })}`
           if (!ctx?.request && headers?.get('x-detent-purchase')) {
-            await deliver({ to: email, ...welcomeMail({ link, minutes: LINK_MINUTES }) })
+            const seats = (await teamOf(email).catch(() => null))?.seats
+            await deliver({ to: email, ...welcomeMail({ link, minutes: LINK_MINUTES, seats }) })
             return
           }
           await deliver({ to: email, subject: 'Sign in to Detent', text: `Sign in to Detent:\n\n${link}\n\nThe link lasts ${LINK_MINUTES} minutes and works once. If you didn’t ask for it, you can ignore this email.` })

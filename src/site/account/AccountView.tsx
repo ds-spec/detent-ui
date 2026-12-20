@@ -13,6 +13,7 @@ import { ProBadge } from './ProBadge'
 import { Project } from './Project'
 import type { Onboarding } from './welcome-options'
 import { SettingsCard, SettingsNav, SMALL_QUIET } from './Settings'
+import { SeatNote, TeamCard, type TeamView } from './Team'
 import { Avatar, SignOutButton } from '@/site/UserMenu'
 
 const day = (at: number) => new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(at)
@@ -47,7 +48,7 @@ const USE: Step[] = [
 
 export type AccountKey = { id: string; name: string; hint: string; createdAt: number; usedAt: number | null }
 
-export function AccountView({ account, purchase, keys, usage = null, feedback = null, pieces = [], fromCheckout, max = 5, project = null, demo = false }: { project?: Onboarding | null; demo?: boolean; account: { email: string; name: string; image: string | null }; purchase: { plan: Plan; since: number } | null; keys: AccountKey[]; usage?: Usage | null; feedback?: Pulse | null; pieces?: Piece[]; fromCheckout: boolean; max?: number }) {
+export function AccountView({ account, purchase, keys, usage = null, feedback = null, pieces = [], fromCheckout, max = 5, project = null, demo = false, team = null, seatOwner = null }: { team?: TeamView | null; seatOwner?: string | null; project?: Onboarding | null; demo?: boolean; account: { email: string; name: string; image: string | null }; purchase: { plan: Plan; since: number } | null; keys: AccountKey[]; usage?: Usage | null; feedback?: Pulse | null; pieces?: Piece[]; fromCheckout: boolean; max?: number }) {
   const MAX_KEYS = max
   const name = account.name || account.email.split('@')[0]
   const ask = !!purchase && (!!feedback || (usage?.components ?? 0) >= 2)
@@ -71,6 +72,7 @@ export function AccountView({ account, purchase, keys, usage = null, feedback = 
         <SettingsNav
           items={[
             ['plan', 'Plan'],
+            ...(team ? ([['team', 'Team']] as [string, string][]) : []),
             ...(ask ? ([['feedback', 'Feedback']] as [string, string][]) : []),
             ['keys', 'API keys'],
             ['install', 'Install'],
@@ -79,6 +81,9 @@ export function AccountView({ account, purchase, keys, usage = null, feedback = 
         />
         <div className="grid min-w-0 gap-6">
           <Membership purchase={purchase} usage={usage} arriving={fromCheckout && !purchase} thanks={fromCheckout} />
+
+          {team && <TeamCard owner={account} team={team} />}
+          {!team && seatOwner && <SeatNote owner={seatOwner} />}
 
           {ask && <FeedbackCard given={feedback} pieces={pieces} />}
 

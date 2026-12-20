@@ -8,6 +8,7 @@ import { listKeys, MAX_KEYS, purchaseFor, usageFor } from '@/lib/account/keys'
 import { piecesFor, pulseFor } from '@/lib/account/pulse'
 import { safeNext } from '@/lib/account/next'
 import { currentAccount } from '@/lib/account/session'
+import { seatOf, teamOf } from '@/lib/account/team'
 import { buying } from '@/site/account/buying'
 import { AuthHead, SignIn } from '@/site/account/Forms'
 import { Centered } from '@/site/account/Frame'
@@ -58,7 +59,7 @@ async function Account({ query }: { query: Promise<Back> }) {
   }
   if (next !== '/account') redirect(next)
 
-  const [purchase, keys] = await Promise.all([purchaseFor(account.email), listKeys(account.email)])
+  const [purchase, keys, team, seat] = await Promise.all([purchaseFor(account.email), listKeys(account.email), teamOf(account.email), seatOf(account.email)])
   const [usage, feedback, pieces] = purchase ? await Promise.all([usageFor(account.email, purchase.since).catch(() => null), pulseFor(account.email).catch(() => null), piecesFor(account.email).catch(() => [])]) : [null, null, []]
   const project = purchase ? await onboardingFor(account.email).catch(() => null) : null
   const installed = await finishIfInstalled(account.email, project).catch(() => false)
@@ -69,7 +70,7 @@ async function Account({ query }: { query: Promise<Back> }) {
   return (
     <>
       {claim && back.payment_id && <Claim payment={back.payment_id} claim={claim} />}
-      <AccountView account={account} purchase={purchase} keys={keys} usage={usage} feedback={feedback} pieces={pieces} fromCheckout={fromCheckout} max={MAX_KEYS} project={project} />
+      <AccountView account={account} purchase={purchase} keys={keys} usage={usage} feedback={feedback} pieces={pieces} fromCheckout={fromCheckout} max={MAX_KEYS} project={project} team={team} seatOwner={seat?.owner ?? null} />
     </>
   )
 }

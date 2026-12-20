@@ -12,6 +12,20 @@ export function planOfProduct(id: string | null | undefined): Plan | null {
   return ids(process.env.DETENT_PLAN_PRO).has(id) || id === INDIA_PRODUCT ? 'pro' : null
 }
 
+/* Team products are the ones in the Team checkout links (NEXT_PUBLIC_CHECKOUT_TEAM_<seats>), so the webhook
+   knows how many seats a payment bought without a second list of ids. Their ids also sit in DETENT_PLAN_PRO. */
+const TEAM_LINKS: [number, string | undefined][] = [
+  [3, process.env.NEXT_PUBLIC_CHECKOUT_TEAM_3],
+  [5, process.env.NEXT_PUBLIC_CHECKOUT_TEAM_5],
+  [10, process.env.NEXT_PUBLIC_CHECKOUT_TEAM_10],
+]
+
+export function seatsOfProduct(id: string | null | undefined): number | null {
+  if (!id) return null
+  const found = TEAM_LINKS.find(([, link]) => link?.match(/\/buy\/(pdt_[A-Za-z0-9]+)/)?.[1] === id)
+  return found ? found[0] : null
+}
+
 export async function checkLicence(key: string): Promise<Check> {
   const dev = process.env.DETENT_DEV_KEY
   if (dev && key === dev) return { ok: true, plan: 'all', email: null }

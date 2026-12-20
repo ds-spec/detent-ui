@@ -1,10 +1,11 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
-import { planOfProduct } from '@/catalog/licence'
+import { planOfProduct, seatsOfProduct } from '@/catalog/licence'
 import { INDIA_PRODUCT } from '@/catalog/pro'
 import { getAuth } from '@/lib/account/auth'
 import { emailOfAccount, recordPurchase } from '@/lib/account/keys'
 import { deliver } from '@/lib/account/mail'
 import { normalEmail } from '@/lib/account/session'
+import { recordTeam } from '@/lib/account/team'
 import { welcomeMail } from '@/lib/account/welcome'
 import { capture } from '@/lib/posthog-server'
 
@@ -49,9 +50,9 @@ function sourceOfPayment(metadata: Record<string, unknown> | null | undefined) {
   return out
 }
 
-async function welcome(email: string, signedIn: boolean) {
+async function welcome(email: string, signedIn: boolean, seats?: number) {
   try {
-    if (signedIn) return await deliver({ to: email, ...welcomeMail({ signedIn: true }) })
+    if (signedIn) return await deliver({ to: email, ...welcomeMail({ signedIn: true, seats }) })
     const auth = await getAuth()
     await auth.api.signInMagicLink({ body: { email, callbackURL: '/account' }, headers: new Headers({ 'cf-connecting-ip': 'purchase', 'x-detent-purchase': '1' }) })
   } catch (error) {
@@ -78,9 +79,13 @@ export async function POST(req: Request) {
     const plan = data?.product_cart?.map((p) => planOfProduct(p.product_id)).find(Boolean)
     if (!plan) return Response.json({ error: 'Not a Detent product.' }, { status: 422 })
     await recordPurchase({ id, email, plan, refunded: false })
+    /* Team: how many seats this payment bought. Insert-or-ignore, so a webhook retry is harmless */
+    const seats = data?.product_cart?.map((p) => seatsOfProduct(p.product_id)).find(Boolean)
+    if (seats) await recordTeam(id, seats)
     const cents = data?.settlement_amount ?? data?.total_amount
     await capture(person, 'purchase', {
       plan,
+      seats: seats ?? undefined,
       payment_id: id,
       revenue: typeof cents === 'number' ? cents / 100 : undefined,
       currency: data?.settlement_currency ?? data?.currency,
@@ -90,7 +95,7 @@ export async function POST(req: Request) {
       $set: { customer: true, plan },
       $set_once: { first_source: from.source, first_campaign: from.campaign, first_referrer: from.referrer, bought_from: from.last_source ?? from.source },
     })
-    await welcome(email, !!account)
+    await welcome(email, !!account, seats ?? undefined)
   } else if (type === 'dispute.lost' || (type === 'refund.succeeded' && !data?.is_partial)) {
     if (!id) return Response.json({ error: 'No payment.' }, { status: 422 })
     await recordPurchase({ id, email, plan: 'pro', refunded: true })

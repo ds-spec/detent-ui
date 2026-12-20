@@ -152,4 +152,17 @@ export const PLANS: Plan[] = [
 
 export const ON_SALE = PLANS.filter((p) => !p.retired)
 
+/* Team: Pro for a whole team, priced by size, cheaper a person as the team grows (owner, Dec 19). Each size is
+   its own one-time product in Dodo, with its id also in DETENT_PLAN_PRO so the buyer gets Pro. Until a size's
+   checkout link is set, its button writes to us instead. */
+export type Team = { seats: number; price: number; link: string | null }
+
+const teamLink = (link: string | undefined) => (link && /^https?:\/\//.test(link) ? comeBack(link) : null)
+
+export const TEAMS: Team[] = [
+  { seats: 3, price: 349, link: teamLink(process.env.NEXT_PUBLIC_CHECKOUT_TEAM_3) },
+  { seats: 5, price: 549, link: teamLink(process.env.NEXT_PUBLIC_CHECKOUT_TEAM_5) },
+  { seats: 10, price: 899, link: teamLink(process.env.NEXT_PUBLIC_CHECKOUT_TEAM_10) },
+]
+
 export const TERMS = 'One payment · Every update for life · Unlimited projects'

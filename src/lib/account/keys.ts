@@ -4,6 +4,7 @@ import type { Plan } from '@/catalog/licence'
 import { REFUND_DAYS } from '@/catalog/trust'
 import { db } from './db'
 import { hash } from './session'
+import { seatOf } from './team'
 
 export const MAX_KEYS = 5
 
@@ -17,14 +18,17 @@ export async function planFor(email: string): Promise<Plan | null> {
     sql: 'select plan from purchase where refunded = 0 and email = ?',
     args: [email],
   })
-  return best(rows.map((row) => row.plan))
+  /* A seat on someone's Team gives Pro too */
+  return best(rows.map((row) => row.plan)) ?? ((await seatOf(email)) ? 'pro' : null)
 }
 
 export async function purchaseFor(email: string): Promise<{ plan: Plan; since: number } | null> {
   const { rows } = await (await db()).execute({ sql: 'select plan, min(created_at) as since from purchase where refunded = 0 and email = ? group by plan', args: [email] })
   const plan = best(rows.map((row) => row.plan))
   const row = rows.find((r) => r.plan === plan)
-  return plan && row ? { plan, since: Number(row.since) } : null
+  if (plan && row) return { plan, since: Number(row.since) }
+  const seat = await seatOf(email)
+  return seat ? { plan: 'pro', since: seat.since } : null
 }
 
 export async function emailOfAccount(id: string) {

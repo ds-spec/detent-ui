@@ -62,6 +62,9 @@ export default function Licence() {
               <P>
                 <Strong>Pro</Strong> is for one person, who can make keys for CI and shared repositories.
               </P>
+              <P>
+                <Strong>Team</Strong> covers 3, 5 or 10 people, each with everything in Pro. The buyer holds one seat and gives the others out by email from their account; each person makes their own keys. Seats can move to someone else at any time, and a person removed from the team stops being covered from then on. Work they shipped while covered can stay as it is.
+              </P>
             </>
           ),
         },
@@ -96,7 +99,7 @@ export default function Licence() {
                 'Sell, give away or publish the Pro source on its own, or as part of a component library, UI kit, template, theme or starter, whether it’s changed or not.',
                 'Make something whose main purpose is to let others build with Pro, like a page builder or a design tool that hands out the components.',
                 'Put Pro files in a public repository. In an open-source project, keep them out of the public code.',
-                'Share your key with people it doesn’t cover.',
+                'Share your key with people it doesn’t cover. On Team, that means anyone without a seat.',
                 'Use Pro to train or fine-tune a model that generates components.',
               ]}
             />

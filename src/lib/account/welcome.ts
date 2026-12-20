@@ -1,13 +1,15 @@
 import { SITE } from '@/catalog/site'
 
-type Welcome = { link?: string; minutes?: number; signedIn?: boolean }
+type Welcome = { link?: string; minutes?: number; signedIn?: boolean; seats?: number }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-export function welcomeMail({ link, minutes = 15, signedIn = false }: Welcome = {}) {
+export function welcomeMail({ link, minutes = 15, signedIn = false, seats = 0 }: Welcome = {}) {
   const account = `${SITE}/account`
   const key = link ?? account
-  const subject = 'Welcome to Detent Pro'
+  const subject = seats ? 'Welcome to Detent Pro for your team' : 'Welcome to Detent Pro'
+  /* Team buyers: one line on handing out the other seats, under the setup */
+  const team = seats ? `You bought Team for ${seats} people. You hold one seat; add the other ${seats - 1} by email on your account page, and each person signs in and makes their own key. Remove someone and their keys stop working.` : ''
   const keyNote = link
     ? `That link works once and lasts ${minutes} minutes. If it runs out, sign in at detentui.com/account with this email and Pro will be there.`
     : signedIn
@@ -28,6 +30,7 @@ export function welcomeMail({ link, minutes = 15, signedIn = false }: Welcome = 
     '',
     `Every step is written out on your account page: ${account}`,
     '',
+    ...(team ? [team, '', `Add your team: ${account}#team`, ''] : []),
     `If you’re not sure where to start, try Ask chart (${SITE}/components/askchart), or open the Detent app template (${SITE}/templates/detent) and pull it apart.`,
     '',
     'And one favour: reply and tell me what you’re building. I read every reply, and they decide what I make next.',
@@ -55,6 +58,7 @@ export function welcomeMail({ link, minutes = 15, signedIn = false }: Welcome = 
 <p style="${p}">Setup takes about a minute. Add the <span style="${mono}">@detent-pro</span> registry to <span style="${mono}">components.json</span>, put your key in <span style="${mono}">.env.local</span> as <span style="${mono}">DETENT_PRO_KEY</span>, then install anything:</p>
 <p style="margin:0 0 18px;padding:12px 14px;border-radius:9px;background:#f5f5f7;${mono};line-height:20px;color:#1d1d1f">npx shadcn add @detent-pro/askchart</p>
 <p style="${p}">Every step is written out on <a href="${account}" style="${a}">your account page</a>. If you’re not sure where to start, try <a href="${SITE}/components/askchart" style="${a}">Ask chart</a>, or open the <a href="${SITE}/templates/detent" style="${a}">Detent app template</a> and pull it apart.</p>
+${team ? `<p style="margin:0 0 18px;padding:14px 16px;border-radius:9px;background:#f5f5f7;font-size:14px;line-height:22px;color:#1d1d1f"><strong style="font-weight:600">Your team.</strong> ${esc(team.replace(/^You bought Team for \d+ people\. /, ''))} <a href="${account}#team" style="${a}">Add your team</a></p>` : ''}
 <p style="${p}">And one favour: reply and tell me what you’re building. I read every reply, and they decide what I make next.</p>
 <p style="margin:28px 0 2px;font-size:15px;line-height:22px;color:#1d1d1f">Deep</p>
 <p style="margin:0;font-size:13px;line-height:20px;color:#86868b">Detent · <a href="https://x.com/next_gendev" style="color:#86868b;text-decoration:none">@next_gendev</a></p>

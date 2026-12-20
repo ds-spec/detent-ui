@@ -29,6 +29,9 @@ const SCHEMA = [
   `create table if not exists gift (code text primary key, email text not null unique, piece text not null, installs integer not null default 0, created_at integer not null)`,
   `create table if not exists onboarding (email text primary key, building text, source text, started_at integer not null, done_at integer, skipped integer not null default 0)`,
   `create table if not exists laptop_send (email text not null, page text, item text, opt_in integer not null default 0, first_source text, last_source text, created_at integer not null)`,
+  `create table if not exists team (order_id text primary key, seats integer not null, created_at integer not null)`,
+  `create table if not exists seat (owner text not null, email text not null, added_at integer not null, primary key (owner, email))`,
+  `create index if not exists seat_email on seat (email)`,
   `create table if not exists onboarding_note (email text not null, step text not null, text text not null, primary key (email, step))`,
 ]
 

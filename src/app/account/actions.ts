@@ -6,6 +6,9 @@ import { redirect } from 'next/navigation'
 import { isAPIError } from 'better-auth/api'
 import { getAuth, socialProviders, type Provider } from '@/lib/account/auth'
 import { createKey, MAX_KEYS, purchaseFor, removeKey, saveFeedback } from '@/lib/account/keys'
+import { deliver } from '@/lib/account/mail'
+import { seatMail } from '@/lib/account/team-mail'
+import { addMember, removeMember } from '@/lib/account/team'
 import { safeNext } from '@/lib/account/next'
 import { endOnboarding, finishIfInstalled, firstInstallSince, onboardingFor, saveBuilding, saveNote, saveSource, startOnboarding } from '@/lib/account/onboarding'
 import { capture } from '@/lib/posthog-server'
@@ -15,6 +18,31 @@ import { cleanNote, isBuilding, isSource } from '@/site/account/welcome-options'
 export type LinkState = { sent?: string; error?: string; email?: string }
 export type KeyState = { secret?: string; error?: string }
 export type FeedbackState = { saved?: boolean; error?: string }
+export type SeatState = { added?: string; error?: string; email?: string }
+
+export async function addSeat(_: SeatState, form: FormData): Promise<SeatState> {
+  const owner = await currentEmail()
+  if (!owner) redirect('/account')
+  const email = normalEmail(form.get('email'))
+  if (!email) return { error: 'That doesn’t look like an email address.', email: String(form.get('email') ?? '') }
+  const done = await addMember(owner, email)
+  if (!done.ok) return { error: done.error, email }
+  try {
+    await deliver({ to: email, ...seatMail({ owner }) })
+  } catch (error) {
+    console.error('[team] seat mail', error)
+  }
+  revalidatePath('/account')
+  return { added: email }
+}
+
+export async function removeSeat(form: FormData) {
+  const owner = await currentEmail()
+  if (!owner) redirect('/account')
+  const email = normalEmail(form.get('email'))
+  if (email) await removeMember(owner, email)
+  revalidatePath('/account')
+}
 
 export async function sendFeedback(_: FeedbackState, form: FormData): Promise<FeedbackState> {
   const email = await currentEmail()
