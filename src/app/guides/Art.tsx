@@ -1,4 +1,5 @@
 import { LIBRARIES } from '@/app/premium-shadcn-components/libraries'
+import REGISTRY from '@/catalog/registry-stats.json'
 
 /* Drawn product moments for the guide cards, after Vercel's bento: the visual sits top right, the words bottom left.
    Each one shows what the guide is about, with the same data the guide and the live demo use. */
@@ -145,24 +146,92 @@ export const ALTS: { name: string; kind: string; price: string; ours?: boolean }
   { name: 'prompt-kit', kind: 'Chat kit', price: 'Free' },
   { name: 'CopilotKit', kind: 'Agent framework', price: 'Free' },
   { name: 'ElevenLabs UI', kind: 'Voice kit', price: 'Free' },
-  { name: 'HextaUI', kind: 'AI blocks', price: 'Free + $79' },
+  { name: 'HextaUI', kind: 'AI blocks', price: 'Free + $49' },
   { name: 'chatcn', kind: 'Large kit', price: 'Free + $99' },
   { name: 'Detent UI', kind: 'Finished pieces', price: 'Free + $149', ours: true },
 ]
 
-export function AltPanel({ className = 'rounded-[8px]' }: { className?: string }) {
+/* The same panel for the CopilotKit alternatives guide (checked Dec 19, 2026). */
+export const COPILOT_ALTS: typeof ALTS = [
+  { name: 'assistant-ui', kind: 'Runtime + UI', price: 'Free' },
+  { name: 'shadcn/ui AI Elements', kind: 'Patterns', price: 'Free' },
+  { name: 'LangGraph useStream', kind: 'React hooks', price: 'Free' },
+  { name: 'OpenAI ChatKit', kind: 'Chat embed', price: 'Free' },
+  { name: 'Thesys', kind: 'Generative UI API', price: 'Free + $49' },
+  { name: 'Detent UI', kind: 'Finished pieces', price: 'Free + $149', ours: true },
+]
+
+/* The same panel for the agent UI kits guide (checked Dec 19, 2026): the lowest one-time price for each. */
+export const KIT_ALTS: typeof ALTS = [
+  { name: 'Candor UI', kind: 'Agent pieces', price: 'Free + $149' },
+  { name: 'HextaUI', kind: 'AI blocks', price: 'Free + $49' },
+  { name: 'Charcoal UI', kind: 'Large kit', price: 'Free + $69' },
+  { name: 'HeroUI Pro', kind: 'Design system', price: '$299' },
+  { name: 'Shadcnblocks Admin', kind: 'Admin kit', price: '$299' },
+  { name: 'Shadcnspace', kind: 'Ops template', price: '$49' },
+  { name: 'Detent UI', kind: 'Finished pieces', price: 'Free + $149', ours: true },
+]
+
+export function AltPanel({ className = 'rounded-[8px]', rows = ALTS, label = 'After AI Elements' }: { className?: string; rows?: typeof ALTS; label?: string }) {
   return (
     <div className={`overflow-hidden bg-surface shadow-[0_0_0_1px_var(--line)] ${className}`}>
-      <p className="px-4 py-2.5 text-[12px] text-ink-3 shadow-[0_1px_0_var(--line)]">After AI Elements</p>
+      <p className="px-4 py-2.5 text-[12px] text-ink-3 shadow-[0_1px_0_var(--line)]">{label}</p>
       <ul>
-        {ALTS.map((a) => (
+        {rows.map((a) => (
           <li key={a.name} className={`grid grid-cols-[1fr_auto_76px] items-center gap-4 px-4 py-2.5 text-[13px] shadow-[0_1px_0_var(--line)] last:shadow-none ${a.ours ? 'bg-[color-mix(in_oklab,var(--accent)_7%,var(--surface))]' : ''}`}>
             <span className={a.ours ? 'text-ink' : 'text-ink-2'}>{a.name}</span>
+            <span className="sr-only">: </span>
             <span className="text-[12px] text-ink-3">{a.kind}</span>
+            <span className="sr-only">, </span>
             <span className="tnum justify-self-end text-[12.5px] text-ink">{a.price}</span>
           </li>
         ))}
       </ul>
+    </div>
+  )
+}
+
+export function CopilotArt() {
+  return (
+    <div aria-hidden className="pointer-events-none relative -mr-6 mb-8 [mask-image:linear-gradient(90deg,transparent,#000_30%)] sm:absolute sm:right-0 sm:top-7 sm:mb-0 sm:mr-0 sm:w-[56%] sm:max-w-[440px]">
+      <AltPanel className="rounded-l-[8px]" rows={COPILOT_ALTS} label="Instead of CopilotKit" />
+    </div>
+  )
+}
+
+/* The registry statistics guide's panel: what registries say they are for, as counts with a bar to scale. */
+export function StatsPanel({ className = 'rounded-[8px]' }: { className?: string }) {
+  const max = Math.max(...REGISTRY.topics.map((t) => t.count))
+  return (
+    <div className={`overflow-hidden bg-surface shadow-[0_0_0_1px_var(--line)] ${className}`}>
+      <p className="px-4 py-2.5 text-[12px] text-ink-3 shadow-[0_1px_0_var(--line)]">{REGISTRY.total} shadcn registries, by focus</p>
+      <ul>
+        {REGISTRY.topics.map((t) => (
+          <li key={t.label} className={`grid grid-cols-[1fr_72px_40px] items-center gap-4 px-4 py-2.5 text-[13px] shadow-[0_1px_0_var(--line)] last:shadow-none ${t.label.startsWith('AI') ? 'bg-[color-mix(in_oklab,var(--accent)_7%,var(--surface))]' : ''}`}>
+            <span className={t.label.startsWith('AI') ? 'text-ink' : 'text-ink-2'}>{t.label}</span>
+            <span aria-hidden className="h-1.5 rounded-full bg-surface-2">
+              <span className="block h-full rounded-full bg-[var(--accent)]" style={{ width: `${(t.count / max) * 100}%` }} />
+            </span>
+            <span className="tnum justify-self-end text-[12.5px] text-ink">{t.pct}%</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export function StatsArt() {
+  return (
+    <div aria-hidden className="pointer-events-none relative -mr-6 mb-8 [mask-image:linear-gradient(90deg,transparent,#000_30%)] sm:absolute sm:right-0 sm:top-7 sm:mb-0 sm:mr-0 sm:w-[56%] sm:max-w-[440px]">
+      <StatsPanel className="rounded-l-[8px]" />
+    </div>
+  )
+}
+
+export function KitsArt() {
+  return (
+    <div aria-hidden className="pointer-events-none relative -mr-6 mb-8 [mask-image:linear-gradient(90deg,transparent,#000_30%)] sm:absolute sm:right-0 sm:top-7 sm:mb-0 sm:mr-0 sm:w-[56%] sm:max-w-[440px]">
+      <AltPanel className="rounded-l-[8px]" rows={KIT_ALTS} label="Agent UI kits" />
     </div>
   )
 }
@@ -305,8 +374,11 @@ export function AgentsArt({ tall = false }: { tall?: boolean }) {
   )
 }
 
-export const ART: Record<'approvals' | 'comparison' | 'migrate' | 'alternatives' | 'diffs' | 'versions' | 'agents', (p: { tall?: boolean }) => React.JSX.Element> = {
+export const ART: Record<'approvals' | 'comparison' | 'migrate' | 'alternatives' | 'copilot' | 'kits' | 'stats' | 'diffs' | 'versions' | 'agents', (p: { tall?: boolean }) => React.JSX.Element> = {
   approvals: ApprovalsArt,
+  kits: KitsArt,
+  stats: StatsArt,
+  copilot: CopilotArt,
   comparison: ComparisonArt,
   migrate: MigrateArt,
   alternatives: AlternativesArt,

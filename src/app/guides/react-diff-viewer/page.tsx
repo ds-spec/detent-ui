@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { codeToHtml } from 'shiki'
 import { guide } from '@/catalog/guides'
-import { JsonLd, NAME, crumbs, page, url } from '@/site/seo'
+import { JsonLd, NAME, crumbs, faqGraph, page, url } from '@/site/seo'
 import { SitePage } from '@/site/sheets'
 import { Wallpaper } from '@/site/blocks/Wallpaper'
 import { Rail } from '../human-in-the-loop-approvals/Rail'
@@ -22,6 +22,8 @@ const G = guide(PATH)
 const TITLE = G.title
 const H1 = 'React Diff Viewer: 7 Libraries Compared for React 19'
 const CHECKED = 'Dec 7, 2026'
+/* Versions and weekly downloads are rechecked more often than the features and the render test. */
+const NPM_CHECKED = 'Dec 18, 2026'
 const LEDE =
   'The original react-diff-viewer was last published in May 2020 and only lists React 15 and 16 as peers. These are the seven diff viewers worth using in React today, sorted by what you give them and what you need them to do.'
 
@@ -41,15 +43,15 @@ type Lib = {
   licence: string
 }
 
-/* npm registry and the npm downloads API (Nov 30 to Dec 6, 2026). */
+/* npm registry and the npm downloads API (Dec 10 to Dec 16, 2026). */
 const LIBS: Lib[] = [
-  { id: 'original', name: 'react-diff-viewer', href: 'https://github.com/praneshr/react-diff-viewer', input: 'Two strings', react19: 'No, React 15 or 16 only', version: '3.1.1 · May 22, 2020', weekly: '393,800', licence: 'MIT' },
-  { id: 'continued', name: 'react-diff-viewer-continued', href: 'https://github.com/Aeolun/react-diff-viewer-continued', input: 'Two strings or objects', react19: 'Yes', version: '4.4.0 · Jul 14, 2026', weekly: '1,557,278', licence: 'MIT' },
-  { id: 'react-diff-view', name: 'react-diff-view', href: 'https://github.com/otakustay/react-diff-view', input: 'Unified diff text', react19: 'Yes (>=16.14.0)', version: '3.3.3 · Mar 30, 2026', weekly: '482,030', licence: 'MIT' },
-  { id: 'git-diff-view', name: '@git-diff-view/react', href: 'https://github.com/MrWangJustToDo/git-diff-view', input: 'Two files, or file and hunks', react19: 'Yes', version: '0.1.8 · Oct 15, 2026', weekly: '215,220', licence: 'MIT' },
-  { id: 'pierre', name: '@pierre/diffs', href: 'https://diffs.com/docs', input: 'Two files, or a patch', react19: 'Yes (18.3.1 or 19)', version: '1.7.2 · Nov 26, 2026', weekly: '6,699,737', licence: 'Apache-2.0' },
-  { id: 'editors', name: '@monaco-editor/react', href: 'https://github.com/suren-atoyan/monaco-react', input: 'Two strings', react19: 'Yes', version: '4.7.0 · Feb 13, 2025', weekly: '11,155,032*', licence: 'MIT' },
-  { id: 'editors', name: 'react-codemirror-merge', href: 'https://github.com/uiwjs/react-codemirror', input: 'Two strings', react19: 'Yes (>=16.8.0)', version: '4.25.14 · Dec 1, 2026', weekly: '53,082', licence: 'MIT' },
+  { id: 'original', name: 'react-diff-viewer', href: 'https://github.com/praneshr/react-diff-viewer', input: 'Two strings', react19: 'No, React 15 or 16 only', version: '3.1.1 · May 22, 2020', weekly: '421,942', licence: 'MIT' },
+  { id: 'continued', name: 'react-diff-viewer-continued', href: 'https://github.com/Aeolun/react-diff-viewer-continued', input: 'Two strings or objects', react19: 'Yes', version: '4.4.0 · Jul 14, 2026', weekly: '1,504,974', licence: 'MIT' },
+  { id: 'react-diff-view', name: 'react-diff-view', href: 'https://github.com/otakustay/react-diff-view', input: 'Unified diff text', react19: 'Yes (>=16.14.0)', version: '3.3.3 · Mar 30, 2026', weekly: '508,366', licence: 'MIT' },
+  { id: 'git-diff-view', name: '@git-diff-view/react', href: 'https://github.com/MrWangJustToDo/git-diff-view', input: 'Two files, or file and hunks', react19: 'Yes', version: '0.1.8 · Oct 15, 2026', weekly: '291,098', licence: 'MIT' },
+  { id: 'pierre', name: '@pierre/diffs', href: 'https://diffs.com/docs', input: 'Two files, or a patch', react19: 'Yes (18.3.1 or 19)', version: '1.7.3 · Dec 8, 2026', weekly: '7,373,469', licence: 'Apache-2.0' },
+  { id: 'editors', name: '@monaco-editor/react', href: 'https://github.com/suren-atoyan/monaco-react', input: 'Two strings', react19: 'Yes', version: '4.7.0 · Feb 13, 2025', weekly: '11,229,680*', licence: 'MIT' },
+  { id: 'editors', name: 'react-codemirror-merge', href: 'https://github.com/uiwjs/react-codemirror', input: 'Two strings', react19: 'Yes (>=16.8.0)', version: '4.25.14 · Dec 1, 2026', weekly: '58,228', licence: 'MIT' },
 ]
 
 /* What each one does out of the box, from its README, types and repository (checked Dec 7, 2026). */
@@ -107,6 +109,7 @@ const SECTIONS = [
   { id: 'editors', name: 'Monaco and CodeMirror' },
   { id: 'ai-review', name: 'Reviewing an AI’s change' },
   { id: 'decide', name: 'What decides it' },
+  { id: 'faq', name: 'Questions' },
   { id: 'notes', name: 'Notes' },
 ]
 
@@ -129,6 +132,26 @@ const listGraph = () => ({
   name: TITLE,
   itemListElement: LIBS.map((l, i) => ({ '@type': 'ListItem', position: i + 1, name: l.name, url: l.href })),
 })
+
+/* Shown on the page and sent as FAQPage schema, word for word: the questions people type, answered from the facts above. */
+const FAQ = [
+  {
+    q: 'Does react-diff-viewer work with React 19?',
+    a: 'No. react-diff-viewer was last published on May 22, 2020 and lists only React 15 and 16 as peers, so npm install fails on React 18 or 19. Its fork, react-diff-viewer-continued, keeps the same API and supports React 19.',
+  },
+  {
+    q: 'What is the best alternative to react-diff-viewer?',
+    a: 'react-diff-viewer-continued if you compare two strings. @git-diff-view/react or react-diff-view if you already have a git patch. @pierre/diffs for large, multi-file diffs with Shiki highlighting. Monaco or CodeMirror when people edit inside the diff.',
+  },
+  {
+    q: 'How do I show a git diff or a file diff in React?',
+    a: 'Pass the unified diff text from git diff or your API to react-diff-view, @git-diff-view/react or @pierre/diffs (PatchDiff). They parse the patch, so there is no need to rebuild the old and new strings and diff them again in the browser.',
+  },
+  {
+    q: 'How do I let someone accept or reject an AI agent’s code change in React?',
+    a: 'Use a viewer with a verdict per hunk: CodeMirror’s unifiedMergeView with mergeControls, @pierre/diffs with diffAcceptRejectHunk, signoff-ui, or Detent’s free Diff review, which streams lines in, takes Accept or Reject per hunk and hands every verdict to onApply.',
+  },
+]
 
 const P = 'mt-5 text-[17px] leading-[28px] tracking-[-0.01em] text-[color-mix(in_oklab,var(--ink)_90%,transparent)]'
 const A = 'ring-focus rounded-[4px] underline decoration-[var(--line-strong)] underline-offset-[4px] transition-colors duration-150 hover:decoration-ink'
@@ -287,6 +310,7 @@ export default async function GuideReactDiffViewer() {
       <JsonLd data={crumbs([['Guides', '/guides'], [TITLE, PATH]])} />
       <JsonLd data={articleGraph()} />
       <JsonLd data={listGraph()} />
+      <JsonLd data={faqGraph(FAQ)} />
       <div className="relative">
         <aside className="absolute inset-y-0 left-6 hidden w-[200px] 2xl:block">
           <div className="sticky top-28 pt-[560px]">
@@ -335,7 +359,7 @@ export default async function GuideReactDiffViewer() {
               </p>
               <Table />
               <p className="mt-4 text-[13.5px] leading-[22px] text-ink-3">
-                From the npm registry and the npm downloads API (Nov 30 to Dec 6), checked {CHECKED}. Download counts include installs pulled in by other packages, so treat them as a rough signal of use.
+                From the npm registry and the npm downloads API (Dec 10 to Dec 16), checked {NPM_CHECKED}. Download counts include installs pulled in by other packages, so treat them as a rough signal of use.
                 *The Monaco count is for the whole editor package, most of which is not used for diffs.
               </p>
             </Section>
@@ -380,7 +404,7 @@ export default async function GuideReactDiffViewer() {
 
             <Section id="original" title="react-diff-viewer: why it breaks on new React">
               <p className={P}>
-                It still gets about 394,000 downloads a week, but its last release is 3.1.1, and its <Code>peerDependencies</Code> allow only <Code>react</Code> and <Code>react-dom</Code> 15 or 16. On
+                It still gets about 422,000 downloads a week, but its last release is 3.1.1, and its <Code>peerDependencies</Code> allow only <Code>react</Code> and <Code>react-dom</Code> 15 or 16. On
                 npm 7 and later, installing it into a React 19 app stops with an <Code>ERESOLVE</Code> error unless you pass <Code>--legacy-peer-deps</Code>. The repository is not archived; its last commit
                 was in April 2022.
               </p>
@@ -500,6 +524,12 @@ export default async function GuideReactDiffViewer() {
                     <Lead>@pierre/diffs</Lead> with <Code>diffAcceptRejectHunk</Code> and annotations for the buttons.
                   </>,
                   <>
+                    <Lead>
+                      <Out href="https://signoff-ui.vercel.app/">signoff-ui</Out>
+                    </Lead>
+                    : MIT, React 18 and 19, for coding agents inside your own app. It reviews the changed files hunk by hunk and also asks before the agent acts.
+                  </>,
+                  <>
                     <Lead>Detent’s <In href="/components/diff">Diff review</In></Lead>. Detent is ours, so weigh this one accordingly. It is free, MIT, installs with the shadcn CLI, and it is the
                     panel at the top of this page. Lines stream in, each hunk gets
                     Accept or Reject (<Code>A</Code> and <Code>R</Code>, <Code>J</Code> and <Code>K</Code> to move, <Code>U</Code> to undo), <Code>S</Code> switches unified to split, and{' '}
@@ -551,6 +581,15 @@ export default async function GuideReactDiffViewer() {
               />
             </Section>
 
+            <Section id="faq" title="Questions">
+              {FAQ.map((f) => (
+                <div key={f.q} className="mt-8 first:mt-5">
+                  <h3 className="text-[17px] font-medium leading-[28px] tracking-[-0.012em] text-ink">{f.q}</h3>
+                  <p className={P.replace('mt-5', 'mt-1')}>{f.a}</p>
+                </div>
+              ))}
+            </Section>
+
             <Section id="notes" title="Notes">
               <ol className="mt-1 space-y-2 text-[14px] leading-[24px] text-ink-3">
                 <li>
@@ -571,7 +610,7 @@ export default async function GuideReactDiffViewer() {
                 <li>
                   4. <Out href="https://github.com/kpdecker/jsdiff">jsdiff</Out> (<Code>structuredPatch</Code>, <Code>applyPatch</Code>).
                 </li>
-                <li>All checked {CHECKED}. Versions and downloads change; the package’s own page wins if it disagrees with this one.</li>
+                <li>Features and the render test checked {CHECKED}; versions and downloads {NPM_CHECKED}. Versions and downloads change; the package’s own page wins if it disagrees with this one.</li>
               </ol>
             </Section>
           </div>

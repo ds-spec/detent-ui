@@ -165,6 +165,86 @@ export const BLOCK_ARTICLES: Record<string, BlockArticle> = {
       },
     ],
   },
+  'agent-dashboard': {
+    heading: 'AI agent dashboard for React',
+    answer:
+      'A dashboard for the AI agents you run in production: what happened today in one sentence, runs and failures by hour, run time, cost by model, live logs and spend against your cap. A failed run opens step by step, with a retry you approve. It records straight from the AI SDK and installs with the shadcn CLI as source you own.',
+    sections: [
+      {
+        id: 'shows',
+        title: 'What it shows',
+        body: ['One page answers the questions a founder asks about their agents each morning: did they work, what broke, and what did it cost.'],
+        list: [
+          { term: 'Today', text: 'a sentence written from your data: how many runs, how many failed, and on which tool after which deploy.' },
+          { term: 'Runs by hour', text: 'failures stacked in red over the hours still to come, with each deploy pinned on the line.' },
+          { term: 'Run time', text: 'p95 and p50 against yesterday, with your limit across it. Hover any hour for the numbers.' },
+          { term: 'Models and tools', text: 'tokens or cost split by model, and calls and failures by tool, so a bad model or a flaky tool shows itself.' },
+          { term: 'Agents', text: 'each one with what it may do on its own, and what it has to ask you first.' },
+          { term: 'Logs', text: 'stream in live with search and level filters. New lines wait behind a pill instead of pushing you away.' },
+          { term: 'Spend', text: 'the day so far, the pace to midnight against your cap, and where the money went by agent and by model.' },
+        ],
+      },
+      {
+        id: 'runs',
+        title: 'A failed run, step by step',
+        body: [
+          'Any run opens in a sheet. Scrub through it in time with the arrow keys and see each step’s tokens and seconds, so the step that failed is plain. A retry says what will change before it runs, and runs only when you approve it.',
+        ],
+      },
+      {
+        id: 'wire',
+        title: 'Wire it to the AI SDK',
+        body: [
+          'Register the recorder once and every `generateText` and `streamText` call lands on the dashboard with its model calls, tokens, cost, tool calls and errors. Name each agent with `functionId` where you call the model. One route serves the dashboard’s data and one streams its logs; the full code is in the recipe on this page.',
+          'The recorder keeps recent runs in memory, which is enough to try it. For production, save each finished run in `onRecord`, then build the same page from your own records with `toDashboard`.',
+        ],
+      },
+      {
+        id: 'states',
+        title: 'Every state, designed',
+        body: [
+          'Loading, empty and error keep the exact layout of the live page, so nothing jumps when data lands, and an error offers Try again in place. Runs and logs are virtualized, so ten thousand rows scroll like ten. Below 900px the side column stacks under the charts, and on a phone the run sheet fills the width.',
+        ],
+      },
+      {
+        id: 'free',
+        title: 'Free pieces and Pro',
+        body: [
+          'Agent dashboard is part of Detent Pro, a one-time purchase, and you can try it live here first. For the app your users talk to the agent in, see the [Detent template](/templates/detent) and [Agent chat](/blocks/agent-chat). For every AI agent piece in one place, see [AI agent UI components](/ai-agent-ui), and for the patterns behind them, [AI agent UI patterns](/guides/ai-agent-ui).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'What should an AI agent dashboard show?',
+        a: 'What a founder asks about their agents each morning: how many runs there were and how many failed, on which tool and after which deploy; run time against a limit; tokens or cost by model; each agent and what it may do without asking; live logs; and spend against a daily cap. A failed run should open step by step, with a retry a person approves.',
+      },
+      {
+        q: 'Is there a free or open-source AI agent dashboard?',
+        a: 'For your own team, yes. Langfuse (MIT, apart from its enterprise folders) and Helicone (Apache 2.0) are open-source observability tools with their own dashboards for traces, cost and evals, and Arize Phoenix is source-available under the Elastic License 2.0. All three can be self-hosted. This block is for when the dashboard lives inside your product or should be shaped like your own runs. It is in Detent Pro; the Agent status and Metric components that pair with it are free under MIT.',
+      },
+      {
+        q: 'Does the agent dashboard work with the Vercel AI SDK?',
+        a: 'Yes. Register its recorder with the AI SDK’s telemetry and every generateText and streamText call is recorded with its model calls, tokens, cost, tool calls and errors. Name each agent with functionId where you call the model.',
+      },
+      {
+        q: 'Do I need a database?',
+        a: 'Not to try it: the recorder keeps recent runs in memory. For production, save each finished run in onRecord to the database you already use, and build the dashboard from those records with toDashboard.',
+      },
+      {
+        q: 'Can I use it without the AI SDK?',
+        a: 'Yes. The dashboard takes one data prop, so runs from LangGraph, your own agent loop or any tracing tool can fill it once they are shaped as its typed data.',
+      },
+      {
+        q: 'Is it a template or a component?',
+        a: 'A block: one full page you install into your app with the shadcn CLI, with its charts, logs, run sheet and AI SDK recorder as source files in your project. Put it at /agents in your admin and change any line.',
+      },
+      {
+        q: 'Is the agent dashboard free?',
+        a: 'It is part of Detent Pro, a one-time purchase with every update after, for unlimited projects including client work. You can try every state of it live on this page before buying.',
+      },
+    ],
+  },
 }
 
 export const articleOf = (id: string): BlockArticle | null => BLOCK_ARTICLES[id] ?? null

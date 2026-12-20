@@ -1,4 +1,5 @@
 /* Guides: long reads on one job each, newest first. The index at /guides, the sitemap and llms.txt read this list. */
+import REGISTRY from './registry-stats.json'
 
 export type Guide = {
   path: string
@@ -15,13 +16,53 @@ export type Guide = {
   topic: string
   minutes: number
   /** which drawn product moment the card shows (see app/guides/Art.tsx) */
-  art: 'approvals' | 'comparison' | 'migrate' | 'alternatives' | 'diffs' | 'versions' | 'agents'
+  art: 'approvals' | 'comparison' | 'migrate' | 'alternatives' | 'copilot' | 'kits' | 'stats' | 'diffs' | 'versions' | 'agents'
   /** component pages that link here, with the question the guide answers for them */
   pieces?: string[]
   ask?: string
 }
 
 export const GUIDES: Guide[] = [
+  {
+    path: '/guides/shadcn-registry-statistics',
+    title: `shadcn Registry Statistics 2026: ${REGISTRY.total} Registries Analyzed`,
+    short: 'shadcn registry statistics',
+    line: 'How many shadcn registries there are, how fast new ones arrive, how many stay up, and how many are built for AI, counted from the official index.',
+    description: `${REGISTRY.total} registries in the official shadcn index: about ${REGISTRY.addedPerMonth} new a month, ${Math.round((REGISTRY.healthy / REGISTRY.total) * 100)}% healthy, a median of ${REGISTRY.itemsMedian} items, and how many are built for AI.`,
+    date: 'Dec 19, 2026',
+    iso: '2026-12-19',
+    topic: 'Research',
+    minutes: 4,
+    art: 'stats',
+  },
+  {
+    path: '/guides/ai-agent-ui-kits',
+    title: 'Best AI Agent UI Kits for React (2026): 8 Compared',
+    short: 'AI agent UI kits',
+    line: 'Eight kits for the screens of an AI agent product, past the chat box: what each costs, which agent screens it covers, and who it suits.',
+    description: 'Candor UI, Pasta UI, HextaUI, Charcoal UI, HeroUI Pro, Shadcnblocks, Shadcnspace and Detent compared: price, free tier, agent screens and fit.',
+    date: 'Dec 19, 2026',
+    iso: '2026-12-19',
+    topic: 'Comparisons',
+    minutes: 7,
+    art: 'kits',
+    pieces: ['tool-call', 'trace'],
+    ask: 'Choosing a UI kit for your agent product?',
+  },
+  {
+    path: '/guides/copilotkit-alternatives',
+    title: 'CopilotKit Alternatives (2026): 6 Agent UI Libraries Compared',
+    short: 'CopilotKit alternatives',
+    line: 'Six ways to put an agent in front of users in React, which agent backends each one speaks, what it costs, and which to pick.',
+    description: 'assistant-ui, shadcn/ui AI Elements, LangGraph useStream, OpenAI ChatKit, Thesys and Detent compared: agent backends, licence, price and fit.',
+    date: 'Dec 19, 2026',
+    iso: '2026-12-19',
+    topic: 'Comparisons',
+    minutes: 6,
+    art: 'copilot',
+    pieces: ['agent-status'],
+    ask: 'Choosing what connects your agent to the UI?',
+  },
   {
     path: '/guides/ai-agent-approval-ui',
     title: 'AI Agent Approval UI: When to Ask and What to Show (2026)',
@@ -38,7 +79,7 @@ export const GUIDES: Guide[] = [
   },
   {
     path: '/guides/ai-agent-ui',
-    title: 'AI Agent UI: 8 Design Patterns, With Live Examples (2026)',
+    title: 'AI Agent UI Design: 8 Patterns, With Live Examples (2026)',
     short: 'AI agent UI patterns',
     line: 'What a person needs from an agent that does real work: status, tool calls, approvals, review, sources and cost, each working on the page.',
     description: 'AI agent UI design patterns with live React examples: agent status, tool calls, approvals, diff review, citations and cost, plus the AI SDK code for each.',
@@ -110,13 +151,13 @@ export const GUIDES: Guide[] = [
   },
   {
     path: '/guides/human-in-the-loop-approvals',
-    title: 'Human-in-the-Loop Approvals for AI Agents in React (AI SDK 7)',
+    title: 'Human-in-the-Loop UI for AI Agents in React (AI SDK 7)',
     short: 'Agents that ask first',
     line: 'Make an agent ask before it refunds, sends or deletes anything.',
-    description: 'Make an AI agent ask before it refunds, sends or deletes. Tool approvals with AI SDK 7’s toolApproval (needsApproval is deprecated), with a demo.',
+    description: 'Make an AI agent ask before it refunds, sends or deletes: AI SDK 7 toolApproval, and the React components that draw the request, compared. With a demo.',
     date: 'Nov 30, 2026',
     iso: '2026-11-30',
-    updated: { date: 'Dec 14, 2026', iso: '2026-12-14' },
+    updated: { date: 'Dec 18, 2026', iso: '2026-12-18' },
     topic: 'AI agents',
     minutes: 3,
     art: 'approvals',

@@ -18,7 +18,7 @@ import { buttonLook } from '@/ui/look'
 
 const PATH = '/premium-shadcn-components'
 const TITLE = '7 Best Premium shadcn/ui Libraries (2026), Compared'
-const LEDE = `Seven libraries of premium shadcn components, side by side: price, licence, updates, size and where each falls short. Prices checked ${CHECKED}.`
+const LEDE = `Seven libraries of premium shadcn components, side by side: price, licence, updates, size and where each falls short. Prices re-checked ${RECHECKED.date}.`
 
 export const metadata: Metadata = page({ title: TITLE, absolute: true, description: LEDE, path: PATH })
 
@@ -72,7 +72,7 @@ const articleGraph = () => ({
   description: LEDE,
   url: url(PATH),
   datePublished: CHECKED_ISO,
-  dateModified: CHECKED_ISO,
+  dateModified: RECHECKED.iso,
   author: { '@type': 'Person', name: 'The maker of Detent UI', url: 'https://x.com/next_gendev' },
   publisher: { '@type': 'Organization', name: NAME, url: url('/') },
   about: { '@type': 'ItemList', itemListElement: ROWS.map((l, i) => ({ '@type': 'ListItem', position: i + 1, name: l.name, url: l.url.startsWith('/') ? url(l.url) : l.url })) },
@@ -166,7 +166,7 @@ export default function PremiumShadcnComponents() {
               {/* eslint-disable-next-line @next/next/no-img-element -- a fixed-size SVG icon served as a static asset */}
               <img src="/icon.svg" alt="" width={22} height={22} className="rounded-[6px]" />
               <span>
-                By the maker of Detent UI, <Out href="https://x.com/next_gendev">@next_gendev</Out> · Updated <time dateTime={CHECKED_ISO}>{CHECKED}</time>
+                By the maker of Detent UI, <Out href="https://x.com/next_gendev">@next_gendev</Out> · Updated <time dateTime={RECHECKED.iso}>{RECHECKED.date}</time>
               </span>
             </p>
             <h1 className="mt-5 text-[clamp(32px,4vw,50px)] font-normal leading-[1.05] tracking-[-0.05em] text-ink">{TITLE}</h1>
@@ -212,7 +212,7 @@ export default function PremiumShadcnComponents() {
             </div>
             <p className="mt-5 text-[13.5px] leading-[1.6] text-ink-3">
               Building the inside of a product rather than a landing page? <Link href="#detent" className={A}>See Detent’s section</Link>, or <Link href="/pro" data-cta="seo-premium-table" className={A}>Detent Pro</Link> at ${PLANS[0].price}, once. Free AI chat libraries are compared in{' '}
-              <Link href="/guides/ai-elements-alternatives" className={A}>AI Elements alternatives</Link>.
+              <Link href="/guides/ai-elements-alternatives" className={A}>AI Elements alternatives</Link>, and paid kits for agent screens in <Link href="/guides/ai-agent-ui-kits" className={A}>AI agent UI kits compared</Link>.
             </p>
           </section>
 

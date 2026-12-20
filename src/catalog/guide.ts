@@ -18,6 +18,7 @@ export const GUIDE: Record<string, Guide> = {
   'agent-status': { use: 'Showing whether an AI agent is idle, working, needs a person, is blocked or done, from 10px on an avatar to a labelled status.', avoid: 'Generic online/offline presence for people.' },
   'cost-ticker': { use: 'Showing tokens and dollars for one AI reply or run as it streams, with the input, output and cache split and a budget.', avoid: 'Monthly billing and usage dashboards.' },
   'agent-queue': { use: 'Showing what an AI agent will do next, one job at a time, with a way to reorder or drop jobs.', avoid: 'A kanban board or a list of many agents working at once.' },
+  'active-work': { use: 'Keeping today’s goals and the agent threads working on them in view above a chat composer, and answering what those agents ask without leaving the conversation.', avoid: 'A full task manager or a board of many projects. For one agent’s own job list use Agent queue.' },
   'agent-canvas': { use: 'Showing your product working inside an AI chat (Claude, ChatGPT, Grok) with the result drawn on a canvas beside it.', avoid: 'A real chat UI wired to your own model.', instead: 'prompt with the AI SDK' },
   mcp: { use: 'The install page for an MCP server: pick an editor, get its exact config, copy it.', avoid: 'Products without an MCP server.' },
   // Data
@@ -76,6 +77,7 @@ export const PLACEMENT: Record<string, string> = {
   'agent-status': 'Beside an agent’s name in rows, headers and lists, or at 10px on the corner of its avatar with `showLabel={false}`.',
   'cost-ticker': 'In the footer of an AI reply or a run panel, next to the actions. The card opens above it at 272 wide.',
   'agent-queue': 'A side panel or the top of an agent’s page, 320 to 380 wide. Closed it takes about 120px; opened it grows by 62px per job.',
+  'active-work': 'On top of the composer in an orchestrator or agent chat, the composer passed as `children`, 480 to 720 wide. Closed it adds a 40px bar, plus the ask lane (about 100px) while an agent waits on you.',
   'agent-canvas': 'A full-width section of a landing page, at least 960 wide, as the main product demo. One per page.',
   mcp: 'Centred on the MCP or integrations page, about 460 wide and 560 tall. It is the page’s main action, so keep the rest of the page quiet around it.',
   chart: 'A dashboard card, 480 to 720 wide. It draws no card of its own, so wrap it in one (bg-surface, the card edge, 16 to 20px padding) and put the metric it explains in that card’s header. It is about 450 tall with its sentence.',

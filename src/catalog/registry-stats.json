@@ -1,0 +1,96 @@
+{
+  "source": "https://ui.shadcn.com/r/registries.json",
+  "checked": "2026-12-19",
+  "total": 673,
+  "healthy": 551,
+  "degraded": 60,
+  "unavailable": 60,
+  "hidden": 57,
+  "healthMedian": 98.1,
+  "firstMonth": "2026-08",
+  "months": [
+    {
+      "month": "2026-08",
+      "count": 291
+    },
+    {
+      "month": "2026-09",
+      "count": 116
+    },
+    {
+      "month": "2026-10",
+      "count": 116
+    },
+    {
+      "month": "2026-11",
+      "count": 108
+    },
+    {
+      "month": "2026-12",
+      "count": 42
+    }
+  ],
+  "addedSince": 382,
+  "addedPerMonth": 113,
+  "withItems": 636,
+  "itemsMedian": 65,
+  "itemsTotal": 211842,
+  "buckets": [
+    {
+      "label": "1 to 9",
+      "count": 90
+    },
+    {
+      "label": "10 to 49",
+      "count": 177
+    },
+    {
+      "label": "50 to 199",
+      "count": 219
+    },
+    {
+      "label": "200 to 999",
+      "count": 118
+    },
+    {
+      "label": "1,000 or more",
+      "count": 31
+    }
+  ],
+  "topics": [
+    {
+      "label": "Animation and motion",
+      "count": 190,
+      "pct": 28
+    },
+    {
+      "label": "AI, agents and chat",
+      "count": 122,
+      "pct": 18
+    },
+    {
+      "label": "Charts and data",
+      "count": 51,
+      "pct": 8
+    },
+    {
+      "label": "Dashboards and admin",
+      "count": 35,
+      "pct": 5
+    },
+    {
+      "label": "Landing pages and marketing",
+      "count": 27,
+      "pct": 4
+    },
+    {
+      "label": "Forms",
+      "count": 26,
+      "pct": 4
+    }
+  ],
+  "agentWord": 63,
+  "mcpWord": 18,
+  "mitWord": 49,
+  "paidWord": 22
+}

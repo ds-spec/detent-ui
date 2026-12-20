@@ -77,7 +77,11 @@ export default function TemplatesPage() {
           Which template fits
         </h2>
         <p className="mt-2 max-w-[560px] text-[15px] leading-[1.55] text-ink-3">
-          Both come with Pro, {PRICE} once, and install with the shadcn CLI as source you own. Try each live before you decide.
+          Both come with Pro, {PRICE} once, and install with the shadcn CLI as source you own. Try each live before you decide. For the admin side, where you watch your agents run, see the{' '}
+          <Link href="/blocks/agent-dashboard" className="ring-focus rounded-[4px] text-ink-2 underline decoration-[var(--line-strong)] underline-offset-[3px] transition-colors hover:text-ink">
+            AI agent dashboard
+          </Link>
+          .
         </p>
         <div className="mt-10 flex flex-col">
           {ordered.map((t) => (

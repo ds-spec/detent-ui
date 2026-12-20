@@ -13,7 +13,7 @@ import { PRO_SETUP_MD, SETUP_MD, piecePrompt, proSetupPrompt, setupPrompt } from
 import { apiOf } from '@/catalog/api-of'
 import type { Api, PropDoc } from '@/catalog/api'
 import { asset } from '@/lib/asset'
-import { CHECKED, LIBRARIES } from '@/app/premium-shadcn-components/libraries'
+import { CHECKED, LIBRARIES, RECHECKED } from '@/app/premium-shadcn-components/libraries'
 import { TOPICS, countLine, topicsOf, type Topic } from '@/catalog/topics'
 import { CUSTOMER_IDS, factRows, mistakes, summary } from '@/catalog/facts'
 import { VOICES } from '@/site/quotes'
@@ -885,7 +885,7 @@ function renderProSetup(): string {
 
 function renderPremium(): string {
   const body = [
-    `Seven paid shadcn/ui libraries compared by price, licence, size and what each is best for. Prices checked ${CHECKED}. Written by the maker of Detent UI, which is one of the seven.`,
+    `Seven paid shadcn/ui libraries compared by price, licence, size and what each is best for. Checked ${CHECKED}, from each library’s own pricing and licence pages; prices for ${RECHECKED.names} re-checked ${RECHECKED.date}. Written by the maker of Detent UI, which is one of the seven.`,
     '',
     '## Side by side',
     '',

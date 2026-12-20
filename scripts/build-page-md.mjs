@@ -11,9 +11,15 @@ const OUT = path.join(process.cwd(), 'src/catalog/page-md.json')
 
 const PAGES = [
   '/guides/react-diff-viewer',
+  '/guides/shadcn-registry-statistics',
+  '/guides/ai-agent-ui-kits',
+  '/guides/copilotkit-alternatives',
   '/guides/ai-elements-alternatives',
   '/guides/ai-elements-deprecated',
   '/guides/human-in-the-loop-approvals',
+  '/guides/ai-agent-ui',
+  '/guides/ai-agent-approval-ui',
+  '/guides/ai-sdk-7-migration',
   '/agencies',
   '/studio',
   '/tools/spring-animation-generator',

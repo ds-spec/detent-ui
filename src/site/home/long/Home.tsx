@@ -9,6 +9,9 @@ import { ENTRIES } from '@/catalog/meta'
 import { installCommand, isProBlock, isProComponent, PLANS } from '@/catalog/pro'
 import { SIZE, TILE } from '@/catalog/sizes'
 import { TEMPLATES } from '@/catalog/templates'
+
+/* The app template home shows: Ivo, live in the hero and in the templates section. */
+const HOME_APP = 'ivo'
 import { COUNTS, allTemplates, numberWord } from '@/catalog/counts'
 import { ArrowRight, ArrowUpRight } from '@/lab/icons'
 import { InPlay } from '@/lab/blocks/kit/director'
@@ -195,11 +198,11 @@ function Hero({ total, pro, templates }: Counts) {
   )
 }
 
-/* 2b. The Detent template, live, in the first screen on desktop: the stickiest thing on the site is the app itself.
+/* 2b. The Ivo template, live, in the first screen on desktop: the stickiest thing on the site is the app itself.
    The server renders a quiet frame (same markup on the client, so nothing mismatches); the live app mounts after
    first paint, only at 1024px and up. Phones get the template's tile, which plays but can't be pressed. */
 function HeroPreview() {
-  const app = TEMPLATES.find((t) => t.form === 'app')
+  const app = TEMPLATES.find((t) => t.id === HOME_APP)
   const [live, setLive] = useState(false)
   const [ready, setReady] = useState(false)
   useEffect(() => {
@@ -280,7 +283,7 @@ const SHELVES = {
   templates: {
     label: 'Templates',
     all: '/templates',
-    items: () => TEMPLATES.map((t) => ({ id: t.id, name: t.name, line: `${t.kind}. ${t.line}`, pro: true, href: `/templates/${t.id}`, tone: 'violet' as Tone, piece: (r: () => void) => <TemplatePiece id={t.id} onReady={r} /> })),
+    items: () => [...TEMPLATES].filter((t) => t.id !== 'detent').sort((a, b) => Number(b.id === HOME_APP) - Number(a.id === HOME_APP)).map((t) => ({ id: t.id, name: t.name, line: `${t.kind}. ${t.line}`, pro: true, href: `/templates/${t.id}`, tone: 'violet' as Tone, piece: (r: () => void) => <TemplatePiece id={t.id} onReady={r} /> })),
   },
 } as const
 type Shelf = keyof typeof SHELVES
@@ -520,9 +523,9 @@ function Questions({ free, total }: { free: number; total: number }) {
   )
 }
 
-/* 3. The Detent workspace template, running live: what most buyers install first. */
+/* 3. The Ivo workspace template, running live: what most buyers install first. */
 function Templates() {
-  const app = TEMPLATES.find((t) => t.form === 'app')
+  const app = TEMPLATES.find((t) => t.id === HOME_APP)
   const site = TEMPLATES.find((t) => t.form !== 'app')
   if (!app) return null
   return (

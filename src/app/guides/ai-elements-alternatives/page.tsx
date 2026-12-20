@@ -111,7 +111,7 @@ const LIBS: Lib[] = [
     name: 'HextaUI',
     site: 'https://hextaui.com',
     kind: 'Components you copy in, plus paid AI blocks',
-    price: 'Free components; Pro $79 once for one developer, $249 for a team',
+    price: 'Free components; Pro $49 once for one developer, $249 for a team',
     licence: 'Components MIT; Pro blocks under its own licence',
     aiSdk: 'Yes, every Pro block ships with an AI SDK example',
     covers: 'Pro AI blocks: chat thread, chat sidebar, tool calls, thinking, streaming, artifact, diff review, voice mode, model compare, memory, subagents and more; prompt input is free',
@@ -247,7 +247,9 @@ function Table() {
           <a href={`#${l.id}`} className={`${A} justify-self-start text-[15px] text-ink`}>
             {l.name}
           </a>
+          <span className="sr-only">: </span>
           <span className="text-[14px] text-ink-2">{l.kind}</span>
+          <span className="sr-only">, </span>
           <span className="text-[14px] text-ink-3">{l.price}</span>
         </li>
       ))}
@@ -344,7 +346,7 @@ export default function GuideAiElementsAlternatives() {
 
             <Section id="table" title="Side by side">
               <Table />
-              <p className="mt-4 text-[13.5px] text-ink-3">Prices and details from each library’s own site and repository, checked {CHECKED}; HextaUI and chatcn checked {RECHECKED}.</p>
+              <p className="mt-4 text-[13.5px] text-ink-3">Prices and details from each library’s own site and repository, checked {CHECKED}; chatcn checked {RECHECKED}, HextaUI Dec 19, 2026.</p>
             </Section>
 
             {LIBS.map((l) => (

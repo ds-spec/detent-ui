@@ -72,6 +72,38 @@ const ALL: Template[] = [
       'Its sessions, turns, sources and models are plain data, ready to be swapped for your own and for what your model streams back.',
     ],
   },
+  {
+    id: 'ivo',
+    form: 'app',
+    search: {
+      title: 'AI Agent Workspace Template for Next.js + shadcn · Detent UI',
+      description: 'An AI agent workspace for Next.js: tasks the agent runs step by step, approvals, projects, scheduled skills, tool permissions, spend limits and settings. Installs with the shadcn CLI.',
+      heading: 'AI agent workspace template for Next.js',
+    },
+    name: 'Ivo',
+    kind: 'Agent workspace',
+    pitch: 'The workspace for a team that hands work to an AI agent: give it a task, watch each step, and say yes before it does anything risky.',
+    suits: 'an agent your team gives work to',
+    window: 'fieldnote.app',
+    line: 'The workspace for a team that works with an AI agent: tasks it runs step by step, the moments it stops for your yes, projects, skills it runs on a schedule, the tools it may touch, what it made, and a monthly limit it respects.',
+    parts: [
+      { anchor: 'home', name: 'Home', line: 'One box to hand off a task. As you type, the plan opens under it: each step, the app it touches, and the one that will stop for you.', uses: ['Prompt tray', 'Plan preview'] },
+      { anchor: 'tasks', name: 'Tasks', line: 'Every task on one page, grouped by Needs you, Working, Stopped and Done; each one a ring cut into its steps.', uses: ['Task ring', 'Status groups'] },
+      { anchor: 'task', name: 'A task', line: 'Its turns as they happen: what it found in a sentence, the tool calls behind it, sources on the claims, and a yes or no where it waits.', uses: ['Tool call', 'Citations', 'Approval dock'] },
+      { anchor: 'ask', name: 'Ask Ivo', line: 'A side sheet beside whatever you are looking at, pointed at a task, project, artifact or connector.', uses: ['Context picker'] },
+      { anchor: 'projects', name: 'Projects', line: 'A table of projects; each opens with updates, its tasks, what was made for it, and its skills.', uses: ['Project page'] },
+      { anchor: 'skills', name: 'Skills', line: 'Jobs it knows how to do. Describe a new one and it drafts the steps for you to check before it keeps it.', uses: ['Skill cards', 'Taught skills'] },
+      { anchor: 'connectors', name: 'Connectors', line: 'A permissions table: per app or MCP server, may it read, may it write. Allow, Ask or Off, with every call it made.', uses: ['Permissions table'] },
+      { anchor: 'settings', name: 'Settings', line: 'The agent as a portrait: its month as a strip, what it can touch, when it works, when it asks you first, and the monthly limit.', uses: ['Month strip', 'Limit'] },
+      { anchor: 'states', name: 'Every state', line: 'Loading in the page’s own shape, empty pages that say what will land there, errors with Try again, and a limit that pauses the work and picks it back up.', uses: ['States'] },
+    ],
+    details: [
+      'Colour only says something: blue is working, amber needs you, green is done, red stopped. Everything else is ink and grey, in light and dark.',
+      'At the monthly limit the agent stops where it is: a strip on every page says what is waiting, and raising the limit picks it all back up.',
+      'Its tasks, steps, skills, projects and connectors are plain data, ready to be swapped for your own and for what your agent streams back.',
+      'It runs with no keys and no server. Add ?state=loading, empty, error or limit to the address to see every page in that state.',
+    ],
+  },
 ]
 
 export const PARKED: string[] = []

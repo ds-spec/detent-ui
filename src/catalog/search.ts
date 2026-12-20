@@ -45,6 +45,7 @@ export const SEARCH: Record<string, string> = {
   'agent-status': 'AI Agent Status Indicator for React',
   'cost-ticker': 'LLM Token and Cost Counter for React',
   'agent-queue': 'AI Agent Task Queue for React',
+  'active-work': 'AI Agent Orchestrator Tray for React',
   emoji: 'React Emoji Picker, Round and Flickable',
   shift: 'React Traffic Sources Card with Charts',
   livelist: 'React Collaborative Checklist, Live',
@@ -69,7 +70,7 @@ export const SEARCH: Record<string, string> = {
   'voice-mode': 'AI Voice Mode UI with Live Notes, React',
   'voice-session': 'Voice AI Agent Call UI for React',
   evals: 'LLM Evals Comparison UI for React',
-  'agent-dashboard': 'AI Agent Monitoring Dashboard, React',
+  'agent-dashboard': 'AI Agent Dashboard Template for React and shadcn',
   'support-inbox': 'AI Support Inbox Template for React',
   onboarding: 'SaaS Onboarding Flow UI for React',
   'sign-in': 'Sign In Page Block for React and shadcn',
@@ -81,6 +82,7 @@ export const SEARCH: Record<string, string> = {
 
   // templates
   detent: 'AI Agent App Template for Next.js',
+  ivo: 'AI Agent Workspace Template for Next.js',
 }
 
 /** The noun phrase for a description: "React Radar Chart for shadcn: Matchup" -> "React Radar Chart for shadcn". */

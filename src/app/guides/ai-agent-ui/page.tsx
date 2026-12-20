@@ -398,11 +398,15 @@ export default async function GuideAgentUi() {
                 <Link href="/blocks/agent-chat" className={A}>
                   Agent chat
                 </Link>{' '}
-                with tool approvals and the{' '}
+                with tool approvals, the{' '}
                 <Link href="/blocks/support-inbox" className={A}>
                   Support inbox
-                </Link>
-                . For the chat side on its own, see{' '}
+                </Link>{' '}
+                and the{' '}
+                <Link href="/blocks/agent-dashboard" className={A}>
+                  AI agent dashboard
+                </Link>{' '}
+                for the agents you run in production. For the chat side on its own, see{' '}
                 <Link href="/guides/ai-elements-alternatives" className={A}>
                   AI chat UI libraries compared
                 </Link>

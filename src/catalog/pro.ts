@@ -40,6 +40,7 @@ const PRO_CODE = [
   'agent-circuit',
   'cost-ticker',
   'agent-queue',
+  'active-work',
 ]
 
 export const PRO_COMPONENTS = PRO_CODE.filter((id) => !UNLISTED.has(id))

@@ -199,6 +199,8 @@ const WRITTEN: Topic[] = [
   },
   {
     path: '/ai-chat-ui-components',
+    // people type "shadcn ai chat ui", "shadcn chat components", "ai chat ui react" (Google autocomplete, Dec 18, 2026)
+    searchAs: (n, m) => `shadcn AI Chat UI: ${n} React Components (${m})`,
     title: 'AI Chat UI Components for React',
     description: 'React components for AI chat: prompt input, model picker, tool calls, citations, streaming agent chat and voice. Installed with shadcn as source you own.',
     lede: 'A chat with an AI is more than a list of messages. Someone writes a prompt with files and a mode, picks a model, watches an answer think and use tools, edits what it wrote, talks instead of typing, and sometimes needs a person. These are the React pieces for each of those.',
@@ -248,8 +250,14 @@ const WRITTEN: Topic[] = [
         ],
       },
       {
+        title: 'It isn’t built for people messaging people',
+        body: 'Detent is built around the conversation with a model. Support chat can hand that conversation to a teammate and draws a Seen mark and an unread count, but Detent doesn’t send messages, track who is online or sync history: like any UI kit, it leaves that to your backend. If your product is mostly people messaging each other, a kit made for that fits better, like chatscope’s open-source chat-ui-kit-react with its conversation lists, typing indicators and status. It is UI only too, so pair it with your own server or a hosted chat service.',
+        links: [{ label: 'chatscope chat-ui-kit-react', href: 'https://github.com/chatscope/chat-ui-kit-react' }],
+      },
+      {
         title: 'It doesn’t cover every basic chat part',
         body: 'shadcn/ui’s AI Elements and assistant-ui have more of the plain parts, like message lists and markdown rendering. Detent focuses on the composer, the run and the moments after the answer, and mixes with either, since all of them install with the shadcn CLI.',
+        links: [{ label: 'Still on the old AI Elements package? Migrate file by file', href: '/guides/ai-elements-deprecated' }],
       },
       {
         title: 'The whole chat screens are Pro',

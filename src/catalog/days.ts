@@ -57,8 +57,10 @@ export const DAYS: Record<string, number> = {
   workflow: 12,
   'match-review': 14,
   detent: 24,
+  ivo: 24,
   'cost-ticker': 3,
   'agent-queue': 4,
+  'active-work': 5,
 }
 
 export const daysFor = (id: string) => DAYS[id] ?? 8

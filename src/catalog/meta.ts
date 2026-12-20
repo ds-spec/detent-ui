@@ -1,4 +1,4 @@
-import { UNLISTED } from './unlisted'
+import { BY_LINK, UNLISTED } from './unlisted'
 
 export type Tag = 'New' | 'Live' | 'Keyboard'
 export type Feel = 'press' | 'drag' | 'type' | 'stream' | 'approve'
@@ -1915,9 +1915,40 @@ const ALL: Entry[] = [
       '`onHoldChange` tells you when someone is looking at the open list, so you can pause the agent; `paused` says so in the footer.',
     ],
   },
+  {
+    id: 'active-work',
+    name: 'Active work',
+    short: 'Today’s goals on your composer, and what your agents are asking',
+    category: 'agents',
+    feel: ['press', 'drag', 'type'],
+    tags: ['New', 'Keyboard', 'Live'],
+    line: 'A tray on top of your composer for someone running many agent threads. The bar shows the day as one segment per goal, filled by the thread working on it, and when an agent needs a decision its question rises above the bar with the answers, so you reply without leaving the conversation.',
+    details: [
+      'Pass `goals`, the `threads` working on them and any `runs` in the background. Each segment fills with its thread’s `progress`: blue moving, amber waiting on you, red stopped, grey shipped.',
+      'A thread with an `ask` puts its question in the lane above the bar. Press an answer, or 1 to 9, and the segment turns blue at once; the next question takes its place, with “1 of 3” when there are more.',
+      'With `onReply` you can answer in your own words (R), and asks without `choices` are answered that way. Later (H) moves a question to the back until you have answered another.',
+      'Open the list with the bar or ⌘J: tick goals, drag or ⌥↑↓ to reorder, see each thread’s current `step`, and paste a list to add one goal per line.',
+      '`offline` greys the tray and holds answers. Follows light and dark, and reduced motion makes every change instant.',
+    ],
+    keys: [
+      ['1 – 9', 'Answer the question'],
+      ['R', 'Reply in your own words'],
+      ['H', 'Answer later'],
+      [']', 'Next question'],
+      ['O', 'Open the thread'],
+      ['⌘J', 'Open or close the list'],
+      ['↑ ↓ / J K', 'Move through the list'],
+      ['Space', 'Tick a goal'],
+      ['⌥↑ ⌥↓', 'Reorder'],
+      ['Esc', 'Close the list'],
+    ],
+  },
 ]
 
 export { UNLISTED }
+
+/* Unlisted pieces that still install by name (see BY_LINK) */
+export const BY_LINK_ENTRIES: Entry[] = ALL.filter((e) => BY_LINK.has(e.id))
 
 export const ENTRIES: Entry[] = ALL.filter((e) => !UNLISTED.has(e.id))
 

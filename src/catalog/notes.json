@@ -1024,5 +1024,27 @@
     "open": "Opens the stack into a list from outside.",
     "defaultOpen": "Starts as a list.",
     "onOpenChange": "Called when the stack opens or closes."
+  },
+  "active-work": {
+    "goals": "Today’s goals in order: `id`, `title`, the `thread` working on it, and `shipped`.",
+    "threads": "The agent threads: `id`, `name`, `status`, `progress` from 0 to 1, the `step` it is on now, and an `ask` with a `question` and optional `choices`.",
+    "runs": "Other work in the background: `id`, `title`, `status` and `seconds` so far. They count up live.",
+    "onAnswer": "Called with the thread and the choice someone picked. The tray marks it answered at once; clear the `ask` when the agent moves on. Answers go out straight away, so mark a choice `risky` when it is hard to undo: it is never the dark button and has no number key.",
+    "onReply": "Called with the thread and what someone typed. Adds Reply to the ask, and is the only way to answer an ask without choices.",
+    "onGoalsChange": "Called with the new list after a tick, a drag, ⌥↑↓ (Move up or down on touch), goals added or pasted, or a goal removed (Delete, with Undo or ⌘Z for six seconds). Without it, the list is read-only.",
+    "onOpenThread": "Called with a thread’s id from its row, its name in the ask lane, or O.",
+    "onOpenRun": "Called with a run’s id. Makes the running rows clickable.",
+    "open": "Opens the goal list from outside.",
+    "defaultOpen": "Starts with the list open.",
+    "onOpenChange": "Called when the list opens or closes, including ⌘J.",
+    "label": "The name of the list, \"Today\" by default.",
+    "offline": "Greys the tray, stops the run timers and holds answers until you are back.",
+    "highlight": "A thread id to light up its goal row and segment, so a sidebar can point at it.",
+    "onStartGoal": "Called with a goal’s id when someone presses Start on a goal that has no thread yet. Start a thread for it and set the goal’s thread. Without it, such goals read “Waiting for a thread”.",
+    "onFloatResize": "Called with the height of the floating list and ask strip. Add it to your scroller’s bottom padding so the last message can scroll clear of them.",
+    "onHighlight": "Called with the thread under the pointer or focus in the tray, or null, so a sidebar can light it up too.",
+    "pinned": "Keeps the list open with its bar on top, for a Home page or a Today document instead of a composer. The tray can’t be folded.",
+    "children": "Your composer. The tray sits on top of it as one surface.",
+    "ref": "`answer(thread, choice)`, `reply(thread, text)`, `add(list)` (one goal per line), `open()` and `close()`, for demos and agents."
   }
 }

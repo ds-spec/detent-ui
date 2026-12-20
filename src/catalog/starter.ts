@@ -19,6 +19,7 @@ const VERSIONS: Record<string, string> = {
 
 const HOME: Record<string, { path: string; ai: string }> = {
   detent: { path: '/chat', ai: 'the agent' },
+  ivo: { path: '/ivo', ai: 'Ivo' },
 }
 
 const json = (v: unknown) => `${JSON.stringify(v, null, 2)}\n`

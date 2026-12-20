@@ -1,6 +1,7 @@
 import registry from '@pro-registry'
 import { SITE } from './pro'
 import type { RegistryItem } from './registry'
+import { BY_LINK } from './unlisted'
 
 type Stored = Omit<RegistryItem, 'files'> & { files?: (Omit<RegistryItem['files'][number], 'content'> & { content?: string; shared?: number })[] }
 
@@ -15,7 +16,9 @@ export function proIndex() {
     $schema: 'https://ui.shadcn.com/schema/registry.json',
     name: 'detent-pro',
     homepage: SITE,
-    items: Object.values(items).map(({ files, ...rest }) => ({ ...rest, files: (files ?? []).map(({ path, type, target }) => ({ path, type, target })) })),
+    items: Object.values(items)
+      .filter((it) => !BY_LINK.has(it.name))
+      .map(({ files, ...rest }) => ({ ...rest, files: (files ?? []).map(({ path, type, target }) => ({ path, type, target })) })),
   }
 }
 

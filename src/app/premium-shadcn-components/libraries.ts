@@ -1,7 +1,7 @@
 export const CHECKED = '22 Nov 2026'
 export const CHECKED_ISO = '2026-11-22'
 /* A partial re-check of prices only; the rest of the table stays as read on CHECKED. */
-export const RECHECKED = { date: '15 Dec 2026', iso: '2026-12-15', names: 'Aceternity UI Pro, Magic UI Pro, Tailark and shadcn.io' }
+export const RECHECKED = { date: '18 Dec 2026', iso: '2026-12-18', names: 'shadcnblocks, shadcn studio, Aceternity UI Pro, Tailark, shadcn.io and Magic UI Pro' }
 
 export type Library = {
   id: string
@@ -36,12 +36,11 @@ export const LIBRARIES: Library[] = [
     url: 'https://www.shadcnblocks.com',
     bestFor: 'The biggest catalog of marketing and app blocks',
     price: 'From $149',
-    sale: '$89 with a 40% off code',
     model: 'One-time',
     free: 'Free blocks with an account',
-    components: '2,241+',
-    blocks: '2,697+',
-    templates: '22, on the $299 and $399 plans',
+    components: '2,785+',
+    blocks: '4,029+',
+    templates: '23, on the $299 and $399 plans',
     code: 'shadcn CLI or copy and paste',
     licence: 'Unlimited end products, client work allowed, no reselling',
     updates: 'Lifetime',
@@ -60,7 +59,7 @@ export const LIBRARIES: Library[] = [
     url: 'https://shadcnstudio.com',
     bestFor: 'Teams that design in Figma first',
     price: 'From $219',
-    sale: '$99 on the Basic plan',
+    sale: '$149 on the Basic plan',
     model: 'One-time',
     free: '57 blocks, free components and a theme generator',
     components: '1,000+ across all plans',

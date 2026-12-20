@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import { PRO_BLOCKS } from '@/catalog/effort'
-import { PRO_COMPONENTS } from '@/catalog/pro'
-import { TEMPLATE_COUNT, TEMPLATE_NAMES } from '@/catalog/templates'
+import { PLANS, PRO_COMPONENTS } from '@/catalog/pro'
+import { TEMPLATE_COUNT } from '@/catalog/templates'
 import { CONTACT } from '@/catalog/trust'
-import { COUNTS } from '@/catalog/counts'
+import { COUNTS, allTemplates } from '@/catalog/counts'
 import { BigBuy, BuyBar, BuyNote, BuyProvider } from '@/site/pro/Buy'
 import { Builds } from '@/site/pro/Builds'
 import { MakerLine, PricingCards, StudioLine } from '@/site/pro/Cards'
@@ -25,7 +25,7 @@ import { SitePage } from '@/site/sheets'
 export const metadata: Metadata = page({
   title: 'Detent Pro: Premium shadcn Components for AI Apps',
   absolute: true,
-  description: `${PRO_COMPONENTS.length} React components, ${PRO_BLOCKS.length} whole screens and ${TEMPLATE_COUNT} (${TEMPLATE_NAMES}), installed as source you own. One payment, for life.`,
+  description: `Detent Pro is $${PLANS[0].price}, paid once: ${PRO_COMPONENTS.length} React components, ${PRO_BLOCKS.length} whole screens and ${TEMPLATE_COUNT} for AI apps, installed as source you own. Every update for life.`,
   path: '/pro',
 })
 
@@ -45,7 +45,7 @@ const FAQ: [string, string][] = [
   ['Can my coding agent do it for me?', 'Yes, that’s how Detent is made to be used. Copy the prompt under Set up once into Claude Code, Cursor or Codex and it connects Pro. Then say what you’re building. Every piece has a page written for agents, with where it goes, a working example and its props, so your agent places it well instead of guessing.'],
   ['Can my team share one licence?', 'A licence is for one person, so each person building with it needs their own. Your keys work in CI and shared repos.'],
   ['What if I get stuck?', `Write to ${CONTACT}. You’ll hear back from the person who built it.`],
-  ['Why no refunds?', `Pro is source code. Once it’s in your project it can’t be handed back. That’s why everything is live on this site first: every Pro screen and both templates run here, ${COUNTS.free} components are free to install. If something doesn’t work in your project, email me and I’ll fix it.`],
+  ['Why no refunds?', `Pro is source code. Once it’s in your project it can’t be handed back. That’s why everything is live on this site first: every Pro screen and ${allTemplates()} run here, ${COUNTS.free} components are free to install. If something doesn’t work in your project, email me and I’ll fix it.`],
   ['How do I check it fits my project before buying?', 'Install a free component into your app (one command), then open the live template and try any Pro screen here. If the free one works in your setup, Pro will too. They’re built the same way.'],
 ]
 

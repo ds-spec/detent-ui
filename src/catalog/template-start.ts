@@ -22,6 +22,13 @@ const model = (was: string) => `import { anthropic } from '@ai-sdk/anthropic'
 model: anthropic('claude-sonnet-5-5'), // was ${was}`
 
 export const START: Record<string, Step[]> = {
+  ivo: [
+    { title: 'Install it', line: 'The workspace lands in components/detent/templates/ivo, with its page at app/ivo. It needs React 19, the Next.js App Router and Tailwind v4.', file: 'app/ivo/page.tsx' },
+    { title: 'Open it', line: 'Run your app and go to /ivo. It runs on demo data with no keys. Add ?state=loading, empty, error or limit to the address to see every page in that state.' },
+    { title: 'Put in your data', line: 'Tasks, skills, spend and the agent’s name are in data.ts; projects in Projects.tsx; connectors and what the agent may read and write in Apps.tsx.', file: 'components/detent/templates/ivo/data.ts' },
+    { title: 'Connect your agent', line: 'A new task plays a script. Stream your agent’s steps into the task instead, and set a step to ask when it needs a yes: the task page, the ring, the sidebar and the limit all read the same steps.', file: 'components/detent/templates/ivo/Workspace.tsx' },
+    { title: 'Make it your product', line: 'Colours, radii and motion come from system.ts, and every page takes them from there. The README lists everything to replace before launch.', file: 'components/detent/templates/ivo/system.ts' },
+  ],
   detent: [
     { title: 'Install it', line: 'The workspace lands as pages in app/chat (a new chat, each session at its own address, and Automations) with its agent’s AI route at app/api/detent. The workspace itself goes in components/detent/templates/detent. First time? Set up the Pro registry once, as on the Pro page under Set up once.', code: 'npx shadcn add @detent-pro/template-detent' },
     { title: 'Open it', line: 'Run your app and go to /chat. Every session has its own URL, so links, refresh and the back button work. Ask it anything: the agent searches, reads and answers with sources, and asks before it runs a command. It answers from a script until you give it a model, so it runs with no key.' },

@@ -2,7 +2,10 @@ import { existsSync, statSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { BLOCKS } from '@/catalog/blocks'
-import { ENTRIES } from './meta'
+import { BY_LINK_ENTRIES, ENTRIES } from './meta'
+
+/* What the Pro registry can build: every listed piece, plus the unlisted ones sent by name */
+const INSTALLABLE = [...ENTRIES, ...BY_LINK_ENTRIES]
 import { FILES } from './source'
 import { FREE_BLOCKS, PRO_SCREENS, SITE, isProBlock, isProComponent, isProScreens } from './pro'
 import { TEMPLATES } from './templates'
@@ -39,7 +42,7 @@ export function freeNames() {
 export const isProName = (name: string) => isProComponent(name) || isProBlock(name) || name.startsWith('template-') || isProScreens(name)
 
 export function proNames() {
-  return [...ENTRIES.filter((e) => isProComponent(e.id)).map((e) => e.id), ...BLOCKS.filter((b) => isProBlock(b.id)).map((b) => b.id), ...TEMPLATES.map((t) => `template-${t.id}`), ...PRO_SCREENS.map((s) => s.id)].filter((n) => !!FILES[n]?.length)
+  return [...INSTALLABLE.filter((e) => isProComponent(e.id)).map((e) => e.id), ...BLOCKS.filter((b) => isProBlock(b.id)).map((b) => b.id), ...TEMPLATES.map((t) => `template-${t.id}`), ...PRO_SCREENS.map((s) => s.id)].filter((n) => !!FILES[n]?.length)
 }
 
 export const brand = (text: string) =>
@@ -206,7 +209,7 @@ const describe = (name: string) => {
     const t = TEMPLATES.find((x) => `template-${x.id}` === name)
     return { title: t?.name ?? name.slice(9), description: lead(name.slice(9), t?.line ?? 'A Detent template.'), type: 'registry:block' }
   }
-  const e = ENTRIES.find((x) => x.id === name)
+  const e = INSTALLABLE.find((x) => x.id === name)
   if (e) return { title: e.name, description: lead(e.id, e.line), type: 'registry:component' }
   const b = BLOCKS.find((x) => x.id === name)
   if (b) return { title: b.name, description: lead(b.id, b.line), type: 'registry:block' }
@@ -218,7 +221,7 @@ function agentFields(name: string): Pick<RegistryItem, 'docs' | 'categories' | '
   if (name.startsWith('template-')) return { meta: { tier: 'pro' } }
   const s = PRO_SCREENS.find((x) => x.id === name)
   if (s) return { docs: `Drops into the ${s.starter} (${s.repo}): the files land in components/workspace and replace screens.tsx. Notes: components/workspace/${name}.md`, meta: { tier: 'pro', starter: s.repo } }
-  const e = ENTRIES.find((x) => x.id === name)
+  const e = INSTALLABLE.find((x) => x.id === name)
   const kind = e ? 'components' : 'blocks'
   const tier = (e ? isProComponent(name) : isProBlock(name)) ? 'pro' : 'free'
   const g = GUIDE[name]

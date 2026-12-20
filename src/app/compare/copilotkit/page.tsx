@@ -176,6 +176,7 @@ const C: ComparePage = {
   ],
   next: [
     { label: 'Try the free agent status', href: '/components/agent-status' },
+    { label: 'Six CopilotKit alternatives compared', href: '/guides/copilotkit-alternatives' },
     { label: 'Agent approval UI guide', href: '/guides/ai-agent-approval-ui' },
     { label: 'assistant-ui vs Detent', href: '/compare/assistant-ui' },
   ],

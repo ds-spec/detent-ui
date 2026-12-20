@@ -41,6 +41,10 @@ const articleGraph = () => ({
 /* Shown on the page and sent as FAQPage schema, word for word. */
 const FAQ = [
   {
+    q: 'Which React components show an agent’s tool calls and ask a person to approve them?',
+    a: 'assistant-ui has tool approvals, CopilotKit has the useHumanInTheLoop hook, shadcn/ui AI Elements has a Confirmation component, signoff-ui reviews a coding agent’s changes, and Detent has a free Tool call component plus an Agent chat block (Pro) that draws the whole request. All of them still need the server to hold the tool until a person answers.',
+  },
+  {
     q: 'Is needsApproval deprecated in the AI SDK?',
     a: 'Yes. AI SDK 7 deprecates needsApproval on tool() and dynamicTool(). Existing code still runs, but approval now goes in the toolApproval option of streamText, generateText or ToolLoopAgent.',
   },
@@ -59,6 +63,7 @@ const FAQ = [
 ]
 
 const SECTIONS = [
+  { id: 'options', name: 'Components that ask' },
   { id: 'mark', name: 'Mark the tool' },
   { id: 'migrate', name: 'Coming from needsApproval' },
   { id: 'ask', name: 'Ask in the chat' },
@@ -90,6 +95,43 @@ const Note = ({ n }: { n: number }) => (
   </sup>
 )
 const Lead = ({ children }: { children: ReactNode }) => <span className="font-medium text-ink">{children}</span>
+
+/* The React options for the approval step, ours included, each checked on its own docs page on Dec 18, 2026. */
+const OPTIONS: { name: string; href: string; piece: string; fit: string; licence: string; ours?: boolean }[] = [
+  { name: 'assistant-ui', href: 'https://www.assistant-ui.com/docs/tools/tool-approvals', piece: 'Tool approvals', fit: 'A full chat runtime: the server emits the request and your tool UI renders it.', licence: 'MIT' },
+  { name: 'CopilotKit', href: 'https://docs.copilotkit.ai/reference/v2/hooks/useHumanInTheLoop', piece: 'useHumanInTheLoop hook', fit: 'Agents that act inside your app: the hook pauses the agent until the person answers.', licence: 'MIT' },
+  { name: 'shadcn/ui AI Elements', href: 'https://ui.shadcn.com/docs/ai-elements/base/confirmation', piece: 'Confirmation component', fit: 'A copy-in yes or no for a tool call, styled like the rest of shadcn/ui.', licence: 'MIT' },
+  { name: 'signoff-ui', href: 'https://signoff-ui.vercel.app/', piece: 'Change review and approval', fit: 'Coding agents: review the files an agent changed, hunk by hunk, then approve.', licence: 'MIT' },
+  { name: 'Detent', href: '/components/tool-call', piece: 'Tool call (free), Agent chat block (Pro)', fit: 'The request with the amount and the reason, a second press for money, and the run beside the chat, on AI SDK useChat.', licence: 'MIT / Pro', ours: true },
+]
+
+function Options() {
+  return (
+    <ul className="mt-7 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+      {OPTIONS.map((o) => (
+        <li key={o.name} className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[1fr_1.6fr]">
+          <span>
+            {o.ours ? (
+              <Link href={o.href} className={`${A} text-[15px] text-ink`}>
+                {o.name}
+              </Link>
+            ) : (
+              <a href={o.href} className={`${A} text-[15px] text-ink`} target="_blank" rel="noreferrer">
+                {o.name}
+              </a>
+            )}
+            <span className="block text-[13.5px] leading-[22px] text-ink-3">
+              <span className="sr-only">: </span>
+              {o.piece} · {o.licence}
+              <span className="sr-only">. </span>
+            </span>
+          </span>
+          <span className="text-[14.5px] leading-[23px] text-ink-2">{o.fit}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -143,6 +185,9 @@ export default async function GuideApprovals() {
             <p className={`${P} mt-0`}>
               An agent that can refund an order, send an email or delete a record should <Em>ask</Em> first. With AI SDK 7 that takes three small changes: name the tool in <Code>toolApproval</Code> on the server, show the request in the chat, and send the answer back.
             </p>
+            <p className={P}>
+              <Lead>Short answer:</Lead> the approval itself has to live on the server, whichever library draws it. For the screen, assistant-ui, CopilotKit, shadcn/ui AI Elements, signoff-ui and Detent each have a ready-made piece; <a href="#options" className={A}>the five are compared below</a>. The rest of this guide wires it up with AI SDK 7.
+            </p>
             <p className={P}>The demo below is the real thing. Ask about order #4471: the agent looks it up, then the refund stops and waits for you. Money takes a second press, and a no sends it looking for another way.</p>
           </div>
 
@@ -151,6 +196,14 @@ export default async function GuideApprovals() {
           </figure>
 
           <div className="mx-auto max-w-[676px]">
+            <Section id="options" title="React components that ask before a tool runs">
+              <p className={P}>
+                Each of these shows a waiting tool call and sends back a yes or a no. None of them makes the decision safe on its own: the server has to hold the call, which is what the rest of this guide sets up. We make Detent, so read its row with that in mind.
+              </p>
+              <Options />
+              <p className="mt-4 text-[13.5px] leading-[22px] text-ink-3">Checked on each library’s own docs, Dec 18, 2026.</p>
+            </Section>
+
             <Section id="mark" title="Mark the tool">
               <p className={P}>
                 Tools that only read run as usual. The refund is named in <Code>toolApproval</Code> with <Code>{"'user-approval'"}</Code>, so when the model calls it, the stream ends with the call waiting instead of running <Code>execute</Code>. The model can still <Em>propose</Em> the refund; only a person can carry it out. The <Code>reason</Code> travels with the request, so the chat can show why it needs a yes.

@@ -16,6 +16,7 @@ const { TEMPLATES } = await jiti.import('../src/catalog/templates.ts')
 const { DOCS } = await jiti.import('../src/catalog/docs.ts')
 const { TOPICS } = await jiti.import('../src/catalog/topics.ts')
 const { GUIDES } = await jiti.import('../src/catalog/guides.ts')
+const { BLOCK_ARTICLES } = await jiti.import('../src/catalog/block-articles.ts')
 
 const PRO = path.join(root, 'src/pro')
 const seen = new Map()
@@ -51,6 +52,16 @@ function keyed(file, id, block) {
   }
 }
 
+/** Last commit date touching one `{ id: '…', … }` entry of a catalog list (meta.ts, blocks.ts), from its id line to the
+    entry's closing `  },`: the name, lines, details and props its page shows. Empty when git can't find it. */
+function listed(file, id) {
+  try {
+    return execFileSync('git', ['log', '-1', '--format=%cs', '-s', '-L', `/^    id: '${id}',/,/^  },/:${file}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim().split('\n')[0] ?? ''
+  } catch {
+    return ''
+  }
+}
+
 function piece(id) {
   const own = (FILES[id] ?? []).map((f) => path.join('src/lab', f))
   const examples = [`src/lab/examples/${id}.tsx`, `src/pro/examples/${id}.tsx`].filter((p) => existsSync(path.join(root, p)))
@@ -60,8 +71,10 @@ function piece(id) {
 }
 
 const days = {}
-for (const e of ENTRIES) days[`/components/${e.id}`] = piece(e.id)
-for (const b of BLOCKS) days[`/blocks/${b.id}`] = piece(b.id)
+// A page also moves when its own catalog entry changes, and a block's when its long read (block-articles.ts) does.
+for (const e of ENTRIES) days[`/components/${e.id}`] = newest([piece(e.id), listed('src/catalog/meta.ts', e.id)])
+for (const b of BLOCKS)
+  days[`/blocks/${b.id}`] = newest([piece(b.id), listed('src/catalog/blocks.ts', b.id), BLOCK_ARTICLES[b.id] ? keyed('src/catalog/block-articles.ts', b.id, true) : ''])
 for (const t of TEMPLATES) days[`/templates/${t.id}`] = newest([piece(`template-${t.id}`), latest(['src/catalog/templates.ts'])])
 
 const under = (prefix) => newest(Object.entries(days).filter(([p]) => p.startsWith(prefix)).map(([, d]) => d))
@@ -75,11 +88,23 @@ days['/docs'] = latest(['src/app/docs', 'src/catalog/agent.ts'])
 for (const p of ['/changelog', '/system', '/licence', '/refunds', '/terms', '/privacy']) days[p] = latest([`src/app${p}`, 'src/catalog/trust.ts'])
 // Pages that had no date of their own and fell back to the last release, which told crawlers a new page was old.
 days['/about'] = latest(['src/app/about', 'src/catalog/facts.ts', 'src/site/quotes.ts', 'src/site/trust'])
-for (const t of TOPICS) days[t.path] = latest([`src/app${t.path}`, 'src/catalog/topics.ts', 'src/site/topic'])
-for (const g of GUIDES) days[g.path] = latest([`src/app${g.path}`, 'src/catalog/guides.ts'])
+/** Last commit date touching one entry of a list of `{ path: '…', … }` objects (topics.ts, guides.ts), from its
+    path line to the entry's closing `  },`, so editing one topic or guide doesn't move the others' dates. */
+function entry(file, p) {
+  const re = `/^    path: '${p.replace(/[/.]/g, (c) => '\\' + c)}',/,/^  },/:${file}`
+  try {
+    return execFileSync('git', ['log', '-1', '--format=%cs', '-s', '-L', re], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim().split('\n')[0] || latest([file])
+  } catch {
+    return latest([file])
+  }
+}
+for (const t of TOPICS) days[t.path] = newest([latest([`src/app${t.path}`, 'src/site/topic']), entry('src/catalog/topics.ts', t.path)])
+for (const g of GUIDES) days[g.path] = newest([latest([`src/app${g.path}`]), entry('src/catalog/guides.ts', g.path)])
 days['/guides'] = newest([...GUIDES.map((g) => days[g.path]), latest(['src/app/guides/page.tsx', 'src/app/guides/Index.tsx'])])
 days['/tools/spring-animation-generator'] = latest(['src/app/tools/spring-animation-generator', 'src/site/tools/spring', 'src/lab/lib/motion.ts'])
 for (const p of ['/studio', '/agencies']) days[p] = latest([`src/app${p}`, `src/site${p}`])
+// The compare pages had no date and fell back to the last release.
+for (const p of ['/compare/assistant-ui', '/compare/copilotkit']) days[p] = latest([`src/app${p}`, 'src/app/compare/Compare.tsx'])
 
 const clean = Object.fromEntries(Object.entries(days).filter(([, d]) => d).sort(([a], [b]) => a.localeCompare(b)))
 writeFileSync(out, `${JSON.stringify(clean, null, 2)}\n`)

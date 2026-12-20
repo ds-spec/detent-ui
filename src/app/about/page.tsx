@@ -5,10 +5,11 @@ import { CONTACT, updated } from '@/catalog/trust'
 import { LegalPage, List, P } from '@/site/trust/Legal'
 import { VOICES } from '@/site/quotes'
 import { JsonLd, NAME, page, url } from '@/site/seo'
+import { PLANS } from '@/catalog/pro'
 
 export const metadata: Metadata = page({
   title: 'About Detent UI: who builds it, what it costs, and the facts',
-  description: 'Detent UI is a React component library for AI products, built by Deep in India and live since October 2026. Prices, counts, policies and contact, in one place.',
+  description: `Detent UI is a React component library for AI products, built by Deep in India, live since October 2026. Free components are MIT; Pro is $${PLANS[0].price}, paid once.`,
   path: '/about',
   image: '/opengraph-image',
 })
