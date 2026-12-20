@@ -4,7 +4,6 @@
  * The site bar: flat and quiet, so the page does the talking.
  *   left   the mark and name, then plain links. Hover a link, or stand on its page, and a short
  *          dithered bar prints under it: the same ordered dots as the headline's "expensive"
- *   then   Work with us, a plain link with a soft New tag
  *   right  GitHub, search and theme as quiet icons, then Sign in and one black Get Pro, all 8px apart
  * Clear over the page at the top; once it scrolls, the page colour and a hairline come in under it.
  * On a phone: the mark, search and a menu that holds everything else.
@@ -20,7 +19,6 @@ import { AI_SDK, FIRST_BLOCK, FIRST_COMPONENT } from '@/catalog/site'
 import { ArrowRight, Search } from '@/lab/icons'
 import { buttonLook } from '@/ui/look'
 import { Mark, ThemeButton } from './parts'
-import { DitherWord } from './Dither'
 import { useSite } from './Providers'
 import { UserMenu } from './UserMenu'
 import { MobileBuy, PromoStrip } from './Promo'
@@ -35,23 +33,11 @@ const NAV = [
   ...(AI_SDK ? [{ href: '/ai-sdk', section: '/ai-sdk', label: 'AI SDK' }] : []),
   { href: '/pro', section: '/pro', label: 'Pricing' },
 ]
-const STUDIO = { href: '/studio', section: '/studio', label: 'Work with us' }
 
 const here = (section: string, path: string) => path.startsWith(section)
 const ICON = buttonLook({ variant: 'ghost', icon: true }).className
 const ICON_LOOK = { 'data-variant': 'ghost' } as const
 const GO = buttonLook({ variant: 'primary', trail: true, extra: 'group/go hidden sm:inline-flex' })
-
-/** The New tag on the studio link: the word printed in blue dots, like the headline's "expensive". */
-function NewTag() {
-  return (
-    <span className="rounded-full bg-[color-mix(in_oklch,var(--accent)_12%,transparent)] px-1.5 text-[11px] font-semibold leading-[17px] tracking-[0.01em]">
-      <DitherWord color="var(--accent)" cell={1}>
-        New
-      </DitherWord>
-    </span>
-  )
-}
 
 /**
  * A short bar of ordered dots under a link: hidden until hover, there to stay on the current page.
@@ -95,7 +81,6 @@ export function Header() {
   }, [menu])
 
   const link = (on: boolean) => `group/link ring-focus relative flex h-9 items-center rounded-[8px] px-3 text-[14px] tracking-[-0.005em] transition-colors duration-150 ${on ? 'text-ink' : 'text-ink-3 hover:text-ink'}`
-  const studioOn = here(STUDIO.section, path)
 
   return (
     <>
@@ -119,11 +104,6 @@ export function Header() {
                 </Link>
               )
             })}
-            <Link href={STUDIO.href} data-cta="nav-studio" aria-current={studioOn ? 'page' : undefined} className={`${link(studioOn)} gap-2`}>
-              {STUDIO.label}
-              <NewTag />
-              <DitherBar on={studioOn} />
-            </Link>
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
@@ -179,7 +159,7 @@ function Menu({ path, onClose }: { path: string; onClose: () => void }) {
   const reduce = useReducedMotion()
   const router = useRouter()
   const stars = useStars()
-  useEffect(() => [...NAV, STUDIO].forEach((n) => router.prefetch(n.href)), [router])
+  useEffect(() => NAV.forEach((n) => router.prefetch(n.href)), [router])
   const row = (on: boolean) => `ring-focus flex h-12 items-center justify-between rounded-[12px] px-3.5 text-[17px] tracking-[-0.01em] hover:bg-[var(--line)] active:bg-[var(--line)] ${on ? 'text-ink' : 'text-ink-2'}`
   return (
     <motion.nav
@@ -196,10 +176,6 @@ function Menu({ path, onClose }: { path: string; onClose: () => void }) {
           {n.label}
         </Link>
       ))}
-      <Link href={STUDIO.href} data-cta="menu-studio" onClick={onClose} aria-current={here(STUDIO.section, path) ? 'page' : undefined} className={row(here(STUDIO.section, path))}>
-        {STUDIO.label}
-        <NewTag />
-      </Link>
       <a href={`https://github.com/${REPO}`} target="_blank" rel="noopener noreferrer" className={row(false)}>
         <span className="flex items-center gap-3">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden>

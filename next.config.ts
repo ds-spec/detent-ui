@@ -6,6 +6,9 @@ const proServer = existsSync("src/pro/server.ts") ? "./src/pro/server.ts" : "./s
 const proRegistry = existsSync(".detent/pro-registry.json") ? "./.detent/pro-registry.json" : "./src/locked/pro-registry.json";
 
 const nextConfig: NextConfig = {
+  // The day this build was made: what's New, and its order first, is judged against it (src/catalog/fresh.ts), so the
+  // server and the browser agree and a prerendered page never reorders after load.
+  env: { NEXT_PUBLIC_BUILT_DAY: new Date().toISOString().slice(0, 10) },
   serverExternalPackages: ['@libsql/client', 'libsql'],
   skipTrailingSlashRedirect: true,
   async rewrites() {

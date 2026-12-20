@@ -5,6 +5,8 @@ import type { ReactNode } from 'react'
 import { usePeek } from '../exhibit/Rail'
 import type { RailGroup, RailItem } from '../exhibit/Rail'
 import { Tooltip } from '@/ui/Hint'
+import { NewTag } from '../NewTag'
+import { newFirst } from '@/catalog/fresh'
 
 export const STRIP_W = 248
 export const STRIP_GAP = 8
@@ -13,9 +15,12 @@ const ROW = 28
 type Row = { item: RailItem; n: number; first: boolean }
 
 export function Strip({ groups, current, onPick, preview, label = 'Components', open, onHide }: { groups: RailGroup[]; current: string; onPick: (id: string) => void; preview?: (id: string, onReady: () => void) => ReactNode; label?: string; open: boolean; onHide: () => void }) {
-  const all = groups.flatMap((g) => g.items)
+  /* Pieces launched in the last two weeks carry New, from the changelog's dates */
+  const shelf = label === 'Blocks' ? 'blocks' : label === 'Templates' ? 'templates' : label === 'Components' ? 'components' : null
+  const sorted = shelf ? groups.map((g) => ({ ...g, items: newFirst(g.items, (x) => `/${shelf}/${x.id}`) })) : groups
+  const all = sorted.flatMap((g) => g.items)
   const number = new Map(all.map((x, i) => [x.id, i + 1]))
-  const rows: Row[] = groups.flatMap((g) => g.items.map((item, i) => ({ item, n: number.get(item.id) ?? 0, first: i === 0 })))
+  const rows: Row[] = sorted.flatMap((g) => g.items.map((item, i) => ({ item, n: number.get(item.id) ?? 0, first: i === 0 })))
   const { aim, leave, card } = usePeek(all, preview)
   const [hover, setHover] = useState<string | null>(null)
 
@@ -78,7 +83,9 @@ export function Strip({ groups, current, onPick, preview, label = 'Components', 
               <span aria-hidden className={`absolute left-0 top-1/2 h-px -translate-y-1/2 transition-[width,background-color] duration-200 [transition-timing-function:cubic-bezier(0.2,0.9,0.25,1)] ${here ? 'w-[34px] bg-[var(--accent)]' : lit ? 'w-[34px] bg-ink' : first ? 'w-[16px] bg-ink-3' : 'w-[11px] bg-ink-3/60'}`} />
               <span className={`flex min-w-0 flex-1 items-baseline gap-2.5 pl-[22px] transition-[transform,color] duration-200 [transition-timing-function:cubic-bezier(0.2,0.9,0.25,1)] ${lit ? 'translate-x-[18px]' : ''} ${here ? 'text-[var(--accent-ink)]' : lit ? 'text-ink' : 'text-ink-2'}`}>
                 <span className={`tnum w-5 shrink-0 text-[12px] ${lit ? '' : 'text-ink-3'}`}>{String(n).padStart(2, '0')}</span>
-                <span className="truncate pr-6 text-[13.5px]">{item.name}</span>
+                <span className="truncate text-[13.5px]">{item.name}</span>
+                {shelf && <NewTag href={`/${shelf}/${item.id}`} className="self-center" />}
+                <span className="w-6 shrink-0" />
               </span>
             </button>
           )

@@ -1,6 +1,8 @@
 'use client'
 
 import { useLayoutEffect, useRef, useState } from 'react'
+import { NewTag } from '../NewTag'
+import { newFirst } from '@/catalog/fresh'
 import type { ComponentType, ReactNode } from 'react'
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'motion/react'
@@ -58,7 +60,7 @@ export function Library({ shelf }: { shelf: Shelf }) {
   const [plan, setPlan] = useState<'all' | 'free' | 'pro'>('all')
   const cards = shelf === 'components' ? COMPONENT_CARDS : shelf === 'blocks' ? BLOCK_CARDS : []
   const shown = cards.filter((c) => plan === 'all' || (plan === 'pro') === c.pro)
-  const sections = (shelf === 'components' ? COMPONENT_GROUPS : BLOCK_GROUPS).map((g) => ({ ...g, cards: shown.filter((c) => c.group === g.id) }))
+  const sections = (shelf === 'components' ? COMPONENT_GROUPS : BLOCK_GROUPS).map((g) => ({ ...g, cards: newFirst(shown.filter((c) => c.group === g.id), (c) => c.href) }))
   const pro = cards.filter((c) => c.pro).length
 
   return (
@@ -86,7 +88,7 @@ export function Library({ shelf }: { shelf: Shelf }) {
 
       {shelf === 'templates' ? (
         <div aria-label="Templates" className="mt-12 flex flex-col gap-3 sm:mt-16">
-          {TEMPLATES.map((t) => (
+          {newFirst(TEMPLATES, (t) => `/templates/${t.id}`).map((t) => (
             <TemplateCard key={t.id} t={t} />
           ))}
         </div>
@@ -159,7 +161,9 @@ function Tile({ card, shelf }: { card: Card; shelf: Shelf }) {
           {card.pro && <span className="absolute right-2.5 top-2.5 rounded-[6px] bg-ink px-1.5 text-[11px] font-medium leading-[20px] text-surface">Pro</span>}
         </div>
         <div className="flex items-center gap-3 px-2.5 pb-1.5 pt-2.5">
-          <span className="min-w-0 flex-1 truncate text-[14px] text-ink">{card.name}</span>
+          <span className="min-w-0 truncate text-[14px] text-ink">{card.name}</span>
+          <NewTag href={card.href} />
+          <span className="flex-1" />
           <ArrowUpRight size={13} className="shrink-0 text-ink-3 opacity-0 transition-[opacity,transform] duration-200 group-hover/tile:-translate-y-px group-hover/tile:translate-x-px group-hover/tile:opacity-100" />
         </div>
       </Link>

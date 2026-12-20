@@ -16,12 +16,14 @@ export const REFUND_RULE_UPDATED = '2026-11-17'
 
 export const updated = (on = UPDATED) => new Date(`${on}T00:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 
-export type Release = { date: string; name: string; title: string; line: string; items: { label: string; href?: string; pro?: boolean }[] }
+/** update: the release changes pieces that shipped earlier, so it doesn't make them New (see fresh.ts). */
+export type Release = { date: string; name: string; title: string; line: string; update?: boolean; items: { label: string; href?: string; pro?: boolean }[] }
 
 export const RELEASES: Release[] = [
   {
     date: '2026-12-10',
     name: 'Pinned states',
+    update: true,
     title: 'Open a screen on the moment you need',
     line: 'Add ?state= to a block’s link and its demo opens frozen on one moment: running, waiting for approval, done or failed. You don’t have to wait for the story to get there. Chips under the demo switch between states, and Approve, Deny and Retry still work from each one. The prompt box menus now work from the keyboard too.',
     items: [

@@ -8,6 +8,8 @@ import { PLANS } from '@/catalog/pro'
 import { FIRST_BLOCK, FIRST_COMPONENT } from '@/catalog/site'
 import * as I from '@/lab/icons'
 import { Mark, ThemeButton } from '../parts'
+import { NewTag } from '../NewTag'
+import { newFirst } from '@/catalog/fresh'
 import { useSite } from '../Providers'
 import { ForPlan } from '../Owned'
 import { PriceNow } from '../Promo'
@@ -47,7 +49,9 @@ export function SideNext({ groups, current, onPick, preview, label = 'Components
   const { aim, leave, card } = usePeek(groups.flatMap((g) => g.items), preview)
   const words = q.trim().toLowerCase()
   const count = groups.reduce((n, g) => n + g.items.length, 0)
-  const shown = groups.map((g) => ({ ...g, items: g.items.filter((x) => !words || x.name.toLowerCase().includes(words)) })).filter((g) => g.items.length)
+  /* Pieces launched in the last two weeks carry New, from the changelog's dates, and come first in their group */
+  const shelf = label === 'Blocks' ? 'blocks' : label === 'Templates' ? 'templates' : label === 'Components' ? 'components' : null
+  const shown = groups.map((g) => ({ ...g, items: (shelf ? newFirst(g.items, (x) => `/${shelf}/${x.id}`) : g.items).filter((x) => !words || x.name.toLowerCase().includes(words)) })).filter((g) => g.items.length)
   return (
     <div className="flex min-h-0 flex-1 flex-col pr-3">
       <div className="flex h-10 items-center gap-2 pl-2">
@@ -95,7 +99,8 @@ export function SideNext({ groups, current, onPick, preview, label = 'Components
               return (
                 <button key={x.id} type="button" onClick={() => onPick(x.id)} onPointerEnter={(e) => aim(x.id, e.currentTarget)} onFocus={(e) => aim(x.id, e.currentTarget)} onBlur={leave} aria-current={on ? 'page' : undefined} className={`${row} w-full ${on ? 'bg-[var(--shell-on)] text-ink' : 'text-ink-3 hover:bg-[var(--shell-hover)] hover:text-ink active:bg-[var(--shell-on)]'}`}>
                   <span className={on ? 'text-ink' : 'text-ink-3'}>{GLYPH[x.id] ?? g.icon}</span>
-                  {x.name}
+                  <span className="min-w-0 truncate">{x.name}</span>
+                  {shelf && <NewTag href={`/${shelf}/${x.id}`} />}
                   {x.pro && <span className="ml-auto text-[11px] text-ink-3">Pro</span>}
                 </button>
               )
