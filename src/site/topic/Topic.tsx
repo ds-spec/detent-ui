@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { installCommand, isProBlock, isProComponent } from '@/catalog/pro'
 import { ENTRIES } from '@/catalog/meta'
 import { BLOCKS } from '@/catalog/blocks'
-import { countLine, type Topic } from '@/catalog/topics'
+import { countLine, topicQuestions, type Topic } from '@/catalog/topics'
 import { ArrowUpRight } from '@/lab/icons'
 import { PieceGrid } from '@/site/library/Library'
 import { CopyCommand } from '@/site/parts'
@@ -88,13 +88,21 @@ const graph = (t: Topic) => {
   }
 }
 
+const faqGraph = (qs: { q: string; a: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: qs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.split('`').join('') } })),
+})
+
 export function TopicPage({ t }: { t: Topic }) {
   const pieces = t.groups.flatMap((g) => g.pieces)
   const free = pieces.filter((p) => !isPro(p)).length
+  const qs = topicQuestions(t)
   return (
     <SitePage>
       <JsonLd data={crumbs([[t.title, t.path]])} />
       <JsonLd data={graph(t)} />
+      {qs.length > 0 && <JsonLd data={faqGraph(qs)} />}
       <div className="mx-auto max-w-[1360px] px-4 pb-40 pt-28 sm:px-8 sm:pt-32">
         <header className="max-w-[760px]">
           <h1 className="text-balance text-[clamp(30px,3.4vw,46px)] font-normal leading-[1.1] tracking-[-0.045em] text-ink">{t.title}</h1>
@@ -132,6 +140,26 @@ export function TopicPage({ t }: { t: Topic }) {
 
         <div className="mx-auto mt-6 max-w-[680px] lg:mx-0">
           <Section id="data" title="Your data, your stack" line={<Inline text={t.data} />} />
+
+          {qs.length > 0 && (
+            <Section id="questions" title="Questions">
+              <ul className="mt-5 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+                {qs.map((f) => (
+                  <li key={f.q} className="py-4">
+                    <h3 className="text-[15px] font-normal text-ink">{f.q}</h3>
+                    <p className="mt-1 text-[15px] leading-[1.6] text-ink-3">
+                      <Inline text={f.a} />
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-[14px] text-ink-2">
+                <Link href="/pro#at-a-glance" className={A}>
+                  What Pro includes
+                </Link>
+              </p>
+            </Section>
+          )}
 
           <Section id="limits" title="When to use something else">
             <ul className="mt-5 divide-y divide-[var(--line)] border-y border-[var(--line)]">

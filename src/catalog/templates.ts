@@ -108,7 +108,10 @@ const ALL: Template[] = [
 
 export const PARKED: string[] = []
 
-export const TEMPLATES: Template[] = ALL.filter((t) => !PARKED.includes(t.id))
+/** The order templates are shown in: the two apps first, Detent then Ivo, then the landing page. */
+const ORDER = ['detent', 'ivo', 'dusk']
+const rank = (id: string) => (ORDER.indexOf(id) + 1 || ORDER.length + 1)
+export const TEMPLATES: Template[] = ALL.filter((t) => !PARKED.includes(t.id)).sort((a, b) => rank(a.id) - rank(b.id))
 export const TEMPLATE_COUNT = `${TEMPLATES.length} template${TEMPLATES.length === 1 ? '' : 's'}`
 export const TEMPLATE_NAMES = [...TEMPLATES]
   .sort((a, b) => Number(b.form === 'app') - Number(a.form === 'app'))

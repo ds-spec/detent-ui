@@ -172,6 +172,18 @@ export const KIT_ALTS: typeof ALTS = [
   { name: 'Detent UI', kind: 'Finished pieces', price: 'Free + $149', ours: true },
 ]
 
+/* The same panel for the shadcnblocks alternatives guide: list prices for one person (shadcnblocks checked Dec 21, 2026;
+   the rest from premium-shadcn-components/libraries.ts, re-checked Dec 18). */
+export const BLOCK_ALTS: typeof ALTS = [
+  { name: 'shadcn.io', kind: 'Subscription', price: '$49/mo' },
+  { name: 'shadcn studio', kind: 'Figma + code', price: '$219' },
+  { name: 'Aceternity UI Pro', kind: 'Motion', price: '$249' },
+  { name: 'Magic UI Pro', kind: 'Motion', price: '$199' },
+  { name: 'Tailark', kind: 'Calm blocks', price: '$249' },
+  { name: 'shadcn/ui blocks', kind: 'Official', price: 'Free' },
+  { name: 'Detent UI', kind: 'Product pieces', price: 'Free + $149', ours: true },
+]
+
 export function AltPanel({ className = 'rounded-[8px]', rows = ALTS, label = 'After AI Elements' }: { className?: string; rows?: typeof ALTS; label?: string }) {
   return (
     <div className={`overflow-hidden bg-surface shadow-[0_0_0_1px_var(--line)] ${className}`}>
@@ -232,6 +244,14 @@ export function KitsArt() {
   return (
     <div aria-hidden className="pointer-events-none relative -mr-6 mb-8 [mask-image:linear-gradient(90deg,transparent,#000_30%)] sm:absolute sm:right-0 sm:top-7 sm:mb-0 sm:mr-0 sm:w-[56%] sm:max-w-[440px]">
       <AltPanel className="rounded-l-[8px]" rows={KIT_ALTS} label="Agent UI kits" />
+    </div>
+  )
+}
+
+export function BlocksArt() {
+  return (
+    <div aria-hidden className="pointer-events-none relative -mr-6 mb-8 [mask-image:linear-gradient(90deg,transparent,#000_30%)] sm:absolute sm:right-0 sm:top-7 sm:mb-0 sm:mr-0 sm:w-[56%] sm:max-w-[440px]">
+      <AltPanel className="rounded-l-[8px]" rows={BLOCK_ALTS} label="Instead of shadcnblocks" />
     </div>
   )
 }
@@ -374,8 +394,9 @@ export function AgentsArt({ tall = false }: { tall?: boolean }) {
   )
 }
 
-export const ART: Record<'approvals' | 'comparison' | 'migrate' | 'alternatives' | 'copilot' | 'kits' | 'stats' | 'diffs' | 'versions' | 'agents', (p: { tall?: boolean }) => React.JSX.Element> = {
+export const ART: Record<'approvals' | 'blocks' | 'comparison' | 'migrate' | 'alternatives' | 'copilot' | 'kits' | 'stats' | 'diffs' | 'versions' | 'agents', (p: { tall?: boolean }) => React.JSX.Element> = {
   approvals: ApprovalsArt,
+  blocks: BlocksArt,
   kits: KitsArt,
   stats: StatsArt,
   copilot: CopilotArt,

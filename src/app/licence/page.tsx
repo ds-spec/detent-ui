@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { COUNTS } from '@/catalog/counts'
 import { CONTACT, LICENSOR, UPDATED, updated } from '@/catalog/trust'
 import { LegalPage, List, P, Strong } from '@/site/trust/Legal'
 import { page } from '@/site/seo'
@@ -35,12 +34,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.`
 
 export default function Licence() {
-  const free = COUNTS.free
   return (
     <LegalPage
       label="Licence"
       title="Build anything with it. Just don’t sell it on."
-      intro={<p>The free components are MIT: use them however you like. Pro is yours to use in as many projects as you want, for yourself or for clients. The one thing you can’t do is pass the source on as a kit of your own.</p>}
+      intro={<p>The free components are MIT: use them however you like. Pro is yours to use in as many projects as you want, for yourself or for clients. The one thing you can’t do is pass the source on as a kit of your own. Building for clients? <Link href="/agencies" className="ring-focus rounded-[4px] text-ink underline decoration-[var(--line-strong)] underline-offset-[3px] hover:decoration-ink">Detent for agencies</Link> answers what client work it covers.</p>}
       updated={updated()}
       sections={[
         {
@@ -48,7 +46,7 @@ export default function Licence() {
           title: 'The free components',
           body: (
             <>
-              <P>The {free} free components are licensed under the MIT License. Use them in anything, change them however you like, and share what you make. Keep the notice below with them.</P>
+              <P>The free components are licensed under the MIT License. Use them in anything, change them however you like, and share what you make. Keep the notice below with them.</P>
               <pre className="mt-5 whitespace-pre-wrap break-words rounded-[12px] bg-surface-2 p-5 font-mono text-[12px] leading-[1.6] text-ink-2 sm:whitespace-pre sm:overflow-x-auto">{MIT}</pre>
             </>
           ),
@@ -58,7 +56,7 @@ export default function Licence() {
           title: 'What a Pro licence covers',
           body: (
             <>
-              <P>A Pro licence covers the {COUNTS.proComponents} Pro components, every block that isn’t free and every template: everything sold now and every update that follows.</P>
+              <P>A Pro licence covers every Pro component, every block that isn’t free and every template: everything sold now and every update that follows.</P>
               <P>
                 <Strong>Pro</Strong> is for one person, who can make keys for CI and shared repositories.
               </P>

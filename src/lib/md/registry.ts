@@ -1,7 +1,7 @@
 import { ENTRIES, entry } from '@/catalog/meta'
 import { BLOCKS, propsOf } from '@/catalog/blocks'
 import { TEMPLATES, TEMPLATE_COUNT, TEMPLATE_NAMES } from '@/catalog/templates'
-import { allTemplates } from '@/catalog/counts'
+import { allTemplates, roughly } from '@/catalog/counts'
 import { RELEASES, CONTACT } from '@/catalog/trust'
 import { FREE_BLOCKS, ON_SALE, PLANS, PRO_COMPONENTS, PRO_BLOCK_COUNT, SITE, installCommand, isProBlock, isProComponent } from '@/catalog/pro'
 import { NAME, DESCRIPTION, TAGLINE, FREE_COUNT } from '@/site/seo'
@@ -14,7 +14,7 @@ import { apiOf } from '@/catalog/api-of'
 import type { Api, PropDoc } from '@/catalog/api'
 import { asset } from '@/lib/asset'
 import { CHECKED, LIBRARIES, RECHECKED } from '@/app/premium-shadcn-components/libraries'
-import { TOPICS, countLine, topicsOf, type Topic } from '@/catalog/topics'
+import { TOPICS, countLine, topicQuestions, topicsOf, type Topic } from '@/catalog/topics'
 import { CUSTOMER_IDS, factRows, mistakes, summary } from '@/catalog/facts'
 import { VOICES } from '@/site/quotes'
 import { GUIDES } from '@/catalog/guides'
@@ -111,7 +111,7 @@ function renderPro(): string {
 
   return envelope({
     title: `${NAME} Pro`,
-    summary: `${PRO_COMPONENTS.length} React components, ${PRO_BLOCK_COUNT} whole screens and ${TEMPLATE_COUNT}. One payment, every update for life.`,
+    summary: `${roughly(PRO_COMPONENTS.length)} React components, ${roughly(PRO_BLOCK_COUNT)} whole screens and ${TEMPLATE_COUNT}. One payment, every update for life.`,
     path: '/pro',
     body,
     related: [
@@ -140,7 +140,7 @@ function renderComponents(): string {
 
   return envelope({
     title: `${NAME} component library`,
-    summary: `${ENTRIES.length} premium React components: agents, data, inputs and more. ${FREE_COUNT} free under MIT.`,
+    summary: `${roughly(ENTRIES.length)} premium React components: agents, data, inputs and more. ${roughly(FREE_COUNT)} free under MIT.`,
     path: '/components',
     body,
     related: [{ label: 'Blocks', href: abs('/blocks') }, { label: 'Templates', href: abs('/templates') }],
@@ -158,7 +158,7 @@ function renderBlocks(): string {
 
   return envelope({
     title: `${NAME} Blocks — whole screens`,
-    summary: `${BLOCKS.length} whole-screen React blocks built from Detent components. ${FREE_BLOCKS.length} are free; the rest need a Pro licence.`,
+    summary: `${roughly(BLOCKS.length)} whole-screen React blocks built from Detent components. ${FREE_BLOCKS.length} are free; the rest need a Pro licence.`,
     path: '/blocks',
     body,
     related: [{ label: 'Pro', href: abs('/pro') }, { label: 'Templates', href: abs('/templates') }],
@@ -922,6 +922,7 @@ function renderTopic(t: Topic): string {
     '',
     t.data,
     '',
+    ...(topicQuestions(t).length ? ['## Questions', '', ...topicQuestions(t).flatMap((f) => [`**${f.q}** ${f.a}`, '']), ''] : []),
     '## When to use something else',
     '',
     ...t.limits.flatMap((l) => [`- **${l.title}.** ${l.body}${l.links ? ` (${l.links.map((k) => `[${k.label}](${k.href.startsWith('/') ? abs(k.href) : k.href})`).join(', ')})` : ''}`]),
@@ -967,7 +968,7 @@ function renderPage(path: string): string | null {
 }
 
 const PAGE_DESC: Record<string, string> = {
-  '/agencies': 'For agencies: ship AI products for clients with Detent',
+  '/agencies': 'React UI kit for agencies building AI apps: unlimited projects for unlimited clients, Team seats',
   '/studio': 'Detent Studio: we design and build your landing page and product UI',
   '/tools/spring-animation-generator': 'Free tool: spring animation values for Motion, CSS linear() and SwiftUI',
 }
@@ -982,8 +983,8 @@ const STATIC_ROUTES: Record<string, { render: () => string | null; desc: string;
   '/premium-shadcn-components': { render: renderPremium, desc: 'Every Pro component, for shadcn/ui', isStatic: true },
   /* The AI SDK page and its markdown twin come back together when AI_SDK is on; while it's off, the proxy sends both to the AI SDK 7 guide. */
   ...(AI_SDK ? { '/ai-sdk': { render: renderAiSdk, desc: `How ${NAME} works with the AI SDK's useChat`, isStatic: true } } : {}),
-  '/components':  { render: renderComponents, desc: `All ${ENTRIES.length} components, by category`,    isStatic: true },
-  '/blocks':      { render: renderBlocks,     desc: `All ${BLOCKS.length} whole-screen blocks`,         isStatic: true },
+  '/components':  { render: renderComponents, desc: `Every component, by category`,    isStatic: true },
+  '/blocks':      { render: renderBlocks,     desc: `Every whole-screen block`,         isStatic: true },
   '/templates':   { render: renderTemplates,  desc: `Every template`,                isStatic: true },
   '/docs':        { render: renderDocs,       desc: 'Get started: install a component, connect Pro, use a coding agent', isStatic: true },
   '/system':      { render: renderSystem,     desc: 'Design tokens, typography and theme',             isStatic: true },

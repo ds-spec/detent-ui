@@ -137,7 +137,11 @@ const PATTERNS: Pattern[] = [
     after: (
       <>
         Every tool call arrives as a message part with a state, from <Code>input-streaming</Code> to <Code>output-available</Code> or <Code>output-error</Code>, so the line can change as the call does.
-        <Note n={3} />
+        <Note n={3} /> Every state, slow calls, failures and long runs are in{' '}
+        <Link href="/guides/ai-tool-call-ui" className={A}>
+          AI tool call UI
+        </Link>
+        .
       </>
     ),
   },

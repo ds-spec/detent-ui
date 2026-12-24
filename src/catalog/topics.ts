@@ -1,6 +1,6 @@
 import { BLOCK_IDS } from './block-ids'
 import { ENTRIES } from './meta'
-import { isProBlock, isProComponent } from './pro'
+import { PLANS, TEAMS, isProBlock, isProComponent } from './pro'
 
 /* Topic pages: one job a founder searches for (an AI agent interface, charts for a dashboard), answered with the pieces
    that do it. Each group is one moment of that job, said plainly, with the pieces that cover it. Every claim here is
@@ -37,6 +37,8 @@ export type Topic = {
   data: string
   /** where Detent is the wrong pick, and what to use instead */
   limits: { title: string; body: string; links?: { label: string; href: string }[] }[]
+  /** the narrow questions a buyer (or an answer engine on their behalf) asks once they've found the page; a cost answer is added from the catalog */
+  faq?: { q: string; a: string }[]
   next: { label: string; href: string; line: string }[]
 }
 
@@ -96,6 +98,11 @@ const WRITTEN: Topic[] = [
     ],
     firstFree: 'diff',
     data: 'The free pieces take plain props, so they work with the AI SDK, LangGraph, your own backend or no backend at all. The Pro Agent chat block is wired to the AI SDK’s useChat: reasoning, tool calls, approvals and sources each land in the part built for them.',
+    faq: [
+      { q: "Is there a ready approval step before an agent acts?", a: "Yes. In the Pro AI SDK agent chat, a tool that needs a yes stops the run and shows an approval card right where the person was typing, and their answer goes back to your route. The free tool call component shows each call with its input and result. The guide to agent approval UI covers the pattern and when to ask." },
+      { q: "Can I build an AI agent dashboard with it?", a: "Yes. The Pro Agent dashboard block is a whole page of charts for the agents you run in production, and the run trace, cost ticker and agent wallet cover a single run and its spend. They draw from props, so they sit on whatever your agents already log." },
+      { q: "Does it work with LangGraph or my own backend?", a: "The free pieces take plain props, so they work with any backend, including LangGraph or no backend at all. The Pro Agent chat block is wired to the Vercel AI SDK’s useChat; with another framework you pass the same parts in yourself." },
+    ],
     limits: [
       {
         title: 'There is no chat runtime',
@@ -120,6 +127,8 @@ const WRITTEN: Topic[] = [
       { label: 'AI agent approval UI', href: '/guides/ai-agent-approval-ui', line: 'When an agent should ask, what the request shows, and spending limits that let small things through.' },
       { label: 'Human-in-the-loop approvals', href: '/guides/human-in-the-loop-approvals', line: 'Make an agent ask before it acts, with the AI SDK, in three small changes.' },
       { label: 'CopilotKit vs Detent', href: '/compare/copilotkit', line: 'Agent framework or UI library: when you need which, and how they fit together.' },
+      { label: 'Kanshō vs Detent', href: '/compare/kansho', line: 'A free kit of 214 agent components or finished agent screens, and how to use both.' },
+      { label: 'Agent Elements vs Detent', href: '/compare/agent-elements', line: 'A coding-agent chat or the screens around agents, with a Detent tool inside its chat.' },
       { label: 'AI SDK 7 migration', href: '/guides/ai-sdk-7-migration', line: 'AI SDK 5 support ends at the end of 2026: upgrade the route, useChat and saved chats.' },
       { label: 'React diff viewers compared', href: '/guides/react-diff-viewer', line: 'Seven ways to show a diff in React, and how to review a change an AI wrote.' },
       { label: 'AI agent app template', href: '/templates/detent', line: 'A whole agent workspace to start from: sessions, a thread that shows its work, approvals.' },
@@ -172,6 +181,11 @@ const WRITTEN: Topic[] = [
     ],
     firstFree: 'chart',
     data: 'Each chart takes its data as props, like `data={[{ label: "Mon", value: 1240 }]}` for the baseline chart; see each component’s page for its exact shape, props and an example. Every chart works in light and dark.',
+    faq: [
+      { q: "Are these built on Recharts?", a: "No. They are drawn in SVG with Motion, with no charting library underneath. shadcn/ui’s own charts are built on Recharts; you can use both in one project, keeping Recharts for general charts and Detent for the ones that need to explain a change." },
+      { q: "How do I pass my data in?", a: "Each chart takes its data as props, like `data={[{ label: \"Mon\", value: 1240 }]}` for the baseline chart. Each component’s page lists its exact shape, props and an example." },
+      { q: "Can they handle large datasets?", a: "They are built for dashboard-sized data: the hundreds of points a card shows. For tens of thousands of points, a canvas or WebGL charting library will keep up better." },
+    ],
     limits: [
       {
         title: 'They are not a charting library',
@@ -240,6 +254,11 @@ const WRITTEN: Topic[] = [
     ],
     firstFree: 'prompt',
     data: 'The free pieces take plain props, so they work with the AI SDK, LangGraph, your own backend or no backend at all. The Pro Agent chat block runs on the AI SDK’s useChat: point it at a route that returns `toUIMessageStreamResponse()` and reasoning, tool calls, approvals and sources each land in the part built for them.',
+    faq: [
+      { q: "Do these components handle streaming and tool calls?", a: "Yes. The tool call and citation components are free and take plain props, so any stream can drive them. The Pro Agent chat block streams the reply without jumping and puts reasoning, tool calls, approvals and sources each in the part built for them as they arrive." },
+      { q: "Do they work with the Vercel AI SDK?", a: "Yes. The Pro Agent chat block runs on the AI SDK’s useChat: point it at a route that returns `toUIMessageStreamResponse()`. The free pieces take plain props, so they work with the AI SDK, LangGraph or your own backend." },
+      { q: "Can I use them alongside AI Elements or assistant-ui?", a: "Yes. All three install with the shadcn CLI into the same project, so you can keep their message list or runtime and add Detent’s composer, tool calls, canvas or voice where you need them." },
+    ],
     limits: [
       {
         title: 'There is no chat runtime',
@@ -542,6 +561,11 @@ const WRITTEN: Topic[] = [
     ],
     firstFree: 'metric',
     data: 'Every block takes your rows, numbers and options as props and calls you back on the actions people take. Nothing fetches data on its own, so they sit on whatever API or database you have. Each piece follows your shadcn theme in light and dark.',
+    faq: [
+      { q: "Do the blocks fetch data on their own?", a: "No. Every block takes your rows, numbers and options as props and calls you back on the actions people take, so it sits on whatever API or database you already have." },
+      { q: "Is there a full admin dashboard template with a sidebar?", a: "No app shell ships: Detent has no sidebar layout, routing or auth backend, and the blocks drop into your own layout. shadcn/ui’s free blocks include dashboard and sidebar layouts to start from, and Detent fills them with the screens AI products need, like the agent dashboard and agent settings." },
+      { q: "Will the blocks match my shadcn theme?", a: "Yes. Every piece follows your shadcn theme in light and dark: your primary becomes its accent, and it uses your background, borders and muted text." },
+    ],
     limits: [
       {
         title: 'There’s no app shell',
@@ -587,9 +611,23 @@ export function topicCount(t: Topic) {
   return { total: pieces.length, free }
 }
 
+/** A topic's buyer questions, ending with what it costs, worked out from the catalog so the price never goes stale.
+    Topics without written questions get none. Read by the page, its FAQ schema and its markdown copy. */
+export function topicQuestions(t: Topic) {
+  if (!t.faq) return []
+  const { total, free } = topicCount(t)
+  return [
+    ...t.faq,
+    {
+      q: 'What does it cost?',
+      a: `${free} of the ${total} pieces on this page are free under MIT. The rest come with Detent Pro: $${PLANS[0].price} once for one person, or $${TEAMS[0].price} for a team of ${TEAMS[0].seats}, with every update for life. There is no subscription.`,
+    },
+  ]
+}
+
 /** When the topic pages were last checked against the catalog. Bump it when a topic changes; the counts themselves
     are computed, so they never drift. A fixed date, since a page can't read the clock while it prerenders. */
-export const TOPICS_CHECKED = '2026-12-15'
+export const TOPICS_CHECKED = '2026-12-21'
 
 /** The month of that check, e.g. "December 2026". */
 export const asOf = () => new Date(`${TOPICS_CHECKED}T00:00:00Z`).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })

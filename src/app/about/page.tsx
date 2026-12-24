@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { BUILDER, CUSTOMER_IDS, FACTS_UPDATED, REPO_URL, catalogFacts, factRows, mistakes, sinceLabel, summary } from '@/catalog/facts'
+import { BUILDER, CUSTOMER_IDS, REPO_URL, catalogFacts, factRows, factsModified, mistakes, sinceLabel, summary } from '@/catalog/facts'
+import { roughly } from '@/catalog/counts'
 import { CONTACT, updated } from '@/catalog/trust'
 import { LegalPage, List, P } from '@/site/trust/Legal'
 import { VOICES } from '@/site/quotes'
@@ -23,7 +24,7 @@ const graph = () => ({
   '@type': 'AboutPage',
   name: `About ${NAME}`,
   url: url('/about'),
-  dateModified: FACTS_UPDATED,
+  dateModified: factsModified(),
   mainEntity: { '@id': `${url()}/#organization` },
 })
 
@@ -36,10 +37,14 @@ export default function About() {
       <LegalPage
         label="About"
         title="About Detent UI"
-        intro={<p>{summary()}</p>}
-        updated={updated(FACTS_UPDATED)}
+        intro={
+          <p>
+            {summary()} This page is the source of truth for Detent’s prices, counts and names.
+          </p>
+        }
+        updated={updated(factsModified())}
         summary={[
-          { title: 'A real, working library', line: `Every piece runs live on this site, and ${f.free} components are free to install today.` },
+          { title: 'A real, working library', line: `Every piece runs live on this site, and ${roughly(f.free)} components are free to install today.` },
           {
             title: 'Built by one person',
             line: (

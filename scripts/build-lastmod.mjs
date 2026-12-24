@@ -2,7 +2,7 @@
 // examples, docs or search title change, not on every deploy. Google trusts lastmod only while it's honest.
 // usage: node scripts/build-lastmod.mjs <out.json>   (run at the repo root, where .git and src/pro/.git are)
 import { execFileSync } from 'node:child_process'
-import { existsSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { createJiti } from 'jiti'
 
@@ -104,7 +104,9 @@ days['/guides'] = newest([...GUIDES.map((g) => days[g.path]), latest(['src/app/g
 days['/tools/spring-animation-generator'] = latest(['src/app/tools/spring-animation-generator', 'src/site/tools/spring', 'src/lab/lib/motion.ts'])
 for (const p of ['/studio', '/agencies']) days[p] = latest([`src/app${p}`, `src/site${p}`])
 // The compare pages had no date and fell back to the last release.
-for (const p of ['/compare/assistant-ui', '/compare/copilotkit']) days[p] = latest([`src/app${p}`, 'src/app/compare/Compare.tsx'])
+// Every page folder under /compare, so a new comparison gets a date (and an IndexNow ping) without touching this list.
+const compares = readdirSync(path.join(root, 'src/app/compare')).filter((d) => existsSync(path.join(root, 'src/app/compare', d, 'page.tsx')))
+for (const p of compares.map((d) => `/compare/${d}`)) days[p] = latest([`src/app${p}`, 'src/app/compare/Compare.tsx'])
 
 const clean = Object.fromEntries(Object.entries(days).filter(([, d]) => d).sort(([a], [b]) => a.localeCompare(b)))
 writeFileSync(out, `${JSON.stringify(clean, null, 2)}\n`)

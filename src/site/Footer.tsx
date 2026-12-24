@@ -28,6 +28,7 @@ const COLUMNS: { title: string; items: Item[] }[] = [
     title: 'Pro',
     items: [
       { href: '/pro', label: 'Pricing' },
+      { href: '/agencies', label: 'For agencies' },
       { href: '/docs#pro', label: 'Install' },
       { href: '/account', label: 'Account' },
     ],

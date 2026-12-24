@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
-import { COUNTS } from '@/catalog/counts'
+import { COUNTS, roughly } from '@/catalog/counts'
 import { ON_SALE, PRO_COMPONENTS, SITE } from '@/catalog/pro'
-import { BLOCKS } from '@/catalog/blocks'
 import { TEMPLATE_COUNT } from '@/catalog/templates'
 
 export const NAME = 'Detent'
@@ -19,7 +18,7 @@ export const short = (s: string, n = 158) => (s.length <= n ? s : `${s.slice(0, 
 
 /* The pages with a markdown copy (src/lib/md/registry.ts STATIC_ROUTES, plus every piece and template). Kept here rather than
    imported, since the registry imports this file. A page outside it doesn't advertise a .md link that would 404. */
-const MD_PATHS = new Set(['/', '/pro', '/premium-shadcn-components', '/components', '/blocks', '/templates', '/docs', '/system', '/changelog', '/about', '/licence', '/terms', '/refunds', '/privacy', '/ai-agent-ui', '/react-chart-components', '/ai-chat-ui-components', '/llm-observability-ui', '/ai-coding-agent-ui', '/ai-customer-support-ui', '/shadcn-landing-page-blocks', '/shadcn-dashboard-blocks', '/guides', '/guides/react-diff-viewer', '/guides/shadcn-registry-statistics', '/guides/ai-agent-ui-kits', '/guides/copilotkit-alternatives', '/guides/ai-elements-alternatives', '/guides/ai-elements-deprecated', '/guides/human-in-the-loop-approvals', '/guides/ai-agent-ui', '/guides/ai-agent-approval-ui', '/guides/ai-sdk-7-migration', '/agencies', '/studio', '/tools/spring-animation-generator'])
+const MD_PATHS = new Set(['/', '/pro', '/premium-shadcn-components', '/components', '/blocks', '/templates', '/docs', '/system', '/changelog', '/about', '/licence', '/terms', '/refunds', '/privacy', '/ai-agent-ui', '/react-chart-components', '/ai-chat-ui-components', '/llm-observability-ui', '/ai-coding-agent-ui', '/ai-customer-support-ui', '/shadcn-landing-page-blocks', '/shadcn-dashboard-blocks', '/guides', '/guides/react-diff-viewer', '/guides/shadcn-registry-statistics', '/guides/ai-agent-ui-kits', '/guides/shadcnblocks-alternatives', '/guides/copilotkit-alternatives', '/guides/ai-elements-alternatives', '/guides/ai-elements-deprecated', '/guides/human-in-the-loop-approvals', '/guides/ai-agent-ui', '/guides/ai-agent-approval-ui', '/guides/ai-tool-call-ui', '/guides/ai-sdk-7-migration', '/agencies', '/studio', '/tools/spring-animation-generator'])
 export const hasMarkdown = (path: string) => MD_PATHS.has(path) || /^\/(components|blocks|templates)\/[^/]+$/.test(path)
 
 export function page({ title, description, path, absolute = false, noindex = false, image }: { title: string; description: string; path: string; absolute?: boolean; noindex?: boolean; image?: string }): Metadata {
@@ -77,7 +76,7 @@ export const proGraph = (faq: [string, string][]) => ({
     {
       '@type': 'Product',
       name: `${NAME} Pro`,
-      description: `${PRO_COMPONENTS.length} advanced React components, ${BLOCKS.length} whole screens and ${TEMPLATE_COUNT}, installed as source you own.`,
+      description: `${roughly(PRO_COMPONENTS.length)} advanced React components, ${roughly(COUNTS.proBlocks)} whole screens and ${TEMPLATE_COUNT}, installed as source you own.`,
       brand: { '@type': 'Brand', name: NAME },
       url: url('/pro'),
       image: url('/pro/opengraph-image'),

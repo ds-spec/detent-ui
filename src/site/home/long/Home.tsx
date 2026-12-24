@@ -12,7 +12,7 @@ import { TEMPLATES } from '@/catalog/templates'
 
 /* The app template home shows: Ivo, live in the hero and in the templates section. */
 const HOME_APP = 'ivo'
-import { COUNTS, allTemplates, numberWord } from '@/catalog/counts'
+import { COUNTS, allTemplates, numberWord, roughly } from '@/catalog/counts'
 import { ArrowRight, ArrowUpRight } from '@/lab/icons'
 import { InPlay } from '@/lab/blocks/kit/director'
 import { DIRECTORY } from '@/site/Directory'
@@ -101,7 +101,7 @@ export function Home(n: Counts) {
       </div>
       <div className="mt-3">
         <Leaf>
-          <Questions free={n.total - n.pro} total={n.total} />
+          <Questions free={n.total - n.pro} />
         </Leaf>
       </div>
     </div>
@@ -119,9 +119,9 @@ function Hero({ total, pro, templates }: Counts) {
         href="/components"
         className="rise group hidden h-8 items-center gap-2 rounded-full sm:inline-flex border border-[var(--line)] bg-[var(--surface)] pl-1 pr-3 text-[13px] text-ink-2 transition-colors duration-150 hover:border-[var(--line-strong)] hover:text-ink"
       >
-        <span className="whitespace-nowrap rounded-full bg-[var(--surface-2)] px-2 py-0.5 text-[12px] text-ink">{total - pro} free</span>
+        <span className="whitespace-nowrap rounded-full bg-[var(--surface-2)] px-2 py-0.5 text-[12px] text-ink">{roughly(total - pro)} free</span>
         <span className="whitespace-nowrap">
-          {total} components<span className="hidden sm:inline">, {COUNTS.proBlocks} Pro screens, {templates} templates</span>
+          {roughly(total)} components<span className="hidden sm:inline">, {roughly(COUNTS.proBlocks)} Pro screens, {templates} templates</span>
         </span>
         <ArrowRight size={12} className="text-ink-3 transition-transform duration-150 group-hover:translate-x-0.5" />
       </Link>
@@ -484,7 +484,7 @@ export function Own() {
 }
 
 /* 9. Questions. */
-function Questions({ free, total }: { free: number; total: number }) {
+function Questions({ free }: { free: number }) {
   const promo = usePromo()
   const qa: [string, string][] = [
     ['Isn’t this free in shadcn or AI Elements?', 'Those give you the parts: a message, a tool call, a confirmation. Detent gives you the finished screen, like an inbox, evals, a run trace or approvals, with loading, streaming, error and empty states already worked out.'],
@@ -495,7 +495,7 @@ function Questions({ free, total }: { free: number; total: number }) {
     ['How do I install a piece?', `Run the command on its page, like ${installCommand('chart', true)}, or ask your coding agent and it does it for you.`],
     ['Does it work with Claude Code, Cursor or Codex?', 'Yes. Give your agent the setup prompt once. Every piece has a page written for agents, so it places it well instead of guessing.'],
     ['Does it work in light and dark mode?', 'Yes. Every piece reads your theme tokens, and .dark turns it dark.'],
-    ['What is free and what is Pro?', `${free} of the ${total} components and ${numberWord(COUNTS.freeBlocks)} website blocks are free under MIT, for anyone. Pro adds the rest, every whole screen and ${allTemplates()}, for $${priceWith(promo, PRICE)} once.`],
+    ['What is free and what is Pro?', `${roughly(free)} components and ${numberWord(COUNTS.freeBlocks)} website blocks are free under MIT, for anyone. Pro adds the rest, every whole screen and ${allTemplates()}, for $${priceWith(promo, PRICE)} once.`],
     ['What do I get with Pro?', `Every Pro component, every whole screen (agent chat, support inbox, evals and more), ${allTemplates()}, and the plans your agent builds whole pages from. One payment, every update for life.`],
     ['Can I use it in client projects?', 'Yes, in as many projects as you like, commercial ones included. You can’t resell the components themselves.'],
   ]

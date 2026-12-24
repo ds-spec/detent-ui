@@ -56,7 +56,7 @@ const KIND = {
   templates: [COUNTS.templates],
 }
 const WORDS = Object.fromEntries(Array.from({ length: 12 }, (_, n) => [numberWord(n + 1), n + 1]))
-const SKIP = ['src/catalog/counts.ts', 'src/app/preview', 'src/pro', 'src/lab', 'src/app/premium-shadcn-components/libraries.ts', 'src/app/guides']
+const SKIP = ['src/catalog/counts.ts', 'src/app/preview', 'src/pro', 'src/lab', 'src/app/premium-shadcn-components/libraries.ts', 'src/app/guides', 'src/app/compare']
 const pattern = new RegExp(`\\b(\\d{1,3}|${Object.keys(WORDS).join('|')}|both) (${Object.keys(KIND).sort((a, b) => b.length - a.length).join('|')})\\b`, 'gi')
 
 const walk = (dir) =>
@@ -77,6 +77,22 @@ for (const file of walk(path.join(root, 'src'))) {
       const line = text.slice(0, m.index).split('\n').length
       problems.push(`${path.relative(root, file)}:${line}: "${m[0]}" is typed by hand and the catalog says ${KIND[kind][0]}. Use COUNTS from @/catalog/counts.`)
     }
+  }
+}
+
+/* 3. The day the counts last changed, for "counts as of" on /about, brand-facts.json and llms.txt. A Worker has no clock
+   outside a request (new Date() at module scope reads 1970), so the date is written here and the site reads it as data. */
+const datePath = path.join(root, 'src/catalog/counts-date.json')
+let stamp = null
+try {
+  stamp = JSON.parse(readFileSync(datePath, 'utf8'))
+} catch {}
+if (!stamp || JSON.stringify(stamp.counts) !== JSON.stringify(COUNTS)) {
+  if (check) problems.push('src/catalog/counts-date.json is out of step with the catalog. Run node scripts/sync-counts.mjs')
+  else {
+    const asOf = new Date().toISOString().slice(0, 10)
+    writeFileSync(datePath, `${JSON.stringify({ asOf, counts: COUNTS }, null, 2)}\n`)
+    console.log(`[counts] counts-date.json: counts as of ${asOf}`)
   }
 }
 

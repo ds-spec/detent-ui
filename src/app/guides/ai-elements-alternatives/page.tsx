@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { guide } from '@/catalog/guides'
+import { PRO_BLOCK_COUNT, PRO_COMPONENTS } from '@/catalog/pro'
+import { ForPlan } from '@/site/Owned'
+import { ProPitch } from '@/site/ProPitch'
 import { JsonLd, NAME, crumbs, faqGraph, page, url } from '@/site/seo'
 import { SitePage } from '@/site/sheets'
 import { Wallpaper } from '@/site/blocks/Wallpaper'
@@ -37,6 +40,8 @@ type Lib = {
   good: string[]
   watch: string[]
   pick: string
+  /** Our own head-to-head page for this library, when we have one */
+  compare?: string
   ours?: boolean
 }
 
@@ -58,6 +63,7 @@ const LIBS: Lib[] = [
     id: 'assistant-ui',
     name: 'assistant-ui',
     site: 'https://www.assistant-ui.com',
+    compare: '/compare/assistant-ui',
     kind: 'Chat runtime plus components',
     price: 'Free; optional hosted cloud from $50 a month',
     licence: 'MIT',
@@ -84,6 +90,7 @@ const LIBS: Lib[] = [
     id: 'copilotkit',
     name: 'CopilotKit',
     site: 'https://www.copilotkit.ai',
+    compare: '/compare/copilotkit',
     kind: 'Agent framework',
     price: 'Free; paid cloud from $49 a month',
     licence: 'MIT',
@@ -342,6 +349,18 @@ export default function GuideAiElementsAlternatives() {
                 </Link>
                 .
               </p>
+              {/* one quiet line early, so a reader who only skims the answer still sees where Detent's paid screens are */}
+              <ForPlan
+                none={
+                  <p className="mt-5 text-[15px] leading-[1.6] text-ink-3">
+                    Building agent screens?{' '}
+                    <Link href="/pro" data-cta="guide-note" className={`${A} text-ink-2 hover:text-ink`}>
+                      Detent Pro has {PRO_BLOCK_COUNT} whole screens and {PRO_COMPONENTS.length} components for them, paid once
+                    </Link>
+                    .
+                  </p>
+                }
+              />
             </Section>
 
             <Section id="table" title="Side by side">
@@ -354,6 +373,12 @@ export default function GuideAiElementsAlternatives() {
                 <p className={P}>
                   <Lead>Pick it if</Lead> {l.pick.charAt(0).toLowerCase() + l.pick.slice(1)}{' '}
                   <Out href={l.site}>{l.ours ? 'detentui.com' : l.site.replace(/^https:\/\/(www\.)?/, '')}</Out>
+                  {l.compare && (
+                    <>
+                      {' · '}
+                      <Out href={l.compare}>{l.name} vs Detent</Out>
+                    </>
+                  )}
                 </p>
                 <Facts l={l} />
                 <Points title="Good" items={l.good} />
@@ -448,6 +473,20 @@ export default function GuideAiElementsAlternatives() {
                 puts seven libraries side by side.
               </p>
             </Section>
+
+            {/* where readers have just been told what to look for: the screens that guide names, finished, with the way to buy */}
+            <ProPitch
+              shelf="blocks"
+              picks={['agent-chat', 'code-review', 'support-inbox', 'voice-mode']}
+              cta="guide-pitch"
+              className="mt-16"
+              title={
+                <>
+                  Want the agent screens finished? <span className="text-quiet">Pro has them, every state worked out.</span>
+                </>
+              }
+              line={`${PRO_BLOCK_COUNT} whole screens and ${PRO_COMPONENTS.length} components, with the Detent workspace template. Source in your project, yours to change, in unlimited projects.`}
+            />
 
             <Section id="faq" title="Questions">
               {FAQ.map((f) => (

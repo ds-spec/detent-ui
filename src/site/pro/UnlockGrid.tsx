@@ -23,8 +23,11 @@ const PRICE = PLANS[0].price
 
 type Show = { key: string; kind: string; name: string; text: string; href: string; tone: Tone; view: () => ReactNode }
 
-/* Harbor's screens, then the templates: each one a row with its story on one side and the thing itself, playing, on the other. */
+/* The two app templates first (Detent, then Ivo), Harbor's screens, then the landing page template: each one a row
+   with its story on one side and the thing itself, playing, on the other. */
+const template = (t: (typeof TEMPLATES)[number]): Show => ({ key: t.id, kind: 'Template', name: `${t.name} template`, text: t.pitch, href: `/templates/${t.id}`, tone: 'amber', view: () => <TemplatePiece id={t.id} /> })
 const SHOWS = (): Show[] => [
+  ...TEMPLATES.filter((t) => t.form === 'app').map(template),
   ...HARBOR.map((h): Show => {
     const id = h.href.split('/').pop()!
     const b = h.href.startsWith('/blocks/') ? block(id) : undefined
@@ -38,7 +41,7 @@ const SHOWS = (): Show[] => [
       view: () => (b ? <BlockPiece id={id} /> : <Piece id={id} max={1} />),
     }
   }),
-  ...TEMPLATES.map((t): Show => ({ key: t.id, kind: 'Template', name: `${t.name} template`, text: t.pitch, href: `/templates/${t.id}`, tone: 'amber', view: () => <TemplatePiece id={t.id} /> })),
+  ...TEMPLATES.filter((t) => t.form !== 'app').map(template),
 ]
 
 const STACK_LINE = STACK.filter(([k]) => k !== 'Installs with' && k !== 'Tested on').map(([k]) => k)

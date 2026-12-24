@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import { PRO_BLOCKS } from '@/catalog/effort'
-import { PLANS, PRO_COMPONENTS } from '@/catalog/pro'
-import { TEMPLATE_COUNT } from '@/catalog/templates'
+import { PLANS, PRO_COMPONENTS, TEAMS } from '@/catalog/pro'
+import { TEMPLATE_COUNT, TEMPLATES } from '@/catalog/templates'
 import { CONTACT } from '@/catalog/trust'
-import { COUNTS, allTemplates } from '@/catalog/counts'
+import { COUNTS, allTemplates, roughly } from '@/catalog/counts'
 import { BigBuy, BuyBar, BuyNote, BuyProvider } from '@/site/pro/Buy'
 import { Builds } from '@/site/pro/Builds'
 import { MakerLine, StudioLine } from '@/site/pro/Cards'
@@ -26,11 +27,14 @@ import { SitePage } from '@/site/sheets'
 export const metadata: Metadata = page({
   title: 'Detent Pro: Premium shadcn Components for AI Apps',
   absolute: true,
-  description: `Detent Pro is $${PLANS[0].price}, paid once: ${PRO_COMPONENTS.length} React components, ${PRO_BLOCKS.length} whole screens and ${TEMPLATE_COUNT} for AI apps, installed as source you own. Every update for life.`,
+  description: `Detent Pro is $${PLANS[0].price}, paid once: ${roughly(PRO_COMPONENTS.length)} React components, ${roughly(PRO_BLOCKS.length)} whole screens and ${TEMPLATE_COUNT} for AI apps, installed as source you own. Every update for life.`,
   path: '/pro',
 })
 
 const FAQ: [string, string][] = [
+  ['How much does Detent Pro cost?', `$${PLANS[0].price} for one person, paid once. There is no monthly fee, and every update and every new piece that ships later is included.`],
+  ['How much is Detent for a team?', `Team is paid once too: ${TEAMS.map((t) => `$${t.price} for ${t.seats} people`).join(', ')}. That is cheaper a person than buying separate licences.`],
+  ['Does Detent work with the Vercel AI SDK?', 'Yes. The Pro Agent chat block runs on the AI SDK’s useChat: reasoning, tool calls, approvals and sources each land in the piece built for them as they stream. The Agent chat block page shows it live.'],
   ['Who is Detent for?', 'Founders shipping an AI product who want it to look funded before users and investors see it, and agencies building AI products for their clients. One licence covers unlimited projects.'],
   [
     'What’s free and what’s in Pro?',
@@ -48,6 +52,19 @@ const FAQ: [string, string][] = [
   ['What if I get stuck?', `Write to ${CONTACT}. You’ll hear back from the person who built it.`],
   ['Why no refunds?', `Pro is source code. Once it’s in your project it can’t be handed back. That’s why everything is live on this site first: every Pro screen and ${allTemplates()} run here, ${COUNTS.free} components are free to install. If something doesn’t work in your project, email me and I’ll fix it.`],
   ['How do I check it fits my project before buying?', 'Install a free component into your app (one command), then open the live template and try any Pro screen here. If the free one works in your setup, Pro will too. They’re built the same way.'],
+]
+
+const LINK = 'ring-focus rounded-[4px] text-ink-2 underline decoration-[var(--line-strong)] underline-offset-[3px] transition-colors duration-150 hover:text-ink hover:decoration-ink'
+
+const GLANCE: [string, ReactNode][] = [
+  ['Price', `$${PLANS[0].price} for one person, paid once. Not a subscription.`],
+  ['Team', `${TEAMS.map((t) => `$${t.price} for ${t.seats} people`).join(' · ')}, each paid once.`],
+  ['What you get', `${PRO_COMPONENTS.length} Pro components, ${PRO_BLOCKS.length} blocks (whole working screens) and ${TEMPLATES.length === 1 ? 'the template' : `${TEMPLATES.length} templates`}: ${new Intl.ListFormat('en', { type: 'conjunction' }).format(TEMPLATES.map((t) => t.name)).replace(', and', ' and')}. Every update for life.`],
+  ['Free part', `${COUNTS.free} components and ${COUNTS.freeBlocks} blocks are free under MIT. Try one in your app before you pay.`],
+  ['Use it for', 'Unlimited projects, your own and clients’, commercial ones included.'],
+  ['Not allowed', 'Reselling or redistributing the source, or publishing it as a kit of your own.'],
+  ['Works with', <>React with Tailwind CSS v4, installed with the shadcn CLI. Tested on Next.js. The <a href="/blocks/agent-chat" className={LINK}>Agent chat block</a> runs on the Vercel AI SDK. Claude Code, Cursor and Codex connect through the <a href="/mcp" className={LINK}>Detent MCP server</a>.</>],
+  ['Refunds', <>None, because it’s source code. Everything runs live on this site first. See the <a href="/refunds" className={LINK}>refund policy</a> and the <a href="/licence" className={LINK}>licence</a>.</>],
 ]
 
 const H2 = 'text-[clamp(32px,3.4vw,48px)] font-normal leading-[1.04] tracking-[-0.05em] text-ink'
@@ -167,6 +184,21 @@ export default function ProPage() {
           <div className="mt-10 sm:mt-14">
             <Mcp />
           </div>
+        </section>
+
+        <section id="at-a-glance" aria-labelledby="glance-title" className="mx-auto mt-28 grid max-w-[1360px] scroll-mt-24 gap-x-16 gap-y-10 px-5 sm:mt-36 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+          <h2 id="glance-title" className={H2}>
+            Detent Pro at a glance.
+            <span className="block text-quiet">The price and the terms, in one place.</span>
+          </h2>
+          <dl className="divide-y divide-[var(--line)] rounded-[12px] bg-surface shadow-[var(--card-edge)]">
+            {GLANCE.map(([t, d]) => (
+              <div key={t} className="grid gap-1 px-5 py-4 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-6">
+                <dt className="text-[13px] text-ink">{t}</dt>
+                <dd className="text-[13.5px] leading-[1.6] text-ink-3">{d}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <section className="mx-auto mt-28 flex max-w-[1360px] flex-col items-center px-5 pb-8 text-center sm:mt-40 sm:px-6">

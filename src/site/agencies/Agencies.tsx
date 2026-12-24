@@ -3,23 +3,33 @@
 import Link from 'next/link'
 import { BLOCKS } from '@/catalog/blocks'
 import { ENTRIES } from '@/catalog/meta'
-import { PLANS } from '@/catalog/pro'
+import { roughly } from '@/catalog/counts'
+import { TEAMS } from '@/catalog/pro'
 import { TEMPLATES } from '@/catalog/templates'
 import { Charts, Doors, Own, Tile } from '@/site/home/long/Home'
 import { H2, Leaf, PILL_DARK, PILL_SOFT, SECTION, WRAP } from '@/site/home/long/parts'
 import { TemplatePiece } from '@/site/library/Library'
-import { PriceNow } from '@/site/Promo'
 import { Pricing } from '@/site/pro/Pricing'
+import { AGENCY_QA } from './qa'
 
-const PRICE = PLANS[0].price
+/* Agencies buy Team (owner, Dec 23): every price on this page is a Team price. */
+const FROM = TEAMS[0]
+const SIZES = `${TEAMS.slice(0, -1).map((t) => t.seats).join(', ')} or ${TEAMS[TEAMS.length - 1].seats}`
 
-const QA: [string, string][] = [
-  ['Can I use Detent in every client project?', 'Yes. One licence covers unlimited projects, commercial and client work included. What you can’t do is resell or redistribute the components themselves.'],
-  ['Will it match each client’s brand?', 'Yes. Detent reads the shadcn theme in each project: the client’s primary colour becomes its accent, it uses their background, borders and muted text, and .dark turns it dark. Their fonts stay theirs.'],
-  ['Who owns the code?', 'The code lands in the client’s project as source files, the same way shadcn components do. Change it, cut it down, rename it.'],
-  ['Can my coding agent set it up?', 'Yes. Paste one setup prompt into Claude Code, Cursor or Codex and it connects Pro. Then ask for what the client needs and it installs the pieces and puts them in place.'],
-  ['Does each person on my team need a licence?', 'A licence is for one person, so each person building with it needs their own. Keys work in CI and shared repos.'],
+/* The licence questions an agency checks before buying, answered in one table. ChatGPT compares kits on exactly these
+   columns (unlimited projects, unlimited clients, one-time, seats), so the answers sit in the HTML as plain rows. */
+const TERMS_ROWS: [string, string, boolean][] = [
+  ['Unlimited projects', 'Yes, yours and your clients’', true],
+  ['Unlimited clients', 'Yes, paid client work included', true],
+  ['Payment', 'One time, no subscription', true],
+  ['Team seats', TEAMS.map((t) => `${t.seats} people for $${t.price}`).join(' · '), true],
+  ['Move a seat to someone else', 'Yes, any time', true],
+  ['Hand the finished project to the client', 'Yes, the licence goes with the project', true],
+  ['Source in the client’s repo', 'Yes, as files they own and can change', true],
+  ['Updates', 'Every update and new piece, for life', true],
+  ['Resell the components as a kit or template', 'No', false],
 ]
+
 
 export function Agencies() {
   const app = TEMPLATES.find((t) => t.form === 'app')
@@ -29,21 +39,22 @@ export function Agencies() {
         <section className="flex flex-col items-center px-5 pb-16 pt-16 text-center sm:pb-20 sm:pt-24">
           <span className="rise text-[13px] text-ink-3">Detent for agencies</span>
           <h1 className="focus-in mt-5 max-w-[900px] text-balance text-[clamp(36px,5vw,70px)] font-normal leading-[1.02] tracking-[-0.055em] text-ink">
-            Deliver AI products your clients think cost $20k.
+            React UI kit for agencies building AI apps.{' '}
+            <span className="block text-quiet">Clients think it cost $20k.</span>
           </h1>
-          <p className="rise mt-6 max-w-[560px] text-[16px] leading-[1.6] text-ink-3" style={{ animationDelay: '120ms' }}>
-            The Detent template, {BLOCKS.length} screens and {ENTRIES.length} components. Use them in unlimited projects. <PriceNow value={PRICE} />{' '}once.
+          <p className="rise mt-6 max-w-[600px] text-[16px] leading-[1.6] text-ink-3" style={{ animationDelay: '120ms' }}>
+            Detent is an AI workspace template, {roughly(BLOCKS.length)} whole screens and {roughly(ENTRIES.length)} React components for shadcn, free and Pro together. A Team licence covers {SIZES} people and unlimited projects for unlimited clients, from ${FROM.price} once, and every piece takes each client’s theme.
           </p>
           <div className="rise mt-8 flex flex-wrap items-center justify-center gap-2" style={{ animationDelay: '180ms' }}>
-            <Link href="/pro" data-cta="agencies-hero" className={PILL_DARK}>
-              Get Pro · <PriceNow value={PRICE} /> once
-            </Link>
+            <a href="#licence" data-cta="agencies-hero" className={PILL_DARK}>
+              Get Team · from ${FROM.price} once
+            </a>
             <a href="#rebrand" className={PILL_SOFT}>
               See it re-brand
             </a>
           </div>
           <p className="rise mt-3 text-[13px] text-ink-3" style={{ animationDelay: '220ms' }}>
-            <PriceNow value={PRICE} /> once · lifetime updates · all sales final. Try every Pro screen live first.
+            Team from ${FROM.price} once · lifetime updates · all sales final. Try every Pro screen live first.
           </p>
         </section>
       </Leaf>
@@ -85,13 +96,42 @@ export function Agencies() {
 
       <div className="mt-3">
         <Leaf>
+          <section aria-labelledby="terms" className={`${SECTION} mx-auto grid max-w-[1240px] gap-x-16 gap-y-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]`}>
+            <h2 id="terms" className={`${H2} lg:!text-left`}>
+              The licence.
+              <span className="block text-quiet">What client work it covers.</span>
+            </h2>
+            <div>
+              <table className="w-full border-collapse text-left text-[15px]">
+                <tbody>
+                  {TERMS_ROWS.map(([what, answer, ok]) => (
+                    <tr key={what} className="shadow-[inset_0_1px_0_var(--line)] last:shadow-[inset_0_1px_0_var(--line),inset_0_-1px_0_var(--line)]">
+                      <th scope="row" className="py-4 pr-6 align-top font-normal text-ink">{what}</th>
+                      <td className={`tnum py-4 align-top ${ok ? 'text-ink-2' : 'text-ink-3'}`}>{answer}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="mt-5 text-[13px] text-ink-3">
+                The full terms are on the{' '}
+                <Link href="/licence" className="ring-focus rounded-[4px] text-ink-2 underline decoration-[var(--line-strong)] underline-offset-[3px] transition-colors hover:text-ink">
+                  licence page
+                </Link>
+                .
+              </p>
+            </div>
+          </section>
+        </Leaf>
+      </div>
+      <div className="mt-3">
+        <Leaf>
           <section className={`${SECTION} mx-auto grid max-w-[1240px] gap-x-16 gap-y-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]`}>
             <h2 className={`${H2} lg:!text-left`}>
               Questions.
               <span className="block text-quiet">From agencies.</span>
             </h2>
             <div>
-              {QA.map(([q, a]) => (
+              {AGENCY_QA.map(([q, a]) => (
                 <details key={q} className="group/q shadow-[inset_0_1px_0_var(--line)] last:shadow-[inset_0_1px_0_var(--line),inset_0_-1px_0_var(--line)]">
                   <summary className="ring-focus flex cursor-pointer list-none items-center justify-between gap-6 rounded-[6px] py-5 text-[17px] tracking-[-0.01em] text-ink transition-colors duration-150 hover:text-ink-2 [&::-webkit-details-marker]:hidden">
                     {q}
@@ -116,7 +156,7 @@ export function Agencies() {
               <span className="block text-quiet">Every client project.</span>
             </h2>
             <div className="mt-10 w-full">
-              <Pricing cta="agencies-cards" />
+              <Pricing cta="agencies-cards" teamOnly />
             </div>
             <Link href="/templates" className="ring-focus mt-5 rounded-[4px] text-[13px] text-ink-2 underline decoration-[var(--line-strong)] underline-offset-[3px] transition-colors hover:text-ink">
               Try every Pro screen live first

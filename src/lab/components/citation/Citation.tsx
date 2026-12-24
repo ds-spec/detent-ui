@@ -54,6 +54,7 @@ export function Citation({ n, source, children, searched, reason, checkLabel = '
   const claim = useRef<HTMLSpanElement>(null)
   const card = useRef<HTMLDivElement>(null)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const closing = useRef(false)
   const missing = !source
 
   const set = (next: boolean) => {
@@ -91,8 +92,12 @@ export function Citation({ n, source, children, searched, reason, checkLabel = '
     if (!open) return
     const key = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
+      clearTimeout(timer.current)
       set(false)
+      // Focus goes back to the number without opening the card again.
+      closing.current = true
       chip.current?.focus()
+      closing.current = false
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
@@ -123,7 +128,9 @@ export function Citation({ n, source, children, searched, reason, checkLabel = '
         aria-label={missing ? 'No source for this claim' : `Source ${n}: ${source.title}`}
         onPointerEnter={() => show(0)}
         onPointerLeave={() => hide()}
-        onFocus={() => show(0)}
+        onFocus={() => {
+          if (!closing.current) show(0)
+        }}
         onBlur={(e) => {
           if (!card.current?.contains(e.relatedTarget as Node)) hide(0)
         }}

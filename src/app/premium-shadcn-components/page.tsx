@@ -4,10 +4,10 @@ import Link from 'next/link'
 import { BLOCKS } from '@/catalog/blocks'
 import { COUNTS } from '@/catalog/counts'
 import { ENTRIES } from '@/catalog/meta'
-import { FREE_BLOCKS, PLANS, PRO_COMPONENTS } from '@/catalog/pro'
+import { FREE_BLOCKS, PLANS, PRO_COMPONENTS, TEAMS } from '@/catalog/pro'
 import { TEMPLATES } from '@/catalog/templates'
 import { Alert, ArrowUpRight, Check } from '@/lab/icons'
-import { JsonLd, NAME, crumbs, page, url } from '@/site/seo'
+import { JsonLd, NAME, crumbs, faqGraph, page, url } from '@/site/seo'
 import { SitePage } from '@/site/sheets'
 import { CHECKED, CHECKED_ISO, LIBRARIES, RECHECKED } from './libraries'
 import type { Library } from './libraries'
@@ -17,7 +17,7 @@ import { Toc } from './Toc'
 import { buttonLook } from '@/ui/look'
 
 const PATH = '/premium-shadcn-components'
-const TITLE = '7 Best Premium shadcn/ui Libraries (2026), Compared'
+const TITLE = '7 Best Premium shadcn/ui Libraries (2026): Pro Components and Blocks Compared'
 const LEDE = `Seven libraries of premium shadcn components, side by side: price, licence, updates, size and where each falls short. Prices re-checked ${RECHECKED.date}.`
 
 export const metadata: Metadata = page({ title: TITLE, absolute: true, description: LEDE, path: PATH })
@@ -33,6 +33,9 @@ const FAQ: [string, string][] = [
   ['One-time or subscription: which is better?', 'For most solo developers and small teams, one-time. You pay once and keep the code and the updates. A subscription makes sense when you need a very large catalog for a short project, or team seats billed monthly.'],
   ['Can I use premium components in client work?', 'Usually yes. Every one-time library here allows commercial use in unlimited end products and forbids reselling the components themselves. Check each licence before you ship, since team use and seats differ.'],
   ['Do these work with Tailwind CSS v4?', 'The libraries here target current shadcn/ui, which runs on Tailwind CSS v4 with CSS variables for theming. If your project is still on v3, check the library’s docs before buying.'],
+  ['Is there an official shadcn Pro or premium version?', 'No. shadcn/ui is free and open source, with no paid tier. Searches for shadcn Pro or shadcn premium lead to libraries made by other teams, like the seven here, which sell extra components, blocks and templates built for it.'],
+  ['What is the cheapest premium shadcn library?', 'Paid once, the lowest list price here is $149: shadcnblocks Pro, which has no templates, and Detent Pro, which includes them. shadcn.io starts at $49 a month, but that Individual plan doesn’t allow commercial use.'],
+  ['Which premium shadcn libraries have team licences?', `shadcnblocks sells Team plans at $349, $499 and $599, paid once, for up to 10 people. shadcn.io’s Team plan is $99 a month. Detent Team is paid once: ${TEAMS.map((t) => `$${t.price} for ${t.seats} people`).join(', ')}. For the others, check the licence page before buying for a team.`],
   ['Which one should I start with?', 'Start with the free tier of the one that matches your job. Building a marketing site, try the block libraries. Building the product itself, try components that people interact with, like Detent’s free set.'],
 ]
 
@@ -159,6 +162,7 @@ export default function PremiumShadcnComponents() {
     <SitePage>
       <JsonLd data={crumbs([['Premium shadcn components', PATH]])} />
       <JsonLd data={articleGraph()} />
+      <JsonLd data={faqGraph(FAQ.map(([q, a]) => ({ q, a })))} />
       <div className="mx-auto max-w-[1300px] px-5 pt-12 sm:px-6 sm:pt-16 xl:grid xl:grid-cols-[minmax(0,1fr)_168px] xl:gap-12">
         <article className="min-w-0">
           <header className={TEXT}>
@@ -212,7 +216,7 @@ export default function PremiumShadcnComponents() {
             </div>
             <p className="mt-5 text-[13.5px] leading-[1.6] text-ink-3">
               Building the inside of a product rather than a landing page? <Link href="#detent" className={A}>See Detent’s section</Link>, or <Link href="/pro" data-cta="seo-premium-table" className={A}>Detent Pro</Link> at ${PLANS[0].price}, once. Free AI chat libraries are compared in{' '}
-              <Link href="/guides/ai-elements-alternatives" className={A}>AI Elements alternatives</Link>, and paid kits for agent screens in <Link href="/guides/ai-agent-ui-kits" className={A}>AI agent UI kits compared</Link>.
+              <Link href="/guides/ai-elements-alternatives" className={A}>AI Elements alternatives</Link>, and paid kits for agent screens in <Link href="/guides/ai-agent-ui-kits" className={A}>AI agent UI kits compared</Link>. Already weighing shadcnblocks? See <Link href="/guides/shadcnblocks-alternatives" className={A}>shadcnblocks alternatives</Link>.
             </p>
           </section>
 

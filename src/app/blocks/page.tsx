@@ -3,11 +3,12 @@ import { Footer } from '@/site/Footer'
 import { Header } from '@/site/Header'
 import { Library } from '@/site/library/Library'
 import { BLOCKS } from '@/catalog/blocks'
+import { roughly } from '@/catalog/counts'
 import { JsonLd, list, page } from '@/site/seo'
 
 export const metadata: Metadata = page({
-  title: `${BLOCKS.length} React Blocks for AI Apps and SaaS`,
-  description: `${BLOCKS.length} shadcn blocks for React: AI agent chat, support inbox, evals, pricing, onboarding and more, built from Detent components and playing live. Drop one in and it fits.`,
+  title: `${roughly(BLOCKS.length)} React Blocks for AI Apps and SaaS`,
+  description: `${roughly(BLOCKS.length)} shadcn blocks for React: AI agent chat, support inbox, evals, pricing, onboarding and more, built from Detent components and playing live. Drop one in and it fits.`,
   path: '/blocks',
 })
 

@@ -62,24 +62,28 @@ export function StatusMark({ status, size = 16, label }: { status: AgentState; s
           const on = lit.includes(i)
           const dist = Math.abs((i % 3) - 1) + Math.abs(Math.floor(i / 3) - 1)
           return (
-            <motion.rect
+            // The loop sits on a plain <g>: motion keeps a style from its first render, so on the rect it would never stop.
+            <g
               key={i}
-              x={1 + (i % 3) * 5}
-              y={1 + Math.floor(i / 3) * 5}
-              width="4"
-              height="4"
-              rx="1.2"
-              initial={false}
-              animate={{ fill: COLOR[status], opacity: status === 'idle' ? 0.2 : on ? 1 : 0.16 }}
-              transition={reduce ? { duration: 0 } : { duration: 0.22, ease: EASE, delay: dist * 0.04 }}
-              style={
-                chase
-                  ? { animation: `dt-cell-chase ${CHASE}s linear ${(ring / 8 - 1) * CHASE}s infinite` }
+              style={{
+                animation: chase
+                  ? `dt-cell-chase ${CHASE}s linear ${(ring / 8 - 1) * CHASE}s infinite`
                   : breathe
-                    ? { animation: `dt-cell-breathe ${BREATHE}s ease-in-out infinite` }
-                    : undefined
-              }
-            />
+                    ? `dt-cell-breathe ${BREATHE}s ease-in-out infinite`
+                    : undefined,
+              }}
+            >
+              <motion.rect
+                x={1 + (i % 3) * 5}
+                y={1 + Math.floor(i / 3) * 5}
+                width="4"
+                height="4"
+                rx="1.2"
+                initial={false}
+                animate={{ fill: COLOR[status], opacity: status === 'idle' ? 0.2 : on ? 1 : 0.16 }}
+                transition={reduce ? { duration: 0 } : { duration: 0.22, ease: EASE, delay: dist * 0.04 }}
+              />
+            </g>
           )
         })}
       </svg>

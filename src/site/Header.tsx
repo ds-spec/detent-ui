@@ -22,7 +22,6 @@ import { Mark, ThemeButton } from './parts'
 import { useSite } from './Providers'
 import { UserMenu } from './UserMenu'
 import { MobileBuy, PromoStrip } from './Promo'
-import { PawlStrip } from './PawlStrip'
 import { REPO, useStars } from './GitHubStars'
 
 const NAV = [
@@ -85,7 +84,6 @@ export function Header() {
   return (
     <>
       <PromoStrip />
-      <PawlStrip />
       <MobileBuy />
       <header className={`sticky top-[var(--strip,0px)] z-50 transition-[background-color,box-shadow] duration-200 ${stuck || menu ? 'bg-[color-mix(in_oklch,var(--bg)_86%,transparent)] shadow-[0_1px_0_var(--line)] backdrop-blur-xl backdrop-saturate-150' : ''}`}>
         <div className="relative flex h-16 items-center px-5 sm:px-6 lg:px-8">

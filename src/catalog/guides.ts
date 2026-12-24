@@ -16,13 +16,39 @@ export type Guide = {
   topic: string
   minutes: number
   /** which drawn product moment the card shows (see app/guides/Art.tsx) */
-  art: 'approvals' | 'comparison' | 'migrate' | 'alternatives' | 'copilot' | 'kits' | 'stats' | 'diffs' | 'versions' | 'agents'
+  art: 'approvals' | 'blocks' | 'comparison' | 'migrate' | 'alternatives' | 'copilot' | 'kits' | 'stats' | 'diffs' | 'versions' | 'agents'
   /** component pages that link here, with the question the guide answers for them */
   pieces?: string[]
   ask?: string
 }
 
 export const GUIDES: Guide[] = [
+  {
+    path: '/guides/ai-tool-call-ui',
+    title: 'AI Tool Call UI in React: Every State, With Live Examples (2026)',
+    short: 'Tool call UI',
+    line: 'How to show the tools an AI agent calls: every state from streaming input to error, slow calls, retries and runs with twenty calls.',
+    description: 'Show an AI agent’s tool calls in React: the seven AI SDK states, folded inputs and outputs, slow calls, errors and retries, MCP tools. Live examples.',
+    date: 'Dec 22, 2026',
+    iso: '2026-12-22',
+    topic: 'AI agents',
+    minutes: 7,
+    art: 'agents',
+    pieces: ['tool-call'],
+    ask: 'Showing the tools your agent calls?',
+  },
+  {
+    path: '/guides/shadcnblocks-alternatives',
+    title: 'Shadcnblocks Alternatives (2026): 7 shadcn/ui Block Libraries Compared',
+    short: 'shadcnblocks alternatives',
+    line: 'Seven libraries to weigh against shadcnblocks, free and paid: what each costs, how it differs, and who it suits.',
+    description: 'shadcn.io, shadcn studio, Aceternity UI Pro, Magic UI Pro, Tailark, shadcn/ui blocks and Detent vs shadcnblocks: price, licence, catalog, fit.',
+    date: 'Dec 21, 2026',
+    iso: '2026-12-21',
+    topic: 'Comparisons',
+    minutes: 6,
+    art: 'blocks',
+  },
   {
     path: '/guides/shadcn-registry-statistics',
     title: `shadcn Registry Statistics 2026: ${REGISTRY.total} Registries Analyzed`,
@@ -166,7 +192,7 @@ export const GUIDES: Guide[] = [
   },
   {
     path: '/premium-shadcn-components',
-    title: '7 Best Premium shadcn/ui Libraries (2026), Compared',
+    title: '7 Best Premium shadcn/ui Libraries (2026): Pro Components and Blocks Compared',
     short: 'Premium libraries, compared',
     line: 'Seven libraries side by side, with price, licence and where each falls short.',
     description: 'Seven libraries of premium shadcn components, side by side: price, licence, updates, size and where each falls short.',

@@ -16,7 +16,7 @@ import { BAYER, DitherIcon, DitherWord } from '../Dither'
 import { NewTag } from '../NewTag'
 import { newFirst } from '@/catalog/fresh'
 import { useOwned } from '../Owned'
-import { priceWith, usePromo } from '../Promo'
+import { PriceNow, priceWith, usePromo } from '../Promo'
 import { VOICES } from '../quotes'
 import type { Voice } from '../quotes'
 
@@ -86,15 +86,26 @@ const FREE_VOICE = voice('gregorio', 'love that it’s installed with shadcn and
 const PRO_VOICE = voice('brennan', 'The screens are shaped like real products, which is rare.')
 const TEAM_VOICE = voice('josh', 'Detent is helping Nuanced ship rich UI experiences faster for users.')
 
-export function Pricing({ cta = 'pricing' }: { cta?: string }) {
+/* teamOnly: /agencies sells Team alone (owner, Dec 23), so the Free and Pro cards stay off that page. */
+export function Pricing({ cta = 'pricing', teamOnly = false }: { cta?: string; teamOnly?: boolean }) {
   return (
     <div className="mx-auto w-full max-w-[1120px] text-left">
       {/* Free and Pro side by side, Pro inverted so the plan to buy reads first; Team as a band below */}
-      <div className="grid gap-2 md:grid-cols-2 md:gap-y-0">
-        <Free cta={cta} />
-        <Pro cta={cta} />
-      </div>
+      {!teamOnly && (
+        <div className="grid gap-2 md:grid-cols-2 md:gap-y-0">
+          <Free cta={cta} />
+          <Pro cta={cta} />
+        </div>
+      )}
       <TeamCard cta={cta} />
+      {teamOnly && (
+        <p className="mt-4 text-center text-[14px] text-ink-3">
+          Working alone? Pro covers one person for <PriceNow value={PLANS[0].price} /> once.{' '}
+          <Link href="/pro" data-cta={`${cta}-solo`} className="ring-focus rounded-[4px] text-ink underline decoration-[var(--line-strong)] underline-offset-[3px] transition-colors duration-150 hover:decoration-ink">
+            See Pro
+          </Link>
+        </p>
+      )}
       <Inventory />
       <p className="mt-10 text-center text-[14px] text-ink-3">
         Questions about a plan?{' '}
@@ -225,7 +236,17 @@ function TeamCard({ cta }: { cta: string }) {
             <Action href={href} cta={`${cta}-team-${team.seats}`}>
               {team.link ? `Get Team for ${team.seats}` : `Ask for Team for ${team.seats}`}
             </Action>
-            <p className="text-[12.5px] leading-[1.5] text-ink-3">More than ten? Write to us.</p>
+            <p className="text-[12.5px] leading-[1.5] text-ink-3">
+              More than ten?{' '}
+              <a
+                href={`mailto:${CONTACT}?subject=${encodeURIComponent('Detent Team for more than 10 people')}`}
+                data-cta={`${cta}-team-more`}
+                className="ring-focus rounded-[4px] text-ink underline decoration-[var(--line-strong)] underline-offset-[3px] transition-colors duration-150 hover:decoration-ink"
+              >
+                Write to us
+              </a>
+              .
+            </p>
           </div>
         </div>
       </div>
@@ -385,11 +406,10 @@ function Inventory() {
     { label: 'Components', items: newFirst(PRO_PIECES, (x) => x.href) },
     { label: 'Templates', items: newFirst(PRO_TEMPLATES, (x) => x.href) },
   ]
-  const total = PRO_SCREENS.length + PRO_PIECES.length + PRO_TEMPLATES.length
   return (
     <section aria-labelledby="inventory-title" className="mt-16 sm:mt-20">
       <h3 id="inventory-title" className="text-[20px] leading-7 tracking-[-0.02em] text-ink">
-        Every piece in Pro, by name. <span className="text-quiet">{total} of them, and more each week.</span>
+        Every piece in Pro, by name. <span className="text-quiet">Screens, components and templates, with more each week.</span>
       </h3>
       <div className="mt-6 grid gap-px overflow-hidden rounded-[12px] bg-[var(--line)] shadow-[0_0_0_1px_var(--line)]">
         {groups.map((g) => (

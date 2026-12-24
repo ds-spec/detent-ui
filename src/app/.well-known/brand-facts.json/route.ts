@@ -1,5 +1,5 @@
 import { SITE } from '@/catalog/pro'
-import { BUILDER, FACTS_UPDATED, LIVE_SINCE, REPO_URL, catalogFacts, mistakes, summary } from '@/catalog/facts'
+import { BUILDER, COUNTS_AS_OF, LIVE_SINCE, REPO_URL, catalogFacts, factsModified, mistakes, summary } from '@/catalog/facts'
 import { CONTACT } from '@/catalog/trust'
 
 /* The About page as JSON, for tools and answer engines that read structured facts. Same source as /about. */
@@ -14,6 +14,7 @@ export function GET() {
     founder: { name: BUILDER.name, x: BUILDER.url },
     country: BUILDER.country,
     liveSince: LIVE_SINCE,
+    countsAsOf: COUNTS_AS_OF,
     products: {
       components: { count: f.components, free: f.free, pro: f.proComponents, url: `${SITE}/components` },
       blocks: { count: f.blocks, free: f.freeBlocks, pro: f.blocks - f.freeBlocks, url: `${SITE}/blocks` },
@@ -25,7 +26,7 @@ export function GET() {
     pricing: {
       currency: 'USD',
       free: { price: 0, includes: `${f.free} components and ${f.freeBlocks} blocks under MIT` },
-      pro: { price: f.price, billing: 'One-time payment, no subscription', seats: 1, includes: 'Every Pro component, block and template, every update for life, unlimited projects' },
+      pro: { price: f.price, priceSince: '2026-12-07', billing: 'One-time payment, no subscription', seats: 1, includes: 'Every Pro component, block and template, every update for life, unlimited projects' },
       url: `${SITE}/pro`,
     },
     payments: 'Dodo Payments (merchant of record)',
@@ -34,7 +35,7 @@ export function GET() {
     social: { x: BUILDER.url, github: REPO_URL },
     policies: { licence: `${SITE}/licence`, terms: `${SITE}/terms`, privacy: `${SITE}/privacy`, refunds: `${SITE}/refunds` },
     commonMistakes: mistakes().map((m) => `Wrong: ${m.wrong} Right: ${m.right}`),
-    lastUpdated: FACTS_UPDATED,
+    lastUpdated: factsModified(),
     sourceOfTruth: `${SITE}/about`,
   }
   return new Response(JSON.stringify(body, null, 2), {
